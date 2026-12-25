@@ -26,6 +26,7 @@
   var DRAWER_ID = 'wml-drawer';
   var TOAST_ID = 'wml-toast';
   var FALLBACK_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
+  var RADAR_COLLAPSE_KEY = 'ap_wml_radar_collapsed_v1';
   var EM_DASH = '\u2014';
   var EN_DASH = '\u2013';
   var ELLIPSIS = '\u2026';
@@ -67,6 +68,7 @@
     previewExpanded: true,
     barsExpanded: true,
     barsShowAll: false,
+    radarCollapsed: false,
     drawerOpen: false,
     drawerMode: 'variety', // 'variety' | 'stream'
     varietySeed: 1,
@@ -86,6 +88,14 @@
   /* -------------------------------------------------------------------------- */
   function clamp(n, lo, hi) {
     return Math.max(lo, Math.min(hi, n));
+  }
+
+  function storageGet(k) {
+    try { return global.localStorage ? global.localStorage.getItem(k) : null; } catch (e) { return null; }
+  }
+
+  function storageSet(k, v) {
+    try { if (global.localStorage) global.localStorage.setItem(k, v); } catch (e) { /* private mode */ }
   }
 
   function esc(s) {
@@ -2502,19 +2512,50 @@
       '',
       '/* Right-rail Lab Card */',
       '#work-mode .wml-radar-card {',
-      '  display: flex; flex-direction: column; gap: 9px;',
-      '  padding: 11px 12px 12px; border-radius: 13px;',
-      '  border: 1px solid var(--border-subtle, rgba(212,175,106,0.16));',
-      '  background: var(--bg-card, rgba(23,23,29,0.82));',
-      '  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink-primary, #f5f1e8) 8%, transparent);',
+      '  display: flex; flex-direction: column; gap: 0;',
+      '  padding: 9px 11px 10px; border-radius: 13px;',
+      '  border: 1px solid var(--border-subtle, rgba(212,175,106,0.2));',
+      '  background: var(--bg-card, rgba(23,23,29,0.84));',
+      '  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink-primary, #f5f1e8) 10%, transparent);',
+      '  transition: padding 180ms ease, border-color 160ms ease;',
+      '}',
+      '#work-mode .wml-radar-card.is-collapsed { padding: 8px 11px; }',
+      '#work-mode .wml-radar-card button:focus-visible, #work-mode .wml-radar-card select:focus-visible {',
+      '  outline: 2px solid var(--accent-gold, #d4af6a); outline-offset: 2px;',
       '}',
       '#work-mode .wml-card-head {',
       '  display: flex; align-items: center; justify-content: space-between; gap: 8px;',
       '}',
+      '#work-mode .wml-head-toggle {',
+      '  appearance: none; border: 0; background: transparent; padding: 2px 4px; margin: -2px -4px;',
+      '  border-radius: 7px; display: inline-flex; align-items: center; gap: 5px;',
+      '  cursor: pointer; text-align: left; transition: background 130ms ease;',
+      '}',
+      '#work-mode .wml-head-toggle:hover { background: color-mix(in srgb, var(--accent-gold, #d4af6a) 11%, transparent); }',
+      '#work-mode .wml-caret {',
+      '  display: inline-block; width: 11px; text-align: center; font-size: 10px; line-height: 1;',
+      '  color: var(--accent-gold, #d4af6a); transition: transform 180ms ease;',
+      '}',
+      '#work-mode .wml-radar-card.is-collapsed .wml-caret { transform: rotate(-90deg); }',
+      '#work-mode .wml-head-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }',
+      '#work-mode .wml-collapsed-score {',
+      '  display: none; font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);',
+      '  font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums;',
+      '}',
+      '#work-mode .wml-radar-card.is-collapsed .wml-collapsed-score { display: inline; }',
+      '#work-mode .wml-collapsible {',
+      '  display: grid; grid-template-rows: 1fr; opacity: 1;',
+      '  transition: grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;',
+      '}',
+      '#work-mode .wml-collapsible-inner {',
+      '  min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 7px; padding-top: 7px;',
+      '}',
+      '#work-mode .wml-radar-card.is-collapsed .wml-collapsible { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }',
+      '#work-mode .wml-radar-card.is-collapsed .wml-collapsible-inner { padding-top: 0; }',
       '#work-mode .wml-card-title {',
       '  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);',
-      '  font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;',
-      '  color: var(--ink-secondary, #a8a29e);',
+      '  font-size: 10.5px; font-weight: 700; letter-spacing: 0.085em; text-transform: uppercase;',
+      '  color: var(--ink-secondary, #c4bdb4);',
       '}',
       '#work-mode .wml-verdict {',
       '  padding: 2px 7px; border-radius: 999px;',
@@ -2845,7 +2886,12 @@
       '}',
       '#work-mode .wml-stream-badges { display: flex; flex-wrap: wrap; gap: 6px; }',
       '',
-      '/* Parchment contrast lock */',
+      '/* Parchment & Midnight contrast locks */',
+      'html[data-theme="parchment"] #work-mode .wml-radar-card { background: rgba(252,248,240,0.97); border-color: rgba(120,86,32,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 6px 18px rgba(28,25,23,0.09); }',
+      'html[data-theme="parchment"] #work-mode .wml-card-title { color: #574c3d; }',
+      'html[data-theme="parchment"] #work-mode .wml-caret { color: #7a5210; }',
+      'html[data-theme="midnight"] #work-mode .wml-radar-card { background: rgba(12,21,40,0.94); border-color: rgba(56,189,248,0.26); box-shadow: inset 0 1px 0 rgba(186,230,253,0.12), 0 8px 24px rgba(2,6,23,0.42); }',
+      'html[data-theme="midnight"] #work-mode .wml-card-title { color: #cbd5e1; }',
       'html[data-theme="parchment"] #work-mode .wml-drawer-wrap { background: rgba(40,32,22,0.45); }',
       'html[data-theme="parchment"] #work-mode .wml-drawer { background: #fbf7ef; box-shadow: 0 24px 64px rgba(28,25,23,0.22); }',
       'html[data-theme="parchment"] #work-mode .wml-cta-variety, html[data-theme="parchment"] #work-mode .wml-cta-stream { color: #1a1612; }',
@@ -3040,6 +3086,10 @@
       var tog = t.closest('[data-wml-toggle]');
       if (tog) {
         var kind = tog.getAttribute('data-wml-toggle');
+        if (kind === 'collapse') {
+          state.radarCollapsed = !state.radarCollapsed;
+          storageSet(RADAR_COLLAPSE_KEY, state.radarCollapsed ? '1' : '0');
+        }
         if (kind === 'bars') state.barsExpanded = !state.barsExpanded;
         if (kind === 'barsAll') state.barsShowAll = !state.barsShowAll;
         if (kind === 'preview') state.previewExpanded = !state.previewExpanded;
@@ -3120,45 +3170,57 @@
     var lockTag = isVoiceLocked(state.activePara) ? ' \u00b7 LOCKED' : '';
     var showAllLabel = state.barsShowAll ? ('Active only (' + activeList.length + ')') : ('Show all 16');
 
+    card.classList.toggle('is-collapsed', !!state.radarCollapsed);
+
     card.innerHTML =
       '<div class="wml-card-head">' +
-        '<span class="wml-card-title">AI Slop Radar<span class="wml-radar-ver">v2 \u00b7 16-AXIS</span></span>' +
-        '<span class="wml-verdict" data-tier="' + esc(v.key) + '">' + esc(v.label) + '</span>' +
-      '</div>' +
-      '<div class="wml-hero">' +
-        '<div class="wml-gauge" aria-label="AI Slop Score ' + a.score + ' percent">' +
-          '<svg viewBox="0 0 74 74" aria-hidden="true">' +
-            '<circle class="wml-gauge-bg" cx="37" cy="37" r="' + r + '"></circle>' +
-            '<circle class="wml-gauge-fg" cx="37" cy="37" r="' + r + '" stroke="' + strokeColor + '" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + dashOffset.toFixed(2) + '"></circle>' +
-          '</svg>' +
-          '<div class="wml-gauge-center">' +
-            '<span class="wml-gauge-pct" style="color:' + strokeColor + '">' + a.score + '%</span>' +
-            '<span class="wml-gauge-lbl">SLOP</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="wml-hero-meta">' +
-          '<div class="wml-hero-stats">' + pidLabel + ' \u00b7 ' + a.words + 'w \u00b7 ' + a.sentences + ' sent' + lockTag + '</div>' +
-          '<div class="wml-cta-row">' +
-            '<button type="button" class="wml-cta wml-cta-variety" data-wml-open="variety" title="Open 6 distinct offline variations (preview only)">\u26A1 New Variety</button>' +
-            '<button type="button" class="wml-cta wml-cta-stream" data-wml-open="stream" title="Open uncensored stream of consciousness draft (preview only)">\uD83D\uDD25 Raw Stream</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      triggersHtml +
-      '<div class="wml-bars-head">' +
-        '<button type="button" class="wml-sec-toggle" data-wml-toggle="bars" style="width:auto;gap:6px;">' +
-          '<span>' + activeList.length + '/16 Axes Active' + (state.activeCatFilter ? ' \u00b7 ' + esc(state.activeCatFilter) : '') + '</span>' +
-          '<span>' + (state.barsExpanded ? '\u25BE' : '\u25B8') + '</span>' +
+        '<button type="button" class="wml-card-title wml-head-toggle" data-wml-toggle="collapse" aria-expanded="' + (!state.radarCollapsed) + '" aria-controls="wml-radar-collapsible" title="' + (state.radarCollapsed ? 'Expand AI Slop Radar' : 'Collapse AI Slop Radar') + '">' +
+          '<span class="wml-caret" aria-hidden="true">\u25be</span>' +
+          '<span>AI Slop Radar<span class="wml-radar-ver">v2 \u00b7 16-AXIS</span></span>' +
         '</button>' +
-        '<button type="button" class="wml-bars-mode" data-wml-toggle="barsAll">' + esc(showAllLabel) + '</button>' +
+        '<span class="wml-head-right">' +
+          '<span class="wml-collapsed-score" style="color:' + strokeColor + '">' + a.score + '%</span>' +
+          '<span class="wml-verdict" data-tier="' + esc(v.key) + '">' + esc(v.label) + '</span>' +
+        '</span>' +
       '</div>' +
-      barsHtml +
-      flagsHtml +
-      '<button type="button" class="wml-sec-toggle" data-wml-toggle="preview">' +
-        '<span>Inline Highlighted Preview</span>' +
-        '<span>' + (state.previewExpanded ? '\u25BE' : '\u25B8') + '</span>' +
-      '</button>' +
-      previewHtml;
+      '<div id="wml-radar-collapsible" class="wml-collapsible">' +
+        '<div class="wml-collapsible-inner">' +
+          '<div class="wml-hero">' +
+            '<div class="wml-gauge" aria-label="AI Slop Score ' + a.score + ' percent">' +
+              '<svg viewBox="0 0 74 74" aria-hidden="true">' +
+                '<circle class="wml-gauge-bg" cx="37" cy="37" r="' + r + '"></circle>' +
+                '<circle class="wml-gauge-fg" cx="37" cy="37" r="' + r + '" stroke="' + strokeColor + '" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + dashOffset.toFixed(2) + '"></circle>' +
+              '</svg>' +
+              '<div class="wml-gauge-center">' +
+                '<span class="wml-gauge-pct" style="color:' + strokeColor + '">' + a.score + '%</span>' +
+                '<span class="wml-gauge-lbl">SLOP</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wml-hero-meta">' +
+              '<div class="wml-hero-stats">' + pidLabel + ' \u00b7 ' + a.words + 'w \u00b7 ' + a.sentences + ' sent' + lockTag + '</div>' +
+              '<div class="wml-cta-row">' +
+                '<button type="button" class="wml-cta wml-cta-variety" data-wml-open="variety" title="Open 6 distinct offline variations (preview only)">\u26A1 New Variety</button>' +
+                '<button type="button" class="wml-cta wml-cta-stream" data-wml-open="stream" title="Open uncensored stream of consciousness draft (preview only)">\uD83D\uDD25 Raw Stream</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          triggersHtml +
+          '<div class="wml-bars-head">' +
+            '<button type="button" class="wml-sec-toggle" data-wml-toggle="bars" style="width:auto;gap:6px;">' +
+              '<span>' + activeList.length + '/16 Axes Active' + (state.activeCatFilter ? ' \u00b7 ' + esc(state.activeCatFilter) : '') + '</span>' +
+              '<span>' + (state.barsExpanded ? '\u25BE' : '\u25B8') + '</span>' +
+            '</button>' +
+            '<button type="button" class="wml-bars-mode" data-wml-toggle="barsAll">' + esc(showAllLabel) + '</button>' +
+          '</div>' +
+          barsHtml +
+          flagsHtml +
+          '<button type="button" class="wml-sec-toggle" data-wml-toggle="preview">' +
+            '<span>Inline Highlighted Preview</span>' +
+            '<span>' + (state.previewExpanded ? '\u25BE' : '\u25B8') + '</span>' +
+          '</button>' +
+          previewHtml +
+        '</div>' +
+      '</div>';
   }
 
   /* -------------------------------------------------------------------------- */
@@ -3557,6 +3619,7 @@
   function boot() {
     if (state.booted || !doc) return;
     state.booted = true;
+    state.radarCollapsed = storageGet(RADAR_COLLAPSE_KEY) === '1';
     injectStyles();
     var wm = doc.getElementById('work-mode');
     if (wm) {
