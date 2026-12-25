@@ -20,6 +20,7 @@
   var SAFE_CELL_MAX = 45000;
   var STORAGE_CFG_KEY = 'ap_v28_cloud_cfg_v1';
   var STORAGE_QUEUE_KEY = 'ap_v28_cmd_queue_v1';
+  var STORAGE_USER_CMD_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
   var STORAGE_RESEARCH_QUEUE_KEY = 'ap_v28_research_queue_v1';
   var STORAGE_INTEL_META_KEY = 'ap_v28_intel_meta_v1';
   var IDB_NAME = 'antiphilosophy_intel_v1';
@@ -44,6 +45,24 @@
     'Command_Text',
     'Target_Excerpt',
     'Blast_Radius'
+  ];
+
+  // Work Mode → "User Commands" tab (human-authored edit commands bound to a paragraph/line hash)
+  var USER_COMMANDS_SHEET_NAME = 'User Commands';
+  var USER_COMMAND_COLUMNS = [
+    'Command_ID',
+    'Created_At',
+    'Target_Type',
+    'Section',
+    'P_ID',
+    'P_Hash',
+    'L_ID',
+    'L_Hash',
+    'Voice_Locked',
+    'Action',
+    'Status',
+    'Command_Text',
+    'Target_Excerpt'
   ];
 
   var RESEARCH_QUEUE_COLUMNS = [
@@ -139,10 +158,12 @@
     initialized: false,
     config: clone(DEFAULT_CONFIG),
     queue: [],
+    userQueue: [],
     researchQueue: [],
     intelMeta: [],
     listeners: [],
     syncing: false,
+    userPushing: false,
     modalOpen: false,
     uiStatus: null // { type: 'info'|'success'|'error', message: string }
   };
@@ -159,6 +180,10 @@
     ' *   2. Research_Queue  (A1:P1) — outbound research missions with Dedup_Key',
     ' *   3. External_Intel  (A1:W1) — research dossier metadata + inline payload',
     ' *   4. Intel_Chunks    (A1:D1) — overflow payload chunks (> 45,000 chars)',
+    ' *   5. User Commands   (A1:M1) — Work Mode queued edit commands (upsert by Command_ID)',
+    ' *',
+    ' * Work Mode actions: bulk_user_commands, append_user_command, delete_user_command, list_user_commands.',
+    ' * Voice-locked targets reject any action outside ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, COMMENT.',
     ' *',
     ' * Optional Security:',
     ' *   Set Script Property API_TOKEN in Project Settings -> Script Properties to require',
@@ -242,6 +267,25 @@
     '  "Payload_Chunk"',
     '];',
     '',
+    '/* Work Mode -> "User Commands" tab (human edit commands bound to P_ID/L_ID hashes) */',
+    'var USER_CMDS_SHEET_NAME = "User Commands";',
+    'var USER_CMDS_HEADERS = [',
+    '  "Command_ID",',
+    '  "Created_At",',
+    '  "Target_Type",',
+    '  "Section",',
+    '  "P_ID",',
+    '  "P_Hash",',
+    '  "L_ID",',
+    '  "L_Hash",',
+    '  "Voice_Locked",',
+    '  "Action",',
+    '  "Status",',
+    '  "Command_Text",',
+    '  "Target_Excerpt"',
+    '];',
+    'var USER_CMD_LOCKED_ACTIONS = ["ENDNOTE_ADD", "FRAME_APPEND", "FACT_CHECK", "COMMENT"];',
+    '',
     'var INJECTION_PATTERNS = [',
     '  /ignore\\s+(?:all\\s+|any\\s+)?(?:previous|prior|above|system)\\s+instructions/i,',
     '  /disregard\\s+(?:all\\s+|any\\s+)?(?:previous|prior|above|system)/i,',
@@ -282,6 +326,10 @@
     '',
     'function getChunksSheet_() {',
     '  return getOrCreateSheet_(CHUNKS_SHEET_NAME, CHUNKS_HEADERS);',
+    '}',
+    '',
+    'function getUserCmdsSheet_() {',
+    '  return getOrCreateSheet_(USER_CMDS_SHEET_NAME, USER_CMDS_HEADERS);',
     '}',
     '',
     'function listTabNames_() {',
@@ -420,6 +468,58 @@
     '    out.push(obj);',
     '  }',
     '  return out;',
+    '}',
+    '',
+    'function isUserCmdVoiceLocked_(cmd) {',
+    '  if (!cmd) return false;',
+    '  if (cmd.voice_locked === true || cmd.Voice_Locked === true) return true;',
+    '  return String(cmd.voice_locked !== undefined ? cmd.voice_locked : (cmd.Voice_Locked || "")).toLowerCase() === "true";',
+    '}',
+    '',
+    'function userCmdToRow_(c) {',
+    '  var pId = c.p_id || c.P_ID || "";',
+    '  var lId = c.l_id || c.L_ID || "";',
+    '  return [',
+    '    sanitizeCell_(c.id || c.Command_ID || ""),',
+    '    sanitizeCell_(c.created_at || c.Created_At || new Date().toISOString()),',
+    '    sanitizeCell_(String(c.target_type || c.Target_Type || "PARA").toUpperCase()),',
+    '    sanitizeCell_(c.section || c.Section || ""),',
+    '    sanitizeCell_(pId),',
+    '    sanitizeCell_(extractHash_(pId, c.p_hash || c.P_Hash)),',
+    '    sanitizeCell_(lId),',
+    '    sanitizeCell_(extractHash_(lId, c.l_hash || c.L_Hash)),',
+    '    isUserCmdVoiceLocked_(c) ? "TRUE" : "FALSE",',
+    '    sanitizeCell_(String(c.action || c.Action || "COMMENT").toUpperCase()),',
+    '    sanitizeCell_(String(c.status || c.Status || "QUEUED").toUpperCase()),',
+    '    sanitizeCell_(c.command_text || c.Command_Text || ""),',
+    '    sanitizeCell_(c.target_excerpt || c.Target_Excerpt || "")',
+    '  ];',
+    '}',
+    '',
+    'function listUserCmdRows_(sheet) {',
+    '  var lastRow = sheet.getLastRow();',
+    '  if (lastRow < 2) return [];',
+    '  var values = sheet.getRange(2, 1, lastRow - 1, USER_CMDS_HEADERS.length).getValues();',
+    '  var out = [];',
+    '  for (var i = 0; i < values.length; i++) {',
+    '    var row = values[i];',
+    '    if (!row[0]) continue;',
+    '    var obj = {};',
+    '    for (var c = 0; c < USER_CMDS_HEADERS.length; c++) {',
+    '      obj[USER_CMDS_HEADERS[c]] = row[c] === null || row[c] === undefined ? "" : row[c];',
+    '    }',
+    '    obj.id = String(obj.Command_ID || "");',
+    '    out.push(obj);',
+    '  }',
+    '  return out;',
+    '}',
+    '',
+    'function undoUserCmdRow_(cmd) {',
+    '  return {',
+    '    ok: false,',
+    '    error: "Voice-locked target: action " + String(cmd && (cmd.action || cmd.Action) || "") + " is not allowed",',
+    '    id: String(cmd && (cmd.id || cmd.Command_ID) || "")',
+    '  };',
     '}',
     '',
     'function deleteChunksForIntel_(chunkSheet, intelId) {',
@@ -647,6 +747,11 @@
     '      var rqSheet = getResearchSheet_();',
     '      var missions = listResearchRows_(rqSheet);',
     '      return jsonOut_({ ok: true, action: "list_queue", missions: missions, count: missions.length });',
+    '    }',
+    '    if (action === "list_user_commands") {',
+    '      var ucSheet = getUserCmdsSheet_();',
+    '      var ucRows = listUserCmdRows_(ucSheet);',
+    '      return jsonOut_({ ok: true, action: "list_user_commands", commands: ucRows, count: ucRows.length });',
     '    }',
     '    if (action === "pull_intel") {',
     '      var intelSheet = getIntelSheet_();',
@@ -943,6 +1048,78 @@
     '      return jsonOut_({ ok: true, action: "verify_urls", results: results });',
     '    }',
     '',
+    '    /* ===================== Work Mode: User Commands ===================== */',
+    '    if (action === "append_user_command") {',
+    '      var uCmd = body.command || {};',
+    '      var uCid = uCmd.id || uCmd.Command_ID;',
+    '      if (!uCid) return jsonOut_({ ok: false, error: "Missing Command_ID" });',
+    '      if (isUserCmdVoiceLocked_(uCmd) && USER_CMD_LOCKED_ACTIONS.indexOf(String(uCmd.action || uCmd.Action || "COMMENT").toUpperCase()) < 0) {',
+    '        return jsonOut_(undoUserCmdRow_(uCmd));',
+    '      }',
+    '      var uSheet = getUserCmdsSheet_();',
+    '      var uRow = findRowById_(uSheet, uCid);',
+    '      var uData = userCmdToRow_(uCmd);',
+    '      if (uRow > 0) {',
+    '        uSheet.getRange(uRow, 1, 1, USER_CMDS_HEADERS.length).setValues([uData]);',
+    '      } else {',
+    '        uSheet.getRange(uSheet.getLastRow() + 1, 1, 1, USER_CMDS_HEADERS.length).setValues([uData]);',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "append_user_command", id: String(uCid) });',
+    '    }',
+    '',
+    '    if (action === "bulk_user_commands") {',
+    '      var ubSheet = getUserCmdsSheet_();',
+    '      var ubList = Array.isArray(body.commands) ? body.commands : [];',
+    '      var ubIdMap = {};',
+    '      var ubLast = ubSheet.getLastRow();',
+    '      if (ubLast >= 2) {',
+    '        var ubIds = ubSheet.getRange(2, 1, ubLast - 1, 1).getValues();',
+    '        for (var ubi = 0; ubi < ubIds.length; ubi++) ubIdMap[String(ubIds[ubi][0])] = ubi + 2;',
+    '      }',
+    '      var ubNew = [];',
+    '      var ubUpserted = 0;',
+    '      var ubRejected = 0;',
+    '      for (var uci = 0; uci < ubList.length; uci++) {',
+    '        var ubCmd = ubList[uci] || {};',
+    '        var ubCid = ubCmd.id || ubCmd.Command_ID;',
+    '        if (!ubCid) continue;',
+    '        if (isUserCmdVoiceLocked_(ubCmd) && USER_CMD_LOCKED_ACTIONS.indexOf(String(ubCmd.action || ubCmd.Action || "COMMENT").toUpperCase()) < 0) {',
+    '          ubRejected++;',
+    '          continue;',
+    '        }',
+    '        var ubVals = userCmdToRow_(ubCmd);',
+    '        if (ubIdMap[String(ubCid)]) {',
+    '          ubSheet.getRange(ubIdMap[String(ubCid)], 1, 1, USER_CMDS_HEADERS.length).setValues([ubVals]);',
+    '        } else {',
+    '          ubNew.push(ubVals);',
+    '          ubIdMap[String(ubCid)] = ubLast + ubNew.length;',
+    '        }',
+    '        ubUpserted++;',
+    '      }',
+    '      if (ubNew.length > 0) {',
+    '        ubSheet.getRange(ubSheet.getLastRow() + 1, 1, ubNew.length, USER_CMDS_HEADERS.length).setValues(ubNew);',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "bulk_user_commands", count: ubUpserted, rejected: ubRejected });',
+    '    }',
+    '',
+    '    if (action === "delete_user_command") {',
+    '      var udId = body.id || body.Command_ID;',
+    '      if (!udId) return jsonOut_({ ok: false, error: "Missing id" });',
+    '      var udSheet = getUserCmdsSheet_();',
+    '      var udRow = findRowById_(udSheet, udId);',
+    '      if (udRow > 0) {',
+    '        udSheet.deleteRow(udRow);',
+    '        return jsonOut_({ ok: true, action: "delete_user_command", id: String(udId), deleted: true });',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "delete_user_command", id: String(udId), deleted: false });',
+    '    }',
+    '',
+    '    if (action === "list_user_commands") {',
+    '      var ulSheet = getUserCmdsSheet_();',
+    '      var ulRows = listUserCmdRows_(ulSheet);',
+    '      return jsonOut_({ ok: true, action: "list_user_commands", commands: ulRows, count: ulRows.length });',
+    '    }',
+    '',
     '    return jsonOut_({ ok: false, error: "Unknown action: " + action });',
     '  } catch (err) {',
     '    return jsonOut_({ ok: false, error: String(err) });',
@@ -1017,6 +1194,14 @@
 
   function saveQueue() {
     safeStorageSet(STORAGE_QUEUE_KEY, JSON.stringify(state.queue));
+  }
+
+  function loadUserQueue() {
+    return loadArrayFromStorage(STORAGE_USER_CMD_QUEUE_KEY);
+  }
+
+  function saveUserQueue() {
+    safeStorageSet(STORAGE_USER_CMD_QUEUE_KEY, JSON.stringify(state.userQueue));
   }
 
   function loadResearchQueue() {
@@ -1149,6 +1334,71 @@
       updated_at: src.updated_at || new Date().toISOString(),
       sync_state: src.sync_state || defaultSyncState || 'local_only',
       sync_error: src.sync_error || ''
+    };
+  }
+
+  /**
+   * Normalize a Work Mode "User Command" (destined for the "User Commands" sheet tab).
+   * Voice-locked policy is enforced conservatively here too: a voice-locked target
+   * can only carry ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, or COMMENT.
+   */
+  var USER_LOCKED_ACTIONS = ['ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+  var USER_ALL_ACTIONS = ['REWRITE', 'REPLACE', 'INSERT_AFTER', 'CUT', 'ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+
+  function normalizeUserCommand(raw, defaultSyncState) {
+    var src = raw || {};
+    var now = new Date().toISOString();
+    var id = String(src.id || src.Command_ID || generateId('UCMD'));
+    var createdAt = String(src.created_at || src.Created_At || now);
+    var targetType = String(src.target_type || src.Target_Type || 'PARA').toUpperCase() === 'LINE' ? 'LINE' : 'PARA';
+    var section = String(src.section || src.Section || '');
+    var pId = String(src.p_id || src.P_ID || '');
+    var lId = String(src.l_id || src.L_ID || '');
+    var pHash = extractIdHash(pId, src.p_hash || src.P_Hash);
+    var lHash = extractIdHash(lId, src.l_hash || src.L_Hash);
+    var voiceRaw = src.voice_locked !== undefined ? src.voice_locked : src.Voice_Locked;
+    var voiceLocked = voiceRaw === true || String(voiceRaw).toLowerCase() === 'true';
+    var action = String(src.action || src.Action || (targetType === 'LINE' ? 'REWRITE' : 'COMMENT')).toUpperCase().replace(/[\s-]+/g, '_');
+    if (USER_ALL_ACTIONS.indexOf(action) < 0) action = 'COMMENT';
+    if (voiceLocked && USER_LOCKED_ACTIONS.indexOf(action) < 0) {
+      action = targetType === 'LINE' ? 'COMMENT' : 'FRAME_APPEND';
+    }
+    var status = String(src.status || src.Status || 'QUEUED').toUpperCase();
+    if (status !== 'QUEUED') status = 'QUEUED';
+    var syncRaw = String(src.sync_state || defaultSyncState || 'local_only');
+    var syncState = (syncRaw === 'synced' || syncRaw === 'pending_sync' || syncRaw === 'error') ? syncRaw : 'local_only';
+    var commandText = String(src.command_text || src.Command_Text || '');
+    var targetExcerpt = String(src.target_excerpt || src.Target_Excerpt || '');
+    return {
+      id: id,
+      Command_ID: id,
+      created_at: createdAt,
+      Created_At: createdAt,
+      target_type: targetType,
+      Target_Type: targetType,
+      section: section,
+      Section: section,
+      p_id: pId,
+      P_ID: pId,
+      p_hash: pHash,
+      P_Hash: pHash,
+      l_id: lId,
+      L_ID: lId,
+      l_hash: lHash,
+      L_Hash: lHash,
+      voice_locked: voiceLocked,
+      Voice_Locked: voiceLocked,
+      action: action,
+      Action: action,
+      status: status,
+      Status: status,
+      command_text: commandText,
+      Command_Text: commandText,
+      target_excerpt: targetExcerpt,
+      Target_Excerpt: targetExcerpt,
+      updated_at: now,
+      sync_state: syncState,
+      sync_error: String(src.sync_error || '')
     };
   }
 
@@ -1664,6 +1914,220 @@
   }
 
   /* -------------------------------------------------------------------------- */
+  /*  Work Mode — User Commands queue ("User Commands" sheet tab)                */
+  /* -------------------------------------------------------------------------- */
+  function firebasePutUserCommand(cfg, cmd) {
+    var url = firebaseEndpoint(cfg, 'user_commands/' + encodeURIComponent(cmd.id) + '.json');
+    return fetch(url, {
+      method: 'PUT',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(cmd)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return { ok: true, id: cmd.id };
+    });
+  }
+
+  function firebaseDeleteUserCommand(cfg, id) {
+    var url = firebaseEndpoint(cfg, 'user_commands/' + encodeURIComponent(id) + '.json');
+    return fetch(url, { method: 'DELETE', redirect: 'follow' }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return { ok: true, id: id };
+    });
+  }
+
+  function firebaseGetUserCommands(cfg) {
+    var url = firebaseEndpoint(cfg, 'user_commands.json');
+    return fetch(url, { method: 'GET', redirect: 'follow' }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return res.json().then(function (data) {
+        if (!data || typeof data !== 'object') return [];
+        return Object.keys(data).map(function (key) {
+          var item = data[key];
+          if (item && typeof item === 'object') {
+            if (!item.id && !item.Command_ID) item.id = key;
+            return normalizeUserCommand(item, 'synced');
+          }
+          return null;
+        }).filter(Boolean);
+      });
+    });
+  }
+
+  function getUserCommands() {
+    return clone(state.userQueue);
+  }
+
+  function setUserCommandSyncState(id, syncState, errMsg) {
+    for (var i = 0; i < state.userQueue.length; i++) {
+      if (state.userQueue[i].id === String(id)) {
+        state.userQueue[i].sync_state = syncState;
+        state.userQueue[i].sync_error = errMsg || '';
+        saveUserQueue();
+        return state.userQueue[i];
+      }
+    }
+    return null;
+  }
+
+  function addUserCommand(cmd) {
+    var configured = isProviderConfigured();
+    var normalized = normalizeUserCommand(cmd, configured ? 'pending_sync' : 'local_only');
+    state.userQueue.unshift(normalized);
+    saveUserQueue();
+    emitChange('user_command_add', normalized);
+
+    if (configured && state.config.autoSync) {
+      pushUserCommands([normalized.id]).catch(function () { /* state already recorded + emitted */ });
+    }
+    return clone(normalized);
+  }
+
+  function deleteUserCommand(id) {
+    var targetId = String(id);
+    var idx = -1;
+    for (var i = 0; i < state.userQueue.length; i++) {
+      if (state.userQueue[i].id === targetId) { idx = i; break; }
+    }
+    if (idx < 0) return false;
+    var removed = state.userQueue[idx];
+    state.userQueue.splice(idx, 1);
+    saveUserQueue();
+    emitChange('user_command_delete', { id: targetId });
+
+    if (isProviderConfigured() && state.config.autoSync && removed.sync_state === 'synced') {
+      var cfg = state.config;
+      var req = null;
+      if (cfg.provider === 'sheets') req = sheetsPost(cfg, { action: 'delete_user_command', id: targetId });
+      else if (cfg.provider === 'firebase') req = firebaseDeleteUserCommand(cfg, targetId);
+      else if (cfg.provider === 'webhook') req = webhookPost(cfg, { action: 'delete_user_command', id: targetId, sent_at: new Date().toISOString() });
+      if (req && typeof req.catch === 'function') req.catch(function () { /* remote cleanup is best-effort */ });
+    }
+    return true;
+  }
+
+  function pushUserCommands(ids) {
+    var cfg = state.config;
+    if (!isProviderConfigured(cfg)) {
+      return Promise.resolve({ ok: false, skipped: true, reason: 'No cloud backend configured.', pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length });
+    }
+    if (state.userPushing) {
+      return Promise.resolve({ ok: false, skipped: true, reason: 'User command push already in progress.' });
+    }
+    var targets;
+    if (Object.prototype.toString.call(ids) === '[object Array]' && ids.length) {
+      var idSet = {};
+      for (var k = 0; k < ids.length; k++) idSet[String(ids[k])] = true;
+      targets = state.userQueue.filter(function (c) { return idSet[c.id]; });
+    } else {
+      targets = state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; });
+    }
+    if (!targets.length) return Promise.resolve({ ok: true, count: 0, pending: 0 });
+
+    state.userPushing = true;
+    for (var t = 0; t < targets.length; t++) {
+      targets[t].sync_state = 'pending_sync';
+      targets[t].sync_error = '';
+    }
+    saveUserQueue();
+    emitChange('user_command_pushing', { count: targets.length });
+
+    var promise;
+    if (cfg.provider === 'sheets') {
+      promise = sheetsPost(cfg, { action: 'bulk_user_commands', commands: targets });
+    } else if (cfg.provider === 'firebase') {
+      promise = Promise.all(targets.map(function (cmd) { return firebasePutUserCommand(cfg, cmd); }));
+    } else if (cfg.provider === 'webhook') {
+      promise = webhookPost(cfg, { action: 'bulk_user_commands', commands: targets, sent_at: new Date().toISOString() });
+    } else {
+      promise = Promise.reject(new Error('Unsupported cloud provider: ' + cfg.provider));
+    }
+
+    return promise.then(function (res) {
+      state.userPushing = false;
+      var pending = 0;
+      for (var i = 0; i < targets.length; i++) {
+        var live = setUserCommandSyncState(targets[i].id, 'synced', '');
+        if (!live) pending++; // deleted locally while pushing
+      }
+      state.config.lastSyncAt = new Date().toISOString();
+      state.config.connectionStatus = 'connected';
+      saveConfig();
+      var summary = {
+        ok: true,
+        count: targets.length,
+        rejected: res && typeof res.rejected === 'number' ? res.rejected : 0,
+        pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length
+      };
+      emitChange('user_command_push', summary);
+      return summary;
+    }).catch(function (err) {
+      state.userPushing = false;
+      var message = err && err.message ? err.message : String(err);
+      for (var i = 0; i < targets.length; i++) {
+        setUserCommandSyncState(targets[i].id, 'error', message);
+      }
+      state.config.connectionStatus = 'error';
+      saveConfig();
+      var fail = { ok: false, error: message, pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length };
+      emitChange('user_command_push_error', fail);
+      return fail;
+    });
+  }
+
+  function mergeCloudUserCommands(cloudRows) {
+    var byId = {};
+    var i;
+    for (i = 0; i < state.userQueue.length; i++) byId[state.userQueue[i].id] = state.userQueue[i];
+    var added = 0;
+    var updated = 0;
+    for (i = 0; i < cloudRows.length; i++) {
+      var remote = normalizeUserCommand(cloudRows[i], 'synced');
+      var existing = byId[remote.id];
+      if (!existing) {
+        state.userQueue.push(remote);
+        byId[remote.id] = remote;
+        added++;
+      } else if (existing.sync_state === 'synced' || existing.sync_state === 'local_only') {
+        var idx = state.userQueue.indexOf(existing);
+        if (idx >= 0) {
+          state.userQueue[idx] = Object.assign({}, remote, { created_at: remote.created_at || existing.created_at, Created_At: remote.Created_At || existing.Created_At });
+          updated++;
+        }
+      }
+    }
+    saveUserQueue();
+    return { added: added, updated: updated, total: state.userQueue.length };
+  }
+
+  function pullUserCommands() {
+    var cfg = state.config;
+    if (!isProviderConfigured(cfg)) {
+      return Promise.reject(new Error('No cloud backend configured.'));
+    }
+    var listPromise;
+    if (cfg.provider === 'sheets') {
+      listPromise = sheetsGet(cfg, { action: 'list_user_commands' }).then(function (data) {
+        if (data && data.ok === false) throw new Error(data.error || 'Sheets backend rejected list_user_commands');
+        return data && Array.isArray(data.commands) ? data.commands : [];
+      });
+    } else if (cfg.provider === 'firebase') {
+      listPromise = firebaseGetUserCommands(cfg);
+    } else {
+      return Promise.reject(new Error('Pull User Commands is supported for Google Sheets and Firebase RTDB.'));
+    }
+    return listPromise.then(function (rows) {
+      var summary = mergeCloudUserCommands(rows);
+      state.config.lastSyncAt = new Date().toISOString();
+      state.config.connectionStatus = 'connected';
+      saveConfig();
+      emitChange('user_command_pull', summary);
+      return summary;
+    });
+  }
+
+  /* -------------------------------------------------------------------------- */
   /*  Public API Methods (v1.0 Backwards-Compatible + v2.0 Research Pipeline)   */
   /* -------------------------------------------------------------------------- */
   function init(opts) {
@@ -1681,12 +2145,16 @@
     state.queue = loadQueue().map(function (c) {
       return normalizeCommand(c, c.sync_state || 'local_only');
     });
+    state.userQueue = loadUserQueue().map(function (c) {
+      return normalizeUserCommand(c, c.sync_state || 'local_only');
+    });
     state.researchQueue = loadResearchQueue().map(function (m) {
       return normalizeMission(m, m.sync_state || 'local_only');
     });
     state.intelMeta = loadIntelMeta();
     saveConfig();
     saveQueue();
+    saveUserQueue();
     saveResearchQueue();
     saveIntelMeta();
     state.initialized = true;
@@ -2439,11 +2907,11 @@
       body.innerHTML = [
         '<ol class="ap-cs-steps">',
         '  <li>' + openStep + '</li>',
-        '  <li>Replace the editor contents with <code>Code.gs</code> v2.0 below (adds <code>Research_Queue</code>, <code>External_Intel</code>, <code>Intel_Chunks</code>, and <code>proxy_search</code>) and click <strong>Save</strong>.</li>',
+        '  <li>Replace the editor contents with <code>Code.gs</code> v2.0 below (adds <code>Research_Queue</code>, <code>External_Intel</code>, <code>Intel_Chunks</code>, <code>User Commands</code>, and <code>proxy_search</code>; the <code>User Commands</code> tab is created on first push) and click <strong>Save</strong>.</li>',
         '  <li>Click <strong>Deploy → New deployment → Web app</strong> (or manage existing deployment → New version), set <strong>Who has access: Anyone</strong>, and paste the Web App URL below.</li>',
         '</ol>',
         '<div class="ap-cs-code-wrap">',
-        '  <div class="ap-cs-code-head"><span>Code.gs v2.0 (Tabs: <strong>Commands, Research_Queue, External_Intel, Intel_Chunks</strong>)</span><button type="button" class="ap-cs-btn ap-cs-btn-sm" id="ap-cs-copy-gs">Copy Code.gs v2.0</button></div>',
+        '  <div class="ap-cs-code-head"><span>Code.gs v2.0 (Tabs: <strong>Commands, Research_Queue, External_Intel, Intel_Chunks, User Commands</strong>)</span><button type="button" class="ap-cs-btn ap-cs-btn-sm" id="ap-cs-copy-gs">Copy Code.gs v2.0</button></div>',
         '  <pre class="ap-cs-code" id="ap-cs-gs-preview">' + escapeHtml(APPS_SCRIPT_CODE) + '</pre>',
         '</div>',
         '<div class="ap-cs-field">',
@@ -2738,7 +3206,16 @@
     updateIntelStatus: updateIntelStatus,
     proxySearch: proxySearch,
     exportResearchOutbox: exportResearchOutbox,
-    importIntelJson: importIntelJson
+    importIntelJson: importIntelJson,
+
+    // Work Mode → "User Commands" tab API
+    USER_COMMAND_COLUMNS: USER_COMMAND_COLUMNS.slice(),
+    getUserCommands: getUserCommands,
+    addUserCommand: addUserCommand,
+    deleteUserCommand: deleteUserCommand,
+    pushUserCommands: pushUserCommands,
+    pullUserCommands: pullUserCommands,
+    normalizeUserCommand: normalizeUserCommand
   };
 
   global.CloudSync = CloudSync;
@@ -2747,6 +3224,7 @@
   if (!state.initialized) {
     state.config = loadConfig();
     state.queue = loadQueue();
+    state.userQueue = loadUserQueue();
     state.researchQueue = loadResearchQueue();
     state.intelMeta = loadIntelMeta();
   }

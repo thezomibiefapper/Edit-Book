@@ -263,6 +263,8 @@ def main():
     js_graph_phys = (MODS / "alien_graph_physics.js").read_text(encoding="utf-8")
     js_arg_xray = (MODS / "alien_argument_xray.js").read_text(encoding="utf-8")
     js_alien = (MODS / "atelier_alien_lab.js").read_text(encoding="utf-8")
+    js_work_mode = (MODS / "work_mode_engine.js").read_text(encoding="utf-8")
+    css_work_mode = (MODS / "work_mode.css").read_text(encoding="utf-8")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -414,6 +416,7 @@ def main():
     @media (max-width: 1120px) {{ .atelier-brand-name {{ display: none; }} }}
   </style>
   <style id="atelier-lux-v3">{css_lux}</style>
+  <style id="work-mode-css">{css_work_mode}</style>
 </head>
 <body>
   <header class="atelier-topbar" role="banner">
@@ -428,18 +431,29 @@ def main():
       <span class="atelier-brand-badge">v28 STUDIO</span>
     </a>
 
+    <button type="button" class="wm-launch-btn" id="wm-launch-btn" title="Open Work Mode: focused reader, read-aloud, edit commands (W)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <span class="wm-launch-text">
+        <span class="wm-launch-title">Work Mode</span>
+        <span class="wm-launch-sub">Reader · TTS · Commands</span>
+      </span>
+    </button>
+
     <nav class="atelier-tabs" role="tablist">
-      <button class="atelier-tab-btn is-active" data-tab="graph"><span class="tab-idx">1.</span><span>Neural Graph</span></button>
-      <button class="atelier-tab-btn" data-tab="models"><span class="tab-idx">2.</span><span>Mental Models</span></button>
-      <button class="atelier-tab-btn" data-tab="xray"><span class="tab-idx">3.</span><span>Para X-Ray</span></button>
-      <button class="atelier-tab-btn" data-tab="linelab"><span class="tab-idx">4.</span><span>Line Lab</span></button>
-      <button class="atelier-tab-btn" data-tab="manuscript"><span class="tab-idx">5.</span><span>Manuscript</span></button>
-      <button class="atelier-tab-btn" data-tab="atlas"><span class="tab-idx">6.</span><span>Atlas &amp; Dojo</span></button>
-      <button class="atelier-tab-btn" data-tab="dialectic"><span class="tab-idx">7.</span><span>Dialectic &amp; Sources</span></button>
+      <button class="atelier-tab-btn is-active" data-tab="graph"><span class="tab-idx">1.</span><span class="tab-label">Neural Graph</span><span class="tab-short">Graph</span></button>
+      <button class="atelier-tab-btn" data-tab="models"><span class="tab-idx">2.</span><span class="tab-label">Mental Models</span><span class="tab-short">Models</span></button>
+      <button class="atelier-tab-btn" data-tab="xray"><span class="tab-idx">3.</span><span class="tab-label">Para X-Ray</span><span class="tab-short">X-Ray</span></button>
+      <button class="atelier-tab-btn" data-tab="linelab"><span class="tab-idx">4.</span><span class="tab-label">Line Lab</span><span class="tab-short">Lines</span></button>
+      <button class="atelier-tab-btn" data-tab="manuscript"><span class="tab-idx">5.</span><span class="tab-label">Manuscript</span><span class="tab-short">Script</span></button>
+      <button class="atelier-tab-btn" data-tab="atlas"><span class="tab-idx">6.</span><span class="tab-label">Atlas &amp; Dojo</span><span class="tab-short">Atlas</span></button>
+      <button class="atelier-tab-btn" data-tab="dialectic"><span class="tab-idx">7.</span><span class="tab-label">Dialectic &amp; Sources</span><span class="tab-short">Sources</span></button>
     </nav>
 
     <button class="cmd-trigger" id="open-cmd-btn" title="Search everything (Cmd+K / Ctrl+K)">
-      <span>Search Book</span><span class="cmd-kbd">⌘K</span>
+      <span class="cmd-label">Search Book</span><span class="cmd-kbd">⌘K</span>
     </button>
   </header>
 
@@ -630,6 +644,7 @@ def main():
   <script>{js_graph_phys}</script>
   <script>{js_arg_xray}</script>
   <script>{js_alien}</script>
+  <script>{js_work_mode}</script>
 
   <script>
     // Bootstrap datasets, wire tabs + Cmd+K Command Palette

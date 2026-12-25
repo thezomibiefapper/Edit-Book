@@ -37,6 +37,7 @@
   - `graph_engine.js`, `mental_models_view.js`, `para_xray_view.js`, `line_analysis_view.js`, `manuscript_atlas_view.js`, `dialectic_sources_view.js` — 7 core interactive tabs.
   - `cloud_sync.js`, `command_dock.js` — Bidirectional Google Sheets sync & command queue.
   - `tts_studio_engine.js` — Output-only `window.speechSynthesis` audiobook studio with `cleanForSpeech`, live caption ticker, `Space`/`Alt+Arrow` shortcuts.
+  - `work_mode_engine.js` + `work_mode.css` — Full-screen Work Mode (`W` / gold top-bar button): windowed section reader with `Paragraph ↔ Line` toggle and hash chips, independent output-only TTS (play/pause, hard stop `X`, `0.5×–3×`, voices, watchdog), voice-lock-aware edit-command composer, local queue `ap_v28_user_cmds_queue_v1`, push/pull to the `User Commands` sheet tab (`CloudSync.getUserCommands/addUserCommand/deleteUserCommand/pushUserCommands/pullUserCommands`), offline `Copy TSV` / `CSV`. Legacy utility buttons live inside a single `Tools ▾` dropdown; legacy dock defaults collapsed; guide strip hidden. Docs: `docs/WORK_MODE_AND_USER_COMMANDS.md`, backend copy: `apps_script/Code.gs`.
   - `atelier_ux_engine.js` — `⌘K` Spotlight Palette with category filter pills, Zen mode, typography tuner.
   - `prose_surgery_engine.js` — 6-Axis Forensic Hash Slop Radar across all `1,110` prose para hashes & `6,218` line hashes (`Alt+D`), 16 detectors, 5 deterministic variations, red/green diff.
   - `atelier_intuitiveness_engine.js` — Contextual guide strip, `←/→` navigation history (`Alt+[/]`), `🧭 Hub`, persistent Resume, `1–7` tab keys.

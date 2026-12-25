@@ -118,9 +118,10 @@
 
   function loadCollapsedPref() {
     try {
-      return global.localStorage && global.localStorage.getItem(COLLAPSED_KEY) === '1';
+      // Default to the calm collapsed bar on first run; only expand when the user chose to ('0').
+      return !global.localStorage || global.localStorage.getItem(COLLAPSED_KEY) !== '0';
     } catch (_) {
-      return false;
+      return true;
     }
   }
 

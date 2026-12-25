@@ -1669,6 +1669,1697 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
   }
 }
 </style>
+  <style id="work-mode-css">/* ============================================================================
+   ANTI-PHILOSOPHY v28 — Work Mode + Clean Chrome Overhaul
+   Loaded after atelier_lux_theme.css so shell overrides win the cascade.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. TOPBAR — calm three-zone layout: Brand · [Work Mode] · Tabs · Search · Tools
+   -------------------------------------------------------------------------- */
+.atelier-topbar {
+  overflow: visible !important;
+  gap: 10px !important;
+  padding: 0 16px !important;
+}
+.atelier-topbar .atelier-brand {
+  flex: 0 0 auto;
+  gap: 8px !important;
+}
+.atelier-topbar .atelier-brand-name {
+  font-size: 15px !important;
+  letter-spacing: 0.05em !important;
+}
+.atelier-topbar .atelier-tabs {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: max-content !important;
+  justify-content: flex-start;
+}
+.atelier-topbar .atelier-tab-btn {
+  flex: 0 0 auto;
+}
+.atelier-topbar .cmd-trigger {
+  flex: 0 0 auto;
+}
+.atelier-topbar .atelier-util-cluster {
+  flex: 0 0 auto;
+}
+
+/* Prominent Work Mode entry point */
+.wm-launch-btn {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 238, 200, 0.28);
+  background: linear-gradient(180deg, #f7c964 0%, #dfa53c 100%);
+  color: #1a1306;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(212, 175, 106, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: filter 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+.wm-launch-btn:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 6px 22px rgba(212, 175, 106, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.wm-launch-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+.wm-launch-btn svg {
+  flex-shrink: 0;
+}
+.wm-launch-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+}
+.wm-launch-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+.wm-launch-sub {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Tools dropdown (replaces the old 8-button utility pile) */
+.atelier-topbar .atelier-util-cluster {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  gap: 0;
+  z-index: 130;
+}
+.atelier-topbar .atelier-util-cluster > #atelier-alien-btn,
+.atelier-topbar .atelier-util-cluster > #atelier-slop-radar-btn {
+  display: none !important;
+}
+.atelier-topbar .atelier-tools-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, #151822);
+  color: var(--ink-secondary, #a0a6b8);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.atelier-topbar .atelier-tools-btn:hover,
+.atelier-topbar .atelier-tools-btn.is-active {
+  color: var(--ink-primary, #f4f1ea);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 55%, transparent);
+}
+.atelier-topbar .atelier-tools-btn .atelier-tools-caret {
+  font-size: 9px;
+  opacity: 0.7;
+  transition: transform 160ms ease;
+}
+.atelier-topbar .atelier-tools-btn.is-active .atelier-tools-caret {
+  transform: rotate(180deg);
+}
+.atelier-topbar .atelier-tools-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 248px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  background: var(--bg-panel, #0f1117);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  z-index: 200;
+}
+.atelier-topbar .atelier-tools-menu.is-open {
+  display: flex;
+  animation: wmMenuIn 140ms ease both;
+}
+@keyframes wmMenuIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.atelier-tools-label {
+  padding: 6px 9px 3px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #636a7e);
+}
+.atelier-tools-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border-hairline, rgba(255, 255, 255, 0.07));
+}
+.atelier-topbar .atelier-tools-menu .atelier-util-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-primary, #f4f1ea);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.atelier-topbar .atelier-tools-menu .atelier-util-btn:hover {
+  background: color-mix(in srgb, var(--accent-gold, #d4af6a) 13%, transparent);
+  color: var(--accent-gold, #d4af6a);
+  transform: none;
+}
+.atelier-topbar .atelier-tools-menu .atelier-util-btn .util-ico {
+  width: 18px;
+  text-align: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+.atelier-topbar .atelier-tools-menu .atelier-util-btn .util-label {
+  display: inline-block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atelier-topbar .atelier-tools-menu .atelier-util-btn kbd {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-muted, #636a7e);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+/* Short tab labels on narrower screens so all 7 tabs stay visible */
+.atelier-tab-btn .tab-short {
+  display: none;
+}
+
+/* Declutter: retire the separate guide strip and legacy floating rails */
+#atelier-guide-strip {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. LEGACY COMMAND DOCK — calmer collapsed bar
+   -------------------------------------------------------------------------- */
+.cd-dock--collapsed {
+  padding: 6px 16px !important;
+  background: linear-gradient(180deg, rgba(16, 15, 20, 0.86), rgba(10, 10, 14, 0.94)) !important;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.4) !important;
+}
+.cd-dock--collapsed .cd-dock-inner {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cd-dock--collapsed .cd-dock-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cd-dock--collapsed .cd-meta-right {
+  flex-shrink: 0;
+}
+
+/* Hide the legacy shell chrome while Work Mode is open */
+body.work-mode-open #cd-root,
+body.work-mode-open #atelier-tts-dock,
+body.work-mode-open #atelier-tts-restore,
+body.work-mode-open #atelier-selection-tts-pill,
+body.work-mode-open #atelier-hub-popover,
+body.work-mode-open #atelier-type-popover,
+body.work-mode-open #atelier-progress-rail,
+body.work-mode-open #atelier-zen-exit,
+body.work-mode-open #toast-stack,
+body.work-mode-open #atelier-toast-stack,
+body.work-mode-open #atelier-guide-strip {
+  display: none !important;
+}
+body.work-mode-open {
+  overflow: hidden !important;
+}
+
+/* ----------------------------------------------------------------------------
+   3. WORK MODE OVERLAY — focused reader + workbench rail
+   -------------------------------------------------------------------------- */
+#work-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: none;
+  background: var(--bg-canvas, #09090b);
+  color: var(--ink-primary, #f5f1e8);
+  font-family: var(--font-sans, "Plus Jakarta Sans", "Segoe UI", sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#work-mode.is-open {
+  display: block;
+  animation: wmFadeIn 180ms ease both;
+}
+@keyframes wmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+#work-mode *,
+#work-mode *::before,
+#work-mode *::after {
+  box-sizing: border-box;
+}
+#work-mode button,
+#work-mode select,
+#work-mode textarea {
+  font-family: inherit;
+}
+#work-mode :is(button, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-gold, #d4af6a) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-gold-dim, rgba(212, 175, 106, 0.15)) !important;
+}
+
+.wm-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(900px 420px at 10% -12%, rgba(212, 175, 106, 0.09), transparent 62%),
+    radial-gradient(760px 380px at 96% 0%, rgba(56, 189, 248, 0.05), transparent 60%),
+    var(--bg-canvas, #09090b);
+}
+
+/* --- Header --- */
+.wm-header {
+  flex: 0 0 auto;
+  height: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+  background: var(--bg-panel, #0f1117);
+}
+.wm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.wm-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+  color: var(--accent-gold, #d4af6a);
+}
+.wm-title {
+  font-family: var(--font-display, "Cormorant Garamond", Georgia, serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  color: var(--ink-primary, #f5f1e8);
+}
+.wm-title-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 38%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.wm-header-sub {
+  min-width: 0;
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: var(--ink-muted, #8a8f9e);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wm-viewtoggle {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  background: var(--bg-input, #0b0d13);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+}
+.wm-toggle-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary, #a0a6b8);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+.wm-toggle-btn:hover {
+  color: var(--ink-primary, #f5f1e8);
+}
+.wm-toggle-btn.is-active {
+  background: linear-gradient(180deg, #f7c964 0%, #dfa53c 100%);
+  color: #1a1306;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.wm-toggle-btn .wm-toggle-kind {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.62;
+}
+.wm-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.wm-exit-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, #151822);
+  color: var(--ink-secondary, #a0a6b8);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.wm-exit-btn:hover {
+  color: var(--ink-primary, #f5f1e8);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 50%, transparent);
+}
+.wm-exit-btn kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-muted, #636a7e);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+}
+.wm-progress {
+  flex: 0 0 auto;
+  height: 2px;
+  background: var(--border-hairline, rgba(255, 255, 255, 0.06));
+}
+.wm-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d4af6a, #f7c964);
+  box-shadow: 0 0 10px rgba(212, 175, 106, 0.5);
+  transition: width 220ms ease;
+}
+
+/* --- Body grid --- */
+.wm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(332px, 34vw, 416px);
+}
+
+/* --- Reader pane --- */
+.wm-reader-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wm-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 22px;
+  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.06));
+}
+.wm-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wm-nav-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, #151822);
+  color: var(--ink-primary, #f5f1e8);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+.wm-nav-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 60%, transparent);
+  color: var(--accent-gold, #d4af6a);
+}
+.wm-nav-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.wm-section-select,
+.wm-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  height: 34px;
+  padding: 0 28px 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background-color: var(--bg-card, #151822);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d4af6a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--ink-primary, #f5f1e8);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.wm-section-select {
+  max-width: clamp(120px, 19vw, 250px);
+}
+.wm-section-select:hover,
+.wm-select:hover {
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+}
+.wm-section-select:focus,
+.wm-select:focus {
+  outline: none;
+  border-color: var(--accent-gold, #d4af6a);
+  box-shadow: 0 0 0 3px var(--accent-gold-dim, rgba(212, 175, 106, 0.15));
+}
+.wm-section-select option,
+.wm-select option {
+  background: #12151d;
+  color: #f4f1ea;
+}
+.wm-reader-meta {
+  min-width: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted, #7f8595);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wm-reader-meta b {
+  color: var(--ink-secondary, #a0a6b8);
+  font-weight: 600;
+}
+
+.wm-reader-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 28px 140px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+.wm-reader {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.wm-section-opener {
+  margin: 0 0 14px;
+  padding: 0 14px 14px;
+  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.06));
+}
+.wm-section-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold, #d4af6a);
+}
+.wm-section-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display, "Cormorant Garamond", var(--font-serif, Georgia, serif));
+  font-size: clamp(25px, 2.3vw, 35px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--ink-primary, #f5f1e8);
+}
+.wm-section-meta {
+  margin-top: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted, #7f8595);
+}
+
+/* Shared chips */
+.wm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, #151822);
+  color: var(--ink-secondary, #a0a6b8);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+.wm-chip-id {
+  color: var(--ink-primary, #f5f1e8);
+}
+.wm-chip-lock {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 42%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+}
+.wm-chip-soft {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-muted, #7f8595);
+}
+
+/* Paragraph view */
+.wm-para {
+  position: relative;
+  margin: 0 0 4px;
+  padding: 11px 16px 14px 17px;
+  border-radius: 12px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.wm-para:hover {
+  background: color-mix(in srgb, var(--ink-primary, #fff) 4%, transparent);
+}
+.wm-para.is-active {
+  background: linear-gradient(90deg, var(--accent-gold-dim, rgba(212, 175, 106, 0.14)) 0%, transparent 82%);
+  border-left-color: var(--accent-gold, #d4af6a);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-gold, #d4af6a) 16%, transparent);
+}
+.wm-para-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-bottom: 5px;
+  opacity: 0.66;
+  transition: opacity 150ms ease;
+}
+.wm-para:hover .wm-para-meta,
+.wm-para.is-active .wm-para-meta {
+  opacity: 1;
+}
+.wm-para.is-active .wm-chip-id {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 42%, transparent);
+}
+.wm-para-meta .wm-chip-soft {
+  background: transparent;
+  border-color: transparent;
+}
+.wm-para-text {
+  margin: 0;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", Georgia, serif);
+  font-size: clamp(20px, 1.62vw, 27px);
+  line-height: 1.62;
+  letter-spacing: 0.002em;
+  color: var(--ink-primary, #f5f1e8);
+  opacity: 0.72;
+  transition: opacity 160ms ease;
+  overflow-wrap: anywhere;
+}
+.wm-para:hover .wm-para-text,
+.wm-para.is-active .wm-para-text {
+  opacity: 1;
+}
+.wm-para.is-heading {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.wm-para.is-heading .wm-para-text {
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary, #a0a6b8);
+}
+.wm-para.is-heading.is-active .wm-para-text {
+  color: var(--accent-gold, #d4af6a);
+}
+.wm-para-actions {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.wm-para.is-active .wm-para-actions,
+.wm-para:hover .wm-para-actions {
+  display: inline-flex;
+}
+.wm-mini-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 36%, transparent);
+  background: var(--bg-card, #151822);
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.wm-mini-btn:hover {
+  background: var(--accent-gold, #d4af6a);
+  color: #17120a;
+}
+
+/* Line view */
+.wm-group {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 2px 0 5px;
+  border-radius: 12px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.wm-group.is-active-group {
+  border-left-color: var(--accent-gold, #d4af6a);
+  background: linear-gradient(90deg, var(--accent-gold-dim, rgba(212, 175, 106, 0.14)) 0%, transparent 72%);
+}
+.wm-group-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  padding: 6px 12px 4px 14px;
+}
+.wm-group-head .wm-chip-soft {
+  font-size: 9.5px;
+  padding: 2px 4px;
+}
+.wm-group-head .wm-mini-btn {
+  display: none;
+  margin-left: auto;
+}
+.wm-group:hover .wm-mini-btn,
+.wm-group.is-active-group .wm-mini-btn {
+  display: inline-flex;
+}
+.wm-line {
+  position: relative;
+  margin: 1px 6px;
+  padding: 5px 10px 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+.wm-line:hover {
+  background: color-mix(in srgb, var(--ink-primary, #fff) 4%, transparent);
+}
+.wm-line.is-active {
+  background: color-mix(in srgb, var(--accent-gold, #d4af6a) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-gold, #d4af6a) 36%, transparent);
+}
+.wm-line-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-bottom: 2px;
+  opacity: 0.66;
+  transition: opacity 150ms ease;
+}
+.wm-line:hover .wm-line-meta,
+.wm-line.is-active .wm-line-meta {
+  opacity: 1;
+}
+.wm-line.is-active .wm-chip-id {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 42%, transparent);
+}
+.wm-line-text {
+  margin: 0;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", Georgia, serif);
+  font-size: clamp(18.5px, 1.42vw, 24px);
+  line-height: 1.56;
+  letter-spacing: 0.002em;
+  color: var(--ink-primary, #f5f1e8);
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+  overflow-wrap: anywhere;
+}
+.wm-line:hover .wm-line-text,
+.wm-line.is-active .wm-line-text {
+  opacity: 1;
+}
+.wm-line-actions {
+  display: none;
+  margin-left: auto;
+}
+.wm-line.is-active .wm-line-actions {
+  display: inline-flex;
+}
+
+.wm-reader-end {
+  max-width: 780px;
+  margin: 22px auto 0;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+}
+.wm-end-btn {
+  appearance: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-card, #151822);
+  color: var(--ink-secondary, #a0a6b8);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.wm-end-btn:hover {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+}
+
+/* --- Workbench rail --- */
+.wm-rail {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 36px;
+  border-left: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+  background: var(--bg-panel, #0f1117);
+  overscroll-behavior: contain;
+}
+.wm-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+  background: var(--bg-card, #151822);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+.wm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+.wm-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-secondary, #a0a6b8);
+}
+.wm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-muted, #7f8595);
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wm-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.wm-status-pill[data-state="playing"] {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(52, 211, 153, 0.1);
+}
+.wm-status-pill[data-state="paused"] {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+}
+.wm-status-pill[data-state="error"] {
+  color: var(--accent-rose, #fb7185);
+  border-color: color-mix(in srgb, var(--accent-rose, #fb7185) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-rose, #fb7185) 12%, transparent);
+}
+
+/* Transport */
+.wm-tts-transport {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+}
+.wm-tts-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 100ms ease, background 140ms ease, border-color 140ms ease;
+}
+.wm-tts-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.wm-tts-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.wm-tts-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wm-tts-play {
+  background: linear-gradient(180deg, #f7c964 0%, #dfa53c 100%);
+  color: #1a1306;
+  box-shadow: 0 5px 16px rgba(212, 175, 106, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.wm-tts-play:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.wm-tts-stop {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--accent-rose, #fb7185) 52%, transparent);
+  color: var(--accent-rose, #fb7185);
+}
+.wm-tts-stop:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-rose, #fb7185) 14%, transparent);
+  border-color: var(--accent-rose, #fb7185);
+}
+.wm-tts-stop.is-armed {
+  background: color-mix(in srgb, var(--accent-rose, #fb7185) 20%, transparent);
+  border-color: var(--accent-rose, #fb7185);
+}
+.wm-caption {
+  font-family: var(--font-serif, "Newsreader", Georgia, serif);
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: var(--ink-secondary, #a0a6b8);
+  display: none;
+}
+.wm-caption.is-visible {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Speed control */
+.wm-rate-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.wm-rate-step {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-primary, #f5f1e8);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.wm-rate-step:hover {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 55%, transparent);
+}
+#wm-rate-slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent-gold, #d4af6a);
+  cursor: pointer;
+}
+.wm-rate-readout {
+  width: 54px;
+  flex-shrink: 0;
+  padding: 5px 0;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 36%, transparent);
+  background: var(--bg-input, #0b0d13);
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.wm-presets {
+  display: flex;
+  gap: 5px;
+}
+.wm-preset-btn {
+  flex: 1 1 0;
+  appearance: none;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: transparent;
+  color: var(--ink-muted, #7f8595);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.wm-preset-btn:hover {
+  color: var(--ink-primary, #f5f1e8);
+  border-color: var(--border-strong, rgba(255, 255, 255, 0.18));
+}
+.wm-preset-btn.is-active {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 55%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+}
+.wm-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wm-voice-row label,
+.wm-field-row label {
+  flex-shrink: 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #7f8595);
+}
+.wm-select {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 31px;
+  border-radius: 8px;
+  background-color: var(--bg-input, #0b0d13);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Command composer */
+.wm-cmd-card {
+  gap: 7px;
+}
+.wm-target-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.wm-target-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.07));
+  background: var(--bg-input, #0b0d13);
+}
+.wm-target-card .wm-chip {
+  background: var(--bg-card, #151822);
+  font-size: 9.5px;
+  padding: 2px 6px;
+}
+.wm-target-card .wm-chip-lock {
+  color: var(--accent-gold, #d4af6a);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+}
+.wm-target-card .wm-chip-soft {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 2px;
+}
+.wm-lock-note {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 34%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.12));
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.wm-lock-note[hidden] {
+  display: none;
+}
+.wm-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#wm-command-input {
+  display: block;
+  width: 100%;
+  min-height: 82px;
+  max-height: 220px;
+  padding: 9px 11px;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-primary, #f5f1e8);
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#wm-command-input::placeholder {
+  color: var(--ink-muted, #7f8595);
+  opacity: 0.85;
+}
+#wm-command-input:focus {
+  border-color: var(--accent-gold, #d4af6a);
+  box-shadow: 0 0 0 3px var(--accent-gold-dim, rgba(212, 175, 106, 0.15));
+}
+.wm-compose-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wm-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted, #7f8595);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wm-compose-foot .wm-btn {
+  flex: 0 0 auto;
+}
+.wm-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-primary, #f5f1e8);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 140ms ease, border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+.wm-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 55%, transparent);
+  color: var(--accent-gold, #d4af6a);
+}
+.wm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.wm-btn-primary {
+  height: 36px;
+  padding: 0 15px;
+  border-color: transparent;
+  background: linear-gradient(180deg, #f7c964 0%, #dfa53c 100%);
+  color: #1a1306;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(212, 175, 106, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+.wm-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  color: #1a1306;
+}
+
+/* Queue */
+.wm-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.07));
+}
+.wm-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 38%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.wm-sheet-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.5px;
+  color: var(--ink-muted, #7f8595);
+  line-height: 1.35;
+}
+.wm-sheet-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wm-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink-muted, #7f8595);
+}
+.wm-dot.is-connected {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+.wm-dot.is-error {
+  background: var(--accent-rose, #fb7185);
+}
+.wm-queue-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.wm-tool-btn {
+  appearance: none;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, #0b0d13);
+  color: var(--ink-secondary, #a0a6b8);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.wm-tool-btn:hover:not(:disabled) {
+  color: var(--ink-primary, #f5f1e8);
+  border-color: var(--border-strong, rgba(255, 255, 255, 0.2));
+}
+.wm-tool-btn.is-accent {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 46%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+}
+.wm-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wm-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wm-queue-empty {
+  padding: 11px 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.11));
+  color: var(--ink-muted, #7f8595);
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+.wm-queue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+  background: var(--bg-input, #0b0d13);
+}
+.wm-qi-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.wm-qi-action {
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 36%, transparent);
+  background: var(--accent-gold-dim, rgba(212, 175, 106, 0.14));
+  color: var(--accent-gold, #d4af6a);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.wm-qi-id {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  color: var(--ink-muted, #7f8595);
+}
+.wm-qi-sync {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  color: var(--ink-muted, #7f8595);
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.wm-qi-sync.is-synced {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.42);
+}
+.wm-qi-sync.is-pending {
+  color: var(--accent-gold, #d4af6a);
+  border-color: color-mix(in srgb, var(--accent-gold, #d4af6a) 42%, transparent);
+}
+.wm-qi-sync.is-error {
+  color: var(--accent-rose, #fb7185);
+  border-color: color-mix(in srgb, var(--accent-rose, #fb7185) 45%, transparent);
+}
+.wm-qi-del {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-muted, #7f8595);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease;
+}
+.wm-qi-del:hover {
+  color: var(--accent-rose, #fb7185);
+  background: color-mix(in srgb, var(--accent-rose, #fb7185) 14%, transparent);
+}
+.wm-qi-text {
+  margin: 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-primary, #f5f1e8);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wm-qi-target {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wm-qi-target .wm-chip {
+  padding: 1px 6px;
+  font-size: 9px;
+  background: var(--bg-card, #151822);
+}
+.wm-qi-target .wm-qi-id {
+  margin-left: auto;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* Toast for Work Mode */
+.wm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 99995;
+  transform: translate(-50%, 10px);
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af6a) 45%, transparent);
+  background: #12151d;
+  color: #f5f1e8;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  max-width: min(520px, calc(100vw - 32px));
+  text-align: center;
+}
+.wm-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.wm-toast.is-error {
+  border-color: color-mix(in srgb, var(--accent-rose, #fb7185) 55%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   4. THEME COMPATIBILITY (Parchment light theme)
+   -------------------------------------------------------------------------- */
+html[data-theme="parchment"] .wm-launch-btn {
+  background: linear-gradient(180deg, #9a6a2c 0%, #7a4f1c 100%);
+  color: #fff8ec;
+  border-color: rgba(60, 38, 12, 0.4);
+  box-shadow: 0 4px 14px rgba(90, 60, 20, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+html[data-theme="parchment"] .wm-toggle-btn.is-active,
+html[data-theme="parchment"] .wm-tts-play,
+html[data-theme="parchment"] .wm-btn-primary {
+  background: linear-gradient(180deg, #9a6a2c 0%, #7a4f1c 100%);
+  color: #fff8ec;
+  box-shadow: 0 3px 10px rgba(90, 60, 20, 0.22);
+}
+html[data-theme="parchment"] .wm-btn-primary:hover:not(:disabled),
+html[data-theme="parchment"] .wm-tts-play:hover:not(:disabled),
+html[data-theme="parchment"] .wm-toggle-btn.is-active:hover {
+  color: #fff8ec;
+}
+html[data-theme="parchment"] .wm-mini-btn:hover {
+  color: #fff8ec;
+}
+html[data-theme="parchment"] .wm-status-pill[data-state="playing"],
+html[data-theme="parchment"] .wm-qi-sync.is-synced {
+  color: #0f7a5a;
+  border-color: rgba(15, 122, 90, 0.45);
+  background: rgba(15, 122, 90, 0.08);
+}
+html[data-theme="parchment"] .wm-tts-stop {
+  color: #b3261e;
+  border-color: rgba(179, 38, 30, 0.45);
+}
+html[data-theme="parchment"] .wm-dot.is-connected {
+  background: #0f7a5a;
+}
+html[data-theme="parchment"] .wm-toast {
+  background: #fbf7ee;
+  color: #241d14;
+}
+html[data-theme="parchment"] .wm-shell {
+  background:
+    radial-gradient(900px 420px at 10% -12%, rgba(138, 92, 34, 0.08), transparent 62%),
+    var(--bg-canvas, #f6f1e7);
+}
+html[data-theme="parchment"] .wm-para.is-active .wm-mini-btn:hover {
+  color: #fff8ec;
+}
+
+/* ----------------------------------------------------------------------------
+   5. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1240px) {
+  .atelier-topbar .wm-launch-sub {
+    display: none;
+  }
+  .atelier-topbar .wm-launch-btn {
+    height: 34px;
+    padding: 0 11px;
+  }
+}
+@media (max-width: 1080px) {
+  .atelier-topbar .atelier-tab-btn .tab-label {
+    display: none;
+  }
+  .atelier-topbar .atelier-tab-btn .tab-short {
+    display: inline;
+  }
+  .atelier-topbar .atelier-tab-btn {
+    padding: 6px 9px !important;
+    font-size: 11.5px !important;
+  }
+  .wm-header-sub {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  .atelier-topbar {
+    padding: 0 10px !important;
+    gap: 6px !important;
+  }
+  .atelier-topbar .atelier-brand-name,
+  .atelier-topbar .atelier-brand-badge {
+    display: none !important;
+  }
+  .atelier-topbar .cmd-trigger .cmd-label {
+    display: none;
+  }
+  .atelier-topbar .wm-launch-btn {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .atelier-topbar .atelier-tools-btn {
+    padding: 0 9px;
+  }
+  .wm-reader-scroll {
+    padding: 18px 16px 110px;
+  }
+  .wm-toolbar {
+    padding: 8px 14px;
+  }
+  .wm-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .wm-turn-sub {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .wm-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 46vh);
+  }
+  .wm-rail {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+  }
+  .wm-title-badge {
+    display: none;
+  }
+  .atelier-topbar .wm-launch-title {
+    font-size: 12.5px;
+  }
+  .atelier-topbar .atelier-tools-btn {
+    font-size: 0;
+    gap: 0;
+    width: 32px;
+    padding: 0;
+  }
+  .atelier-topbar .atelier-tools-btn::before {
+    content: "☰";
+    font-size: 14px;
+    line-height: 1;
+  }
+  .atelier-topbar .atelier-tools-btn .atelier-tools-caret {
+    display: none;
+  }
+}
+@media (max-height: 640px) {
+  .wm-rail {
+    padding-top: 8px;
+    gap: 8px;
+  }
+  .wm-card {
+    padding: 9px 11px 10px;
+    gap: 6px;
+  }
+  .wm-tts-btn {
+    height: 44px;
+    font-size: 14px;
+  }
+  .wm-preset-btn {
+    height: 22px;
+  }
+  #wm-command-input {
+    min-height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #work-mode.is-open,
+  .atelier-topbar .atelier-tools-menu.is-open {
+    animation: none;
+  }
+  .wm-progress-fill,
+  .wm-reader-scroll {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+</style>
 </head>
 <body>
   <header class="atelier-topbar" role="banner">
@@ -1683,18 +3374,29 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
       <span class="atelier-brand-badge">v28 STUDIO</span>
     </a>
 
+    <button type="button" class="wm-launch-btn" id="wm-launch-btn" title="Open Work Mode: focused reader, read-aloud, edit commands (W)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <span class="wm-launch-text">
+        <span class="wm-launch-title">Work Mode</span>
+        <span class="wm-launch-sub">Reader · TTS · Commands</span>
+      </span>
+    </button>
+
     <nav class="atelier-tabs" role="tablist">
-      <button class="atelier-tab-btn is-active" data-tab="graph"><span class="tab-idx">1.</span><span>Neural Graph</span></button>
-      <button class="atelier-tab-btn" data-tab="models"><span class="tab-idx">2.</span><span>Mental Models</span></button>
-      <button class="atelier-tab-btn" data-tab="xray"><span class="tab-idx">3.</span><span>Para X-Ray</span></button>
-      <button class="atelier-tab-btn" data-tab="linelab"><span class="tab-idx">4.</span><span>Line Lab</span></button>
-      <button class="atelier-tab-btn" data-tab="manuscript"><span class="tab-idx">5.</span><span>Manuscript</span></button>
-      <button class="atelier-tab-btn" data-tab="atlas"><span class="tab-idx">6.</span><span>Atlas &amp; Dojo</span></button>
-      <button class="atelier-tab-btn" data-tab="dialectic"><span class="tab-idx">7.</span><span>Dialectic &amp; Sources</span></button>
+      <button class="atelier-tab-btn is-active" data-tab="graph"><span class="tab-idx">1.</span><span class="tab-label">Neural Graph</span><span class="tab-short">Graph</span></button>
+      <button class="atelier-tab-btn" data-tab="models"><span class="tab-idx">2.</span><span class="tab-label">Mental Models</span><span class="tab-short">Models</span></button>
+      <button class="atelier-tab-btn" data-tab="xray"><span class="tab-idx">3.</span><span class="tab-label">Para X-Ray</span><span class="tab-short">X-Ray</span></button>
+      <button class="atelier-tab-btn" data-tab="linelab"><span class="tab-idx">4.</span><span class="tab-label">Line Lab</span><span class="tab-short">Lines</span></button>
+      <button class="atelier-tab-btn" data-tab="manuscript"><span class="tab-idx">5.</span><span class="tab-label">Manuscript</span><span class="tab-short">Script</span></button>
+      <button class="atelier-tab-btn" data-tab="atlas"><span class="tab-idx">6.</span><span class="tab-label">Atlas &amp; Dojo</span><span class="tab-short">Atlas</span></button>
+      <button class="atelier-tab-btn" data-tab="dialectic"><span class="tab-idx">7.</span><span class="tab-label">Dialectic &amp; Sources</span><span class="tab-short">Sources</span></button>
     </nav>
 
     <button class="cmd-trigger" id="open-cmd-btn" title="Search everything (Cmd+K / Ctrl+K)">
-      <span>Search Book</span><span class="cmd-kbd">⌘K</span>
+      <span class="cmd-label">Search Book</span><span class="cmd-kbd">⌘K</span>
     </button>
   </header>
 
@@ -8648,6 +10350,7 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
   var SAFE_CELL_MAX = 45000;
   var STORAGE_CFG_KEY = 'ap_v28_cloud_cfg_v1';
   var STORAGE_QUEUE_KEY = 'ap_v28_cmd_queue_v1';
+  var STORAGE_USER_CMD_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
   var STORAGE_RESEARCH_QUEUE_KEY = 'ap_v28_research_queue_v1';
   var STORAGE_INTEL_META_KEY = 'ap_v28_intel_meta_v1';
   var IDB_NAME = 'antiphilosophy_intel_v1';
@@ -8672,6 +10375,24 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     'Command_Text',
     'Target_Excerpt',
     'Blast_Radius'
+  ];
+
+  // Work Mode → "User Commands" tab (human-authored edit commands bound to a paragraph/line hash)
+  var USER_COMMANDS_SHEET_NAME = 'User Commands';
+  var USER_COMMAND_COLUMNS = [
+    'Command_ID',
+    'Created_At',
+    'Target_Type',
+    'Section',
+    'P_ID',
+    'P_Hash',
+    'L_ID',
+    'L_Hash',
+    'Voice_Locked',
+    'Action',
+    'Status',
+    'Command_Text',
+    'Target_Excerpt'
   ];
 
   var RESEARCH_QUEUE_COLUMNS = [
@@ -8767,10 +10488,12 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     initialized: false,
     config: clone(DEFAULT_CONFIG),
     queue: [],
+    userQueue: [],
     researchQueue: [],
     intelMeta: [],
     listeners: [],
     syncing: false,
+    userPushing: false,
     modalOpen: false,
     uiStatus: null // { type: 'info'|'success'|'error', message: string }
   };
@@ -8787,6 +10510,10 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     ' *   2. Research_Queue  (A1:P1) — outbound research missions with Dedup_Key',
     ' *   3. External_Intel  (A1:W1) — research dossier metadata + inline payload',
     ' *   4. Intel_Chunks    (A1:D1) — overflow payload chunks (> 45,000 chars)',
+    ' *   5. User Commands   (A1:M1) — Work Mode queued edit commands (upsert by Command_ID)',
+    ' *',
+    ' * Work Mode actions: bulk_user_commands, append_user_command, delete_user_command, list_user_commands.',
+    ' * Voice-locked targets reject any action outside ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, COMMENT.',
     ' *',
     ' * Optional Security:',
     ' *   Set Script Property API_TOKEN in Project Settings -> Script Properties to require',
@@ -8870,6 +10597,25 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     '  "Payload_Chunk"',
     '];',
     '',
+    '/* Work Mode -> "User Commands" tab (human edit commands bound to P_ID/L_ID hashes) */',
+    'var USER_CMDS_SHEET_NAME = "User Commands";',
+    'var USER_CMDS_HEADERS = [',
+    '  "Command_ID",',
+    '  "Created_At",',
+    '  "Target_Type",',
+    '  "Section",',
+    '  "P_ID",',
+    '  "P_Hash",',
+    '  "L_ID",',
+    '  "L_Hash",',
+    '  "Voice_Locked",',
+    '  "Action",',
+    '  "Status",',
+    '  "Command_Text",',
+    '  "Target_Excerpt"',
+    '];',
+    'var USER_CMD_LOCKED_ACTIONS = ["ENDNOTE_ADD", "FRAME_APPEND", "FACT_CHECK", "COMMENT"];',
+    '',
     'var INJECTION_PATTERNS = [',
     '  /ignore\\s+(?:all\\s+|any\\s+)?(?:previous|prior|above|system)\\s+instructions/i,',
     '  /disregard\\s+(?:all\\s+|any\\s+)?(?:previous|prior|above|system)/i,',
@@ -8910,6 +10656,10 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     '',
     'function getChunksSheet_() {',
     '  return getOrCreateSheet_(CHUNKS_SHEET_NAME, CHUNKS_HEADERS);',
+    '}',
+    '',
+    'function getUserCmdsSheet_() {',
+    '  return getOrCreateSheet_(USER_CMDS_SHEET_NAME, USER_CMDS_HEADERS);',
     '}',
     '',
     'function listTabNames_() {',
@@ -9048,6 +10798,58 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     '    out.push(obj);',
     '  }',
     '  return out;',
+    '}',
+    '',
+    'function isUserCmdVoiceLocked_(cmd) {',
+    '  if (!cmd) return false;',
+    '  if (cmd.voice_locked === true || cmd.Voice_Locked === true) return true;',
+    '  return String(cmd.voice_locked !== undefined ? cmd.voice_locked : (cmd.Voice_Locked || "")).toLowerCase() === "true";',
+    '}',
+    '',
+    'function userCmdToRow_(c) {',
+    '  var pId = c.p_id || c.P_ID || "";',
+    '  var lId = c.l_id || c.L_ID || "";',
+    '  return [',
+    '    sanitizeCell_(c.id || c.Command_ID || ""),',
+    '    sanitizeCell_(c.created_at || c.Created_At || new Date().toISOString()),',
+    '    sanitizeCell_(String(c.target_type || c.Target_Type || "PARA").toUpperCase()),',
+    '    sanitizeCell_(c.section || c.Section || ""),',
+    '    sanitizeCell_(pId),',
+    '    sanitizeCell_(extractHash_(pId, c.p_hash || c.P_Hash)),',
+    '    sanitizeCell_(lId),',
+    '    sanitizeCell_(extractHash_(lId, c.l_hash || c.L_Hash)),',
+    '    isUserCmdVoiceLocked_(c) ? "TRUE" : "FALSE",',
+    '    sanitizeCell_(String(c.action || c.Action || "COMMENT").toUpperCase()),',
+    '    sanitizeCell_(String(c.status || c.Status || "QUEUED").toUpperCase()),',
+    '    sanitizeCell_(c.command_text || c.Command_Text || ""),',
+    '    sanitizeCell_(c.target_excerpt || c.Target_Excerpt || "")',
+    '  ];',
+    '}',
+    '',
+    'function listUserCmdRows_(sheet) {',
+    '  var lastRow = sheet.getLastRow();',
+    '  if (lastRow < 2) return [];',
+    '  var values = sheet.getRange(2, 1, lastRow - 1, USER_CMDS_HEADERS.length).getValues();',
+    '  var out = [];',
+    '  for (var i = 0; i < values.length; i++) {',
+    '    var row = values[i];',
+    '    if (!row[0]) continue;',
+    '    var obj = {};',
+    '    for (var c = 0; c < USER_CMDS_HEADERS.length; c++) {',
+    '      obj[USER_CMDS_HEADERS[c]] = row[c] === null || row[c] === undefined ? "" : row[c];',
+    '    }',
+    '    obj.id = String(obj.Command_ID || "");',
+    '    out.push(obj);',
+    '  }',
+    '  return out;',
+    '}',
+    '',
+    'function undoUserCmdRow_(cmd) {',
+    '  return {',
+    '    ok: false,',
+    '    error: "Voice-locked target: action " + String(cmd && (cmd.action || cmd.Action) || "") + " is not allowed",',
+    '    id: String(cmd && (cmd.id || cmd.Command_ID) || "")',
+    '  };',
     '}',
     '',
     'function deleteChunksForIntel_(chunkSheet, intelId) {',
@@ -9275,6 +11077,11 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     '      var rqSheet = getResearchSheet_();',
     '      var missions = listResearchRows_(rqSheet);',
     '      return jsonOut_({ ok: true, action: "list_queue", missions: missions, count: missions.length });',
+    '    }',
+    '    if (action === "list_user_commands") {',
+    '      var ucSheet = getUserCmdsSheet_();',
+    '      var ucRows = listUserCmdRows_(ucSheet);',
+    '      return jsonOut_({ ok: true, action: "list_user_commands", commands: ucRows, count: ucRows.length });',
     '    }',
     '    if (action === "pull_intel") {',
     '      var intelSheet = getIntelSheet_();',
@@ -9571,6 +11378,78 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     '      return jsonOut_({ ok: true, action: "verify_urls", results: results });',
     '    }',
     '',
+    '    /* ===================== Work Mode: User Commands ===================== */',
+    '    if (action === "append_user_command") {',
+    '      var uCmd = body.command || {};',
+    '      var uCid = uCmd.id || uCmd.Command_ID;',
+    '      if (!uCid) return jsonOut_({ ok: false, error: "Missing Command_ID" });',
+    '      if (isUserCmdVoiceLocked_(uCmd) && USER_CMD_LOCKED_ACTIONS.indexOf(String(uCmd.action || uCmd.Action || "COMMENT").toUpperCase()) < 0) {',
+    '        return jsonOut_(undoUserCmdRow_(uCmd));',
+    '      }',
+    '      var uSheet = getUserCmdsSheet_();',
+    '      var uRow = findRowById_(uSheet, uCid);',
+    '      var uData = userCmdToRow_(uCmd);',
+    '      if (uRow > 0) {',
+    '        uSheet.getRange(uRow, 1, 1, USER_CMDS_HEADERS.length).setValues([uData]);',
+    '      } else {',
+    '        uSheet.getRange(uSheet.getLastRow() + 1, 1, 1, USER_CMDS_HEADERS.length).setValues([uData]);',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "append_user_command", id: String(uCid) });',
+    '    }',
+    '',
+    '    if (action === "bulk_user_commands") {',
+    '      var ubSheet = getUserCmdsSheet_();',
+    '      var ubList = Array.isArray(body.commands) ? body.commands : [];',
+    '      var ubIdMap = {};',
+    '      var ubLast = ubSheet.getLastRow();',
+    '      if (ubLast >= 2) {',
+    '        var ubIds = ubSheet.getRange(2, 1, ubLast - 1, 1).getValues();',
+    '        for (var ubi = 0; ubi < ubIds.length; ubi++) ubIdMap[String(ubIds[ubi][0])] = ubi + 2;',
+    '      }',
+    '      var ubNew = [];',
+    '      var ubUpserted = 0;',
+    '      var ubRejected = 0;',
+    '      for (var uci = 0; uci < ubList.length; uci++) {',
+    '        var ubCmd = ubList[uci] || {};',
+    '        var ubCid = ubCmd.id || ubCmd.Command_ID;',
+    '        if (!ubCid) continue;',
+    '        if (isUserCmdVoiceLocked_(ubCmd) && USER_CMD_LOCKED_ACTIONS.indexOf(String(ubCmd.action || ubCmd.Action || "COMMENT").toUpperCase()) < 0) {',
+    '          ubRejected++;',
+    '          continue;',
+    '        }',
+    '        var ubVals = userCmdToRow_(ubCmd);',
+    '        if (ubIdMap[String(ubCid)]) {',
+    '          ubSheet.getRange(ubIdMap[String(ubCid)], 1, 1, USER_CMDS_HEADERS.length).setValues([ubVals]);',
+    '        } else {',
+    '          ubNew.push(ubVals);',
+    '          ubIdMap[String(ubCid)] = ubLast + ubNew.length;',
+    '        }',
+    '        ubUpserted++;',
+    '      }',
+    '      if (ubNew.length > 0) {',
+    '        ubSheet.getRange(ubSheet.getLastRow() + 1, 1, ubNew.length, USER_CMDS_HEADERS.length).setValues(ubNew);',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "bulk_user_commands", count: ubUpserted, rejected: ubRejected });',
+    '    }',
+    '',
+    '    if (action === "delete_user_command") {',
+    '      var udId = body.id || body.Command_ID;',
+    '      if (!udId) return jsonOut_({ ok: false, error: "Missing id" });',
+    '      var udSheet = getUserCmdsSheet_();',
+    '      var udRow = findRowById_(udSheet, udId);',
+    '      if (udRow > 0) {',
+    '        udSheet.deleteRow(udRow);',
+    '        return jsonOut_({ ok: true, action: "delete_user_command", id: String(udId), deleted: true });',
+    '      }',
+    '      return jsonOut_({ ok: true, action: "delete_user_command", id: String(udId), deleted: false });',
+    '    }',
+    '',
+    '    if (action === "list_user_commands") {',
+    '      var ulSheet = getUserCmdsSheet_();',
+    '      var ulRows = listUserCmdRows_(ulSheet);',
+    '      return jsonOut_({ ok: true, action: "list_user_commands", commands: ulRows, count: ulRows.length });',
+    '    }',
+    '',
     '    return jsonOut_({ ok: false, error: "Unknown action: " + action });',
     '  } catch (err) {',
     '    return jsonOut_({ ok: false, error: String(err) });',
@@ -9645,6 +11524,14 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
 
   function saveQueue() {
     safeStorageSet(STORAGE_QUEUE_KEY, JSON.stringify(state.queue));
+  }
+
+  function loadUserQueue() {
+    return loadArrayFromStorage(STORAGE_USER_CMD_QUEUE_KEY);
+  }
+
+  function saveUserQueue() {
+    safeStorageSet(STORAGE_USER_CMD_QUEUE_KEY, JSON.stringify(state.userQueue));
   }
 
   function loadResearchQueue() {
@@ -9777,6 +11664,71 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
       updated_at: src.updated_at || new Date().toISOString(),
       sync_state: src.sync_state || defaultSyncState || 'local_only',
       sync_error: src.sync_error || ''
+    };
+  }
+
+  /**
+   * Normalize a Work Mode "User Command" (destined for the "User Commands" sheet tab).
+   * Voice-locked policy is enforced conservatively here too: a voice-locked target
+   * can only carry ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, or COMMENT.
+   */
+  var USER_LOCKED_ACTIONS = ['ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+  var USER_ALL_ACTIONS = ['REWRITE', 'REPLACE', 'INSERT_AFTER', 'CUT', 'ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+
+  function normalizeUserCommand(raw, defaultSyncState) {
+    var src = raw || {};
+    var now = new Date().toISOString();
+    var id = String(src.id || src.Command_ID || generateId('UCMD'));
+    var createdAt = String(src.created_at || src.Created_At || now);
+    var targetType = String(src.target_type || src.Target_Type || 'PARA').toUpperCase() === 'LINE' ? 'LINE' : 'PARA';
+    var section = String(src.section || src.Section || '');
+    var pId = String(src.p_id || src.P_ID || '');
+    var lId = String(src.l_id || src.L_ID || '');
+    var pHash = extractIdHash(pId, src.p_hash || src.P_Hash);
+    var lHash = extractIdHash(lId, src.l_hash || src.L_Hash);
+    var voiceRaw = src.voice_locked !== undefined ? src.voice_locked : src.Voice_Locked;
+    var voiceLocked = voiceRaw === true || String(voiceRaw).toLowerCase() === 'true';
+    var action = String(src.action || src.Action || (targetType === 'LINE' ? 'REWRITE' : 'COMMENT')).toUpperCase().replace(/[\s-]+/g, '_');
+    if (USER_ALL_ACTIONS.indexOf(action) < 0) action = 'COMMENT';
+    if (voiceLocked && USER_LOCKED_ACTIONS.indexOf(action) < 0) {
+      action = targetType === 'LINE' ? 'COMMENT' : 'FRAME_APPEND';
+    }
+    var status = String(src.status || src.Status || 'QUEUED').toUpperCase();
+    if (status !== 'QUEUED') status = 'QUEUED';
+    var syncRaw = String(src.sync_state || defaultSyncState || 'local_only');
+    var syncState = (syncRaw === 'synced' || syncRaw === 'pending_sync' || syncRaw === 'error') ? syncRaw : 'local_only';
+    var commandText = String(src.command_text || src.Command_Text || '');
+    var targetExcerpt = String(src.target_excerpt || src.Target_Excerpt || '');
+    return {
+      id: id,
+      Command_ID: id,
+      created_at: createdAt,
+      Created_At: createdAt,
+      target_type: targetType,
+      Target_Type: targetType,
+      section: section,
+      Section: section,
+      p_id: pId,
+      P_ID: pId,
+      p_hash: pHash,
+      P_Hash: pHash,
+      l_id: lId,
+      L_ID: lId,
+      l_hash: lHash,
+      L_Hash: lHash,
+      voice_locked: voiceLocked,
+      Voice_Locked: voiceLocked,
+      action: action,
+      Action: action,
+      status: status,
+      Status: status,
+      command_text: commandText,
+      Command_Text: commandText,
+      target_excerpt: targetExcerpt,
+      Target_Excerpt: targetExcerpt,
+      updated_at: now,
+      sync_state: syncState,
+      sync_error: String(src.sync_error || '')
     };
   }
 
@@ -10292,6 +12244,220 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
   }
 
   /* -------------------------------------------------------------------------- */
+  /*  Work Mode — User Commands queue ("User Commands" sheet tab)                */
+  /* -------------------------------------------------------------------------- */
+  function firebasePutUserCommand(cfg, cmd) {
+    var url = firebaseEndpoint(cfg, 'user_commands/' + encodeURIComponent(cmd.id) + '.json');
+    return fetch(url, {
+      method: 'PUT',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(cmd)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return { ok: true, id: cmd.id };
+    });
+  }
+
+  function firebaseDeleteUserCommand(cfg, id) {
+    var url = firebaseEndpoint(cfg, 'user_commands/' + encodeURIComponent(id) + '.json');
+    return fetch(url, { method: 'DELETE', redirect: 'follow' }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return { ok: true, id: id };
+    });
+  }
+
+  function firebaseGetUserCommands(cfg) {
+    var url = firebaseEndpoint(cfg, 'user_commands.json');
+    return fetch(url, { method: 'GET', redirect: 'follow' }).then(function (res) {
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+      return res.json().then(function (data) {
+        if (!data || typeof data !== 'object') return [];
+        return Object.keys(data).map(function (key) {
+          var item = data[key];
+          if (item && typeof item === 'object') {
+            if (!item.id && !item.Command_ID) item.id = key;
+            return normalizeUserCommand(item, 'synced');
+          }
+          return null;
+        }).filter(Boolean);
+      });
+    });
+  }
+
+  function getUserCommands() {
+    return clone(state.userQueue);
+  }
+
+  function setUserCommandSyncState(id, syncState, errMsg) {
+    for (var i = 0; i < state.userQueue.length; i++) {
+      if (state.userQueue[i].id === String(id)) {
+        state.userQueue[i].sync_state = syncState;
+        state.userQueue[i].sync_error = errMsg || '';
+        saveUserQueue();
+        return state.userQueue[i];
+      }
+    }
+    return null;
+  }
+
+  function addUserCommand(cmd) {
+    var configured = isProviderConfigured();
+    var normalized = normalizeUserCommand(cmd, configured ? 'pending_sync' : 'local_only');
+    state.userQueue.unshift(normalized);
+    saveUserQueue();
+    emitChange('user_command_add', normalized);
+
+    if (configured && state.config.autoSync) {
+      pushUserCommands([normalized.id]).catch(function () { /* state already recorded + emitted */ });
+    }
+    return clone(normalized);
+  }
+
+  function deleteUserCommand(id) {
+    var targetId = String(id);
+    var idx = -1;
+    for (var i = 0; i < state.userQueue.length; i++) {
+      if (state.userQueue[i].id === targetId) { idx = i; break; }
+    }
+    if (idx < 0) return false;
+    var removed = state.userQueue[idx];
+    state.userQueue.splice(idx, 1);
+    saveUserQueue();
+    emitChange('user_command_delete', { id: targetId });
+
+    if (isProviderConfigured() && state.config.autoSync && removed.sync_state === 'synced') {
+      var cfg = state.config;
+      var req = null;
+      if (cfg.provider === 'sheets') req = sheetsPost(cfg, { action: 'delete_user_command', id: targetId });
+      else if (cfg.provider === 'firebase') req = firebaseDeleteUserCommand(cfg, targetId);
+      else if (cfg.provider === 'webhook') req = webhookPost(cfg, { action: 'delete_user_command', id: targetId, sent_at: new Date().toISOString() });
+      if (req && typeof req.catch === 'function') req.catch(function () { /* remote cleanup is best-effort */ });
+    }
+    return true;
+  }
+
+  function pushUserCommands(ids) {
+    var cfg = state.config;
+    if (!isProviderConfigured(cfg)) {
+      return Promise.resolve({ ok: false, skipped: true, reason: 'No cloud backend configured.', pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length });
+    }
+    if (state.userPushing) {
+      return Promise.resolve({ ok: false, skipped: true, reason: 'User command push already in progress.' });
+    }
+    var targets;
+    if (Object.prototype.toString.call(ids) === '[object Array]' && ids.length) {
+      var idSet = {};
+      for (var k = 0; k < ids.length; k++) idSet[String(ids[k])] = true;
+      targets = state.userQueue.filter(function (c) { return idSet[c.id]; });
+    } else {
+      targets = state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; });
+    }
+    if (!targets.length) return Promise.resolve({ ok: true, count: 0, pending: 0 });
+
+    state.userPushing = true;
+    for (var t = 0; t < targets.length; t++) {
+      targets[t].sync_state = 'pending_sync';
+      targets[t].sync_error = '';
+    }
+    saveUserQueue();
+    emitChange('user_command_pushing', { count: targets.length });
+
+    var promise;
+    if (cfg.provider === 'sheets') {
+      promise = sheetsPost(cfg, { action: 'bulk_user_commands', commands: targets });
+    } else if (cfg.provider === 'firebase') {
+      promise = Promise.all(targets.map(function (cmd) { return firebasePutUserCommand(cfg, cmd); }));
+    } else if (cfg.provider === 'webhook') {
+      promise = webhookPost(cfg, { action: 'bulk_user_commands', commands: targets, sent_at: new Date().toISOString() });
+    } else {
+      promise = Promise.reject(new Error('Unsupported cloud provider: ' + cfg.provider));
+    }
+
+    return promise.then(function (res) {
+      state.userPushing = false;
+      var pending = 0;
+      for (var i = 0; i < targets.length; i++) {
+        var live = setUserCommandSyncState(targets[i].id, 'synced', '');
+        if (!live) pending++; // deleted locally while pushing
+      }
+      state.config.lastSyncAt = new Date().toISOString();
+      state.config.connectionStatus = 'connected';
+      saveConfig();
+      var summary = {
+        ok: true,
+        count: targets.length,
+        rejected: res && typeof res.rejected === 'number' ? res.rejected : 0,
+        pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length
+      };
+      emitChange('user_command_push', summary);
+      return summary;
+    }).catch(function (err) {
+      state.userPushing = false;
+      var message = err && err.message ? err.message : String(err);
+      for (var i = 0; i < targets.length; i++) {
+        setUserCommandSyncState(targets[i].id, 'error', message);
+      }
+      state.config.connectionStatus = 'error';
+      saveConfig();
+      var fail = { ok: false, error: message, pending: state.userQueue.filter(function (c) { return c.sync_state !== 'synced'; }).length };
+      emitChange('user_command_push_error', fail);
+      return fail;
+    });
+  }
+
+  function mergeCloudUserCommands(cloudRows) {
+    var byId = {};
+    var i;
+    for (i = 0; i < state.userQueue.length; i++) byId[state.userQueue[i].id] = state.userQueue[i];
+    var added = 0;
+    var updated = 0;
+    for (i = 0; i < cloudRows.length; i++) {
+      var remote = normalizeUserCommand(cloudRows[i], 'synced');
+      var existing = byId[remote.id];
+      if (!existing) {
+        state.userQueue.push(remote);
+        byId[remote.id] = remote;
+        added++;
+      } else if (existing.sync_state === 'synced' || existing.sync_state === 'local_only') {
+        var idx = state.userQueue.indexOf(existing);
+        if (idx >= 0) {
+          state.userQueue[idx] = Object.assign({}, remote, { created_at: remote.created_at || existing.created_at, Created_At: remote.Created_At || existing.Created_At });
+          updated++;
+        }
+      }
+    }
+    saveUserQueue();
+    return { added: added, updated: updated, total: state.userQueue.length };
+  }
+
+  function pullUserCommands() {
+    var cfg = state.config;
+    if (!isProviderConfigured(cfg)) {
+      return Promise.reject(new Error('No cloud backend configured.'));
+    }
+    var listPromise;
+    if (cfg.provider === 'sheets') {
+      listPromise = sheetsGet(cfg, { action: 'list_user_commands' }).then(function (data) {
+        if (data && data.ok === false) throw new Error(data.error || 'Sheets backend rejected list_user_commands');
+        return data && Array.isArray(data.commands) ? data.commands : [];
+      });
+    } else if (cfg.provider === 'firebase') {
+      listPromise = firebaseGetUserCommands(cfg);
+    } else {
+      return Promise.reject(new Error('Pull User Commands is supported for Google Sheets and Firebase RTDB.'));
+    }
+    return listPromise.then(function (rows) {
+      var summary = mergeCloudUserCommands(rows);
+      state.config.lastSyncAt = new Date().toISOString();
+      state.config.connectionStatus = 'connected';
+      saveConfig();
+      emitChange('user_command_pull', summary);
+      return summary;
+    });
+  }
+
+  /* -------------------------------------------------------------------------- */
   /*  Public API Methods (v1.0 Backwards-Compatible + v2.0 Research Pipeline)   */
   /* -------------------------------------------------------------------------- */
   function init(opts) {
@@ -10309,12 +12475,16 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     state.queue = loadQueue().map(function (c) {
       return normalizeCommand(c, c.sync_state || 'local_only');
     });
+    state.userQueue = loadUserQueue().map(function (c) {
+      return normalizeUserCommand(c, c.sync_state || 'local_only');
+    });
     state.researchQueue = loadResearchQueue().map(function (m) {
       return normalizeMission(m, m.sync_state || 'local_only');
     });
     state.intelMeta = loadIntelMeta();
     saveConfig();
     saveQueue();
+    saveUserQueue();
     saveResearchQueue();
     saveIntelMeta();
     state.initialized = true;
@@ -11067,11 +13237,11 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
       body.innerHTML = [
         '<ol class="ap-cs-steps">',
         '  <li>' + openStep + '</li>',
-        '  <li>Replace the editor contents with <code>Code.gs</code> v2.0 below (adds <code>Research_Queue</code>, <code>External_Intel</code>, <code>Intel_Chunks</code>, and <code>proxy_search</code>) and click <strong>Save</strong>.</li>',
+        '  <li>Replace the editor contents with <code>Code.gs</code> v2.0 below (adds <code>Research_Queue</code>, <code>External_Intel</code>, <code>Intel_Chunks</code>, <code>User Commands</code>, and <code>proxy_search</code>; the <code>User Commands</code> tab is created on first push) and click <strong>Save</strong>.</li>',
         '  <li>Click <strong>Deploy → New deployment → Web app</strong> (or manage existing deployment → New version), set <strong>Who has access: Anyone</strong>, and paste the Web App URL below.</li>',
         '</ol>',
         '<div class="ap-cs-code-wrap">',
-        '  <div class="ap-cs-code-head"><span>Code.gs v2.0 (Tabs: <strong>Commands, Research_Queue, External_Intel, Intel_Chunks</strong>)</span><button type="button" class="ap-cs-btn ap-cs-btn-sm" id="ap-cs-copy-gs">Copy Code.gs v2.0</button></div>',
+        '  <div class="ap-cs-code-head"><span>Code.gs v2.0 (Tabs: <strong>Commands, Research_Queue, External_Intel, Intel_Chunks, User Commands</strong>)</span><button type="button" class="ap-cs-btn ap-cs-btn-sm" id="ap-cs-copy-gs">Copy Code.gs v2.0</button></div>',
         '  <pre class="ap-cs-code" id="ap-cs-gs-preview">' + escapeHtml(APPS_SCRIPT_CODE) + '</pre>',
         '</div>',
         '<div class="ap-cs-field">',
@@ -11366,7 +13536,16 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     updateIntelStatus: updateIntelStatus,
     proxySearch: proxySearch,
     exportResearchOutbox: exportResearchOutbox,
-    importIntelJson: importIntelJson
+    importIntelJson: importIntelJson,
+
+    // Work Mode → "User Commands" tab API
+    USER_COMMAND_COLUMNS: USER_COMMAND_COLUMNS.slice(),
+    getUserCommands: getUserCommands,
+    addUserCommand: addUserCommand,
+    deleteUserCommand: deleteUserCommand,
+    pushUserCommands: pushUserCommands,
+    pullUserCommands: pullUserCommands,
+    normalizeUserCommand: normalizeUserCommand
   };
 
   global.CloudSync = CloudSync;
@@ -11375,6 +13554,7 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
   if (!state.initialized) {
     state.config = loadConfig();
     state.queue = loadQueue();
+    state.userQueue = loadUserQueue();
     state.researchQueue = loadResearchQueue();
     state.intelMeta = loadIntelMeta();
   }
@@ -11500,9 +13680,10 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
 
   function loadCollapsedPref() {
     try {
-      return global.localStorage && global.localStorage.getItem(COLLAPSED_KEY) === '1';
+      // Default to the calm collapsed bar on first run; only expand when the user chose to ('0').
+      return !global.localStorage || global.localStorage.getItem(COLLAPSED_KEY) !== '0';
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
@@ -18063,15 +20244,58 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     cluster.setAttribute('aria-label', 'Atelier Utility Controls');
 
     cluster.innerHTML = [
-      '<button type="button" class="atelier-util-btn" id="atelier-cmdk-btn" title="Spotlight Command Palette (Cmd+K / Ctrl+K)">⌘K</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-audio-btn" title="Toggle Audio Reader">🔊 Audio</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-type-btn" title="Typography Tuner">Aa</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-theme-btn" title="Cycle Theme (T)">◐</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-zen-btn" title="Zen Focus Mode (Z)">⛶</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-shortcuts-btn" title="Keyboard Shortcuts (?)">?</button>'
+      '<button type="button" class="atelier-tools-btn" id="atelier-tools-btn" aria-haspopup="true" aria-expanded="false" title="Tools">Tools <span class="atelier-tools-caret" aria-hidden="true">▾</span></button>',
+      '<div class="atelier-tools-menu" id="atelier-tools-menu" role="menu" aria-label="Atelier Tools">',
+      '  <div class="atelier-tools-label">Tools</div>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-cmdk-btn" role="menuitem" title="Spotlight Command Palette (Cmd+K / Ctrl+K)"><span class="util-ico">⌘</span><span class="util-label">Spotlight Palette</span><kbd>⌘K</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-audio-btn" role="menuitem" title="Toggle Audio Reader"><span class="util-ico">🔊</span><span class="util-label">Audio Reader</span></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-type-btn" role="menuitem" title="Typography Tuner"><span class="util-ico">Aa</span><span class="util-label">Typography</span></button>',
+      '  <div class="atelier-tools-sep" role="separator"></div>',
+      '  <div class="atelier-tools-label">Diagnostics</div>',
+      '  <button type="button" class="atelier-util-btn" role="menuitem" data-proxy-target="#atelier-slop-radar-btn" title="Forensic Hash Slop Radar (Alt+D)"><span class="util-ico">⌖</span><span class="util-label">Slop Radar</span><kbd>Alt+D</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" role="menuitem" data-proxy-target="#atelier-alien-btn" title="Alien Intelligence Command Deck (Alt+X)"><span class="util-ico">👽</span><span class="util-label">Alien Lab</span><kbd>Alt+X</kbd></button>',
+      '  <div class="atelier-tools-sep" role="separator"></div>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-theme-btn" role="menuitem" title="Cycle Theme (T)"><span class="util-ico">◐</span><span class="util-label">Cycle Theme</span><kbd>T</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-zen-btn" role="menuitem" title="Zen Focus Mode (Z)"><span class="util-ico">⛶</span><span class="util-label">Zen Focus</span><kbd>Z</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-shortcuts-btn" role="menuitem" title="Keyboard Shortcuts (?)"><span class="util-ico">?</span><span class="util-label">Shortcuts</span><kbd>?</kbd></button>',
+      '</div>'
     ].join('');
 
     topbar.appendChild(cluster);
+
+    // Single "Tools ▾" entry point: wires the menu, keeps all legacy button IDs working.
+    (function bindToolsMenu() {
+      const toolsBtn = cluster.querySelector('#atelier-tools-btn');
+      const toolsMenu = cluster.querySelector('#atelier-tools-menu');
+      if (!toolsBtn || !toolsMenu) return;
+      function setToolsOpen(open) {
+        toolsBtn.classList.toggle('is-active', open);
+        toolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toolsMenu.classList.toggle('is-open', open);
+      }
+      toolsBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setToolsOpen(!toolsMenu.classList.contains('is-open'));
+      });
+      toolsMenu.addEventListener('click', function (e) {
+        const item = e.target && e.target.closest ? e.target.closest('.atelier-util-btn') : null;
+        if (!item) return;
+        const proxySel = item.getAttribute('data-proxy-target');
+        if (proxySel) {
+          const real = document.querySelector(proxySel);
+          if (real) real.click();
+        }
+        setToolsOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!toolsMenu.classList.contains('is-open')) return;
+        if (cluster.contains(e.target)) return;
+        setToolsOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toolsMenu.classList.contains('is-open')) setToolsOpen(false);
+      });
+    })();
 
     document.getElementById('atelier-cmdk-btn').addEventListener('click', function () {
       openCommandPalette();
@@ -24011,6 +26235,1949 @@ html[data-theme="parchment"] .atelier-tab-btn.is-active {
     computeAllTelemetry,
     computeEngineTelemetry,
     version: '4.0'
+  };
+})(window);
+</script>
+  <script>/* ============================================================================
+ * ANTI-PHILOSOPHY v28 - Work Mode Engine (window.WorkMode)
+ *
+ * One focused, full-screen surface for three jobs:
+ *   1. Read the manuscript (Paragraph <-> Line granularity) with hash IDs + word counts.
+ *   2. Hear it read aloud through output-only window.speechSynthesis, with an
+ *      instant Stop, pause/resume, 0.5x-3x rate and voice selection.
+ *   3. Queue edit commands bound to the active P_ID / P_Hash / L_ID / L_Hash.
+ *      Commands persist locally and push to the "User Commands" sheet tab when
+ *      CloudSync is configured; Copy TSV / CSV / Sheet Setup always work offline.
+ *
+ * Voice-lock policy (source of truth: BOOK_GRAPH.paragraphs[].voice_protected):
+ *   locked targets  -> ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, COMMENT (default ENDNOTE_ADD)
+ *   unlocked targets -> all of the above + REWRITE, REPLACE, INSERT_AFTER, CUT
+ *
+ * Keyboard while Work Mode is open (capture-phase, window level):
+ *   Space = play/pause · Left/Right = previous/next · X = stop speech · Esc = exit
+ *   Ctrl/Cmd+Enter in the command box = queue command
+ * Closed: W or Alt+W opens Work Mode (ignored while typing in a field).
+ * ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var doc = global.document;
+  if (!doc) return;
+
+  var OVERLAY_ID = 'work-mode';
+  var TOAST_ID = 'wm-toast';
+  var VIEW_KEY = 'ap_wm_view_v1';
+  var TTS_PREFS_KEY = 'ap_wm_tts_v1';
+  var POS_KEY = 'ap_wm_pos_v1';
+  var FALLBACK_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
+  var FALLBACK_COLUMNS = [
+    'Command_ID', 'Created_At', 'Target_Type', 'Section', 'P_ID', 'P_Hash',
+    'L_ID', 'L_Hash', 'Voice_Locked', 'Action', 'Status', 'Command_Text', 'Target_Excerpt'
+  ];
+
+  var RATE_MIN = 0.5;
+  var RATE_MAX = 3.0;
+  var RATE_STEP = 0.05;
+  var DEFAULT_RATE = 1.15;
+  var CHUNK_MAX = 180;
+  var EXCERPT_MAX = 600;
+  var PRESETS = [0.75, 1.0, 1.25, 1.5, 2.0, 3.0];
+
+  var LOCKED_ACTIONS = ['ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+  var UNLOCKED_ACTIONS = ['REWRITE', 'REPLACE', 'INSERT_AFTER', 'CUT', 'ENDNOTE_ADD', 'FRAME_APPEND', 'FACT_CHECK', 'COMMENT'];
+  var ACTION_LABELS = {
+    REWRITE: 'Rewrite',
+    REPLACE: 'Replace',
+    INSERT_AFTER: 'Insert after',
+    CUT: 'Cut',
+    ENDNOTE_ADD: 'Endnote add',
+    FRAME_APPEND: 'Frame append',
+    FACT_CHECK: 'Fact check',
+    COMMENT: 'Comment'
+  };
+  var ACTION_PLACEHOLDERS = {
+    REWRITE: 'Rewrite instruction: keep the argument, tighten the prose, no em-dashes or AI clichés...',
+    REPLACE: 'Replace the target with: ...',
+    INSERT_AFTER: 'Insert after the target: ...',
+    CUT: 'Cut the target and say why: ...',
+    ENDNOTE_ADD: 'Endnote to add (anchored here, prose untouched): ...',
+    FRAME_APPEND: 'Framing note to append (prose untouched): ...',
+    FACT_CHECK: 'Claim to fact-check: ...',
+    COMMENT: 'Editorial note for the editor / AI: ...'
+  };
+
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8L20 12 7 4.6z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.6" width="4.2" height="14.8" rx="1"/><rect x="13.8" y="4.6" width="4.2" height="14.8" rx="1"/></svg>';
+  var ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+
+  var root = null;
+  var state = {
+    booted: false,
+    open: false,
+    view: 'para',
+    paras: [],
+    paraById: {},
+    paraOrder: {},
+    parasBySection: {},
+    sections: [],
+    sectionMeta: {},
+    lineIndex: {},
+    lineOrder: {},
+    flatLines: [],
+    section: '',
+    paraId: '',
+    lineId: '',
+    ctx: null,
+    lastFocus: null,
+    toastTimer: null,
+    statusTimer: null,
+    cfgSig: '',
+    prefs: { rate: DEFAULT_RATE, voiceURI: '' },
+    tts: {
+      playing: false,
+      paused: false,
+      error: '',
+      session: 0,
+      queue: [],
+      qIdx: 0,
+      currentText: '',
+      voices: [],
+      resumeGuardTimer: null,
+      speakDelayTimer: null,
+      chunkWatchTimer: null,
+      chunkToken: 0
+    }
+  };
+
+  /* -------------------------------------------------------------------------- */
+  /*  Small utilities                                                           */
+  /* -------------------------------------------------------------------------- */
+  function $(id) { return doc.getElementById(id); }
+
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hashOf(id) {
+    var s = String(id || '');
+    var i = s.lastIndexOf('-');
+    return i > -1 ? s.slice(i + 1) : s;
+  }
+
+  function countWords(text) {
+    var t = String(text || '').trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function storageGet(key) {
+    try { return global.localStorage ? global.localStorage.getItem(key) : null; } catch (e) { return null; }
+  }
+
+  function storageSet(key, val) {
+    try { if (global.localStorage) global.localStorage.setItem(key, val); } catch (e) { /* quota / private mode */ }
+  }
+
+  function prefersReducedMotion() {
+    try { return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+
+  function fmtRate(r) {
+    var n = Math.round(Number(r) * 100) / 100;
+    var s = n.toFixed(2);
+    if (s.charAt(s.length - 1) === '0') s = s.slice(0, -1);
+    return s;
+  }
+
+  function genCmdId() {
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' +
+      String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + String(d.getSeconds()).padStart(2, '0');
+    var rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'UCMD-' + stamp + '-' + rnd;
+  }
+
+  function paraText(p) {
+    if (!p) return '';
+    var parts = [];
+    var lines = p.lines || [];
+    for (var i = 0; i < lines.length; i++) {
+      var t = String(lines[i].text || '').trim();
+      if (t) parts.push(t);
+    }
+    return parts.join(' ');
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Index (BOOK_GRAPH)                                                        */
+  /* -------------------------------------------------------------------------- */
+  function buildIndex() {
+    var g = global.BOOK_GRAPH;
+    if (!g || !Array.isArray(g.paragraphs) || !g.paragraphs.length) return false;
+    state.paras = g.paragraphs;
+    state.paraById = {};
+    state.paraOrder = {};
+    state.parasBySection = {};
+    state.sections = [];
+    state.sectionMeta = {};
+    state.lineIndex = {};
+    state.lineOrder = {};
+    state.flatLines = [];
+
+    for (var i = 0; i < g.paragraphs.length; i++) {
+      var p = g.paragraphs[i];
+      var pid = String(p.p_id || '');
+      if (!pid) continue;
+      state.paraById[pid] = p;
+      state.paraOrder[pid] = i;
+      var sec = String(p.section || '');
+      if (!state.parasBySection[sec]) {
+        state.parasBySection[sec] = [];
+        state.sections.push(sec);
+        state.sectionMeta[sec] = { title: p.section_title || sec, words: 0, paras: 0 };
+      }
+      state.parasBySection[sec].push(p);
+      state.sectionMeta[sec].words += Number(p.word_count) || countWords(paraText(p));
+      state.sectionMeta[sec].paras += 1;
+
+      var lines = p.lines || [];
+      for (var j = 0; j < lines.length; j++) {
+        var ln = lines[j];
+        var lid = String(ln.line_id || '');
+        if (!lid) continue;
+        var rec = { para: p, line: ln, lineIdx: j, words: countWords(ln.text), text: String(ln.text || '') };
+        state.lineIndex[lid] = rec;
+        state.lineOrder[lid] = state.flatLines.length;
+        state.flatLines.push(rec);
+      }
+    }
+    return state.paras.length > 0;
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Prefs / position                                                          */
+  /* -------------------------------------------------------------------------- */
+  function loadPrefs() {
+    state.prefs = { rate: DEFAULT_RATE, voiceURI: '' };
+    try {
+      var raw = storageGet(TTS_PREFS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          var r = Number(p.rate);
+          if (isFinite(r)) state.prefs.rate = Math.round(clamp(r, RATE_MIN, RATE_MAX) * 100) / 100;
+          if (typeof p.voiceURI === 'string') state.prefs.voiceURI = p.voiceURI;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    var v = storageGet(VIEW_KEY);
+    state.view = v === 'line' ? 'line' : 'para';
+  }
+
+  function savePrefs() {
+    storageSet(TTS_PREFS_KEY, JSON.stringify({ rate: state.prefs.rate, voiceURI: state.prefs.voiceURI }));
+  }
+
+  function savePos() {
+    if (!state.paraId) return;
+    storageSet(POS_KEY, JSON.stringify({ p_id: state.paraId, l_id: state.view === 'line' ? state.lineId : '', section: state.section, view: state.view }));
+  }
+
+  function restorePosition() {
+    var saved = null;
+    try {
+      var raw = storageGet(POS_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (e) { saved = null; }
+
+    var p = saved && saved.p_id ? state.paraById[saved.p_id] : null;
+    if (p) {
+      state.paraId = p.p_id;
+      state.section = p.section || state.sections[0] || '';
+      if (state.view === 'line') {
+        var lid = saved && saved.l_id && state.lineIndex[saved.l_id] && state.lineIndex[saved.l_id].para.p_id === p.p_id ? saved.l_id : '';
+        state.lineId = lid || ((p.lines && p.lines[0]) ? p.lines[0].line_id : '');
+      } else {
+        state.lineId = '';
+      }
+      return;
+    }
+    var firstSec = state.sections[0] || '';
+    var firstParas = state.parasBySection[firstSec] || [];
+    var fp = firstParas[0] || state.paras[0];
+    state.section = firstSec;
+    state.paraId = fp ? fp.p_id : '';
+    state.lineId = (state.view === 'line' && fp && fp.lines && fp.lines[0]) ? fp.lines[0].line_id : '';
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Toast                                                                     */
+  /* -------------------------------------------------------------------------- */
+  function wmToast(msg, isError) {
+    var el = $(TOAST_ID);
+    if (!el) {
+      el = doc.createElement('div');
+      el.id = TOAST_ID;
+      el.className = 'wm-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(el);
+    }
+    el.textContent = String(msg || '');
+    el.classList.toggle('is-error', !!isError);
+    el.classList.add('is-visible');
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = global.setTimeout(function () {
+      el.classList.remove('is-visible');
+      state.toastTimer = null;
+    }, isError ? 3600 : 2500);
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  CloudSync helpers (User Commands)                                         */
+  /* -------------------------------------------------------------------------- */
+  function cloudSync() { return global.CloudSync || null; }
+
+  function cloudConfig() {
+    var cs = cloudSync();
+    if (!cs || typeof cs.getConfig !== 'function') return null;
+    try { return cs.getConfig(); } catch (e) { return null; }
+  }
+
+  function isCloudConfigured() {
+    var cs = cloudSync();
+    if (!cs) return false;
+    if (typeof cs.isConnected === 'function') {
+      try { return !!cs.isConnected(); } catch (e) { /* fall through */ }
+    }
+    var cfg = cloudConfig();
+    if (!cfg) return false;
+    if (cfg.provider === 'sheets') return /^https?:\/\//i.test(String(cfg.sheetWebAppUrl || '').trim());
+    if (cfg.provider === 'firebase') return /^https?:\/\//i.test(String(cfg.firebaseDbUrl || '').trim());
+    if (cfg.provider === 'webhook') return /^https?:\/\//i.test(String(cfg.webhookUrl || '').trim());
+    return false;
+  }
+
+  function configSignature() {
+    var cfg = cloudConfig();
+    if (!cfg) return 'none';
+    return [cfg.provider, cfg.sheetWebAppUrl, cfg.firebaseDbUrl, cfg.webhookUrl, cfg.connectionStatus, cfg.lastSyncAt].join('|');
+  }
+
+  function fallbackQueueRead() {
+    try {
+      var raw = storageGet(FALLBACK_QUEUE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  function fallbackQueueWrite(arr) {
+    storageSet(FALLBACK_QUEUE_KEY, JSON.stringify(arr));
+  }
+
+  function fallbackQueueAdd(cmd) {
+    var now = new Date().toISOString();
+    var q = fallbackQueueRead();
+    q.unshift({
+      id: cmd.id, Command_ID: cmd.id,
+      created_at: now, Created_At: now,
+      target_type: cmd.target_type, Target_Type: cmd.target_type,
+      section: cmd.section, Section: cmd.section,
+      p_id: cmd.p_id, P_ID: cmd.p_id, p_hash: cmd.p_hash, P_Hash: cmd.p_hash,
+      l_id: cmd.l_id, L_ID: cmd.l_id, l_hash: cmd.l_hash, L_Hash: cmd.l_hash,
+      voice_locked: !!cmd.voice_locked, Voice_Locked: !!cmd.voice_locked,
+      action: cmd.action, Action: cmd.action,
+      status: 'QUEUED', Status: 'QUEUED',
+      command_text: cmd.command_text, Command_Text: cmd.command_text,
+      target_excerpt: cmd.target_excerpt, Target_Excerpt: cmd.target_excerpt,
+      sync_state: 'local_only', sync_error: ''
+    });
+    fallbackQueueWrite(q);
+  }
+
+  function readQueue() {
+    var cs = cloudSync();
+    if (cs && typeof cs.getUserCommands === 'function') {
+      try {
+        var q = cs.getUserCommands();
+        return Array.isArray(q) ? q : [];
+      } catch (e) { /* fall through */ }
+    }
+    return fallbackQueueRead();
+  }
+
+  function openSheetSetup() {
+    var cs = cloudSync();
+    if (cs && typeof cs.openModal === 'function') {
+      try {
+        cs.openModal();
+        // Move focus into the modal so typing never lands in the composer hidden behind it.
+        global.setTimeout(function () {
+          var modal = doc.getElementById('ap-v28-cloud-sync-modal');
+          if (!modal) return;
+          var first = modal.querySelector('.ap-cs-close, button, [href], input, select, textarea');
+          if (first && typeof first.focus === 'function') {
+            try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+          }
+        }, 30);
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    wmToast('CloudSync is not available in this build.', true);
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Speech (output-only window.speechSynthesis)                               */
+  /* -------------------------------------------------------------------------- */
+  function getSynth() {
+    try { return global.speechSynthesis || null; } catch (e) { return null; }
+  }
+
+  function clearResumeGuard() {
+    if (state.tts.resumeGuardTimer) { clearTimeout(state.tts.resumeGuardTimer); state.tts.resumeGuardTimer = null; }
+  }
+
+  function clearSpeakDelay() {
+    if (state.tts.speakDelayTimer) { clearTimeout(state.tts.speakDelayTimer); state.tts.speakDelayTimer = null; }
+  }
+
+  function clearChunkWatch() {
+    if (state.tts.chunkWatchTimer) { clearTimeout(state.tts.chunkWatchTimer); state.tts.chunkWatchTimer = null; }
+  }
+
+  function splitChunks(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+    var sentences = clean.match(/[^.!?\u2026]+[.!?\u2026]+["'\u201d\u2019)\]]*\s*|[^.!?\u2026]+$/g) || [clean];
+    var out = [];
+    var cur = '';
+    for (var i = 0; i < sentences.length; i++) {
+      var s = String(sentences[i] || '').trim();
+      if (!s) continue;
+      if (s.length > CHUNK_MAX) {
+        if (cur) { out.push(cur); cur = ''; }
+        var words = s.split(' ');
+        var buf = '';
+        for (var w = 0; w < words.length; w++) {
+          var word = words[w];
+          if (buf && (buf + ' ' + word).length > CHUNK_MAX) { out.push(buf); buf = word; }
+          else buf = buf ? buf + ' ' + word : word;
+        }
+        if (buf) out.push(buf);
+        continue;
+      }
+      if (cur && (cur + ' ' + s).length > CHUNK_MAX) { out.push(cur); cur = s; }
+      else cur = cur ? cur + ' ' + s : s;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  /**
+   * Queue speech from the active target to the end of the current section.
+   * Paragraph view -> paragraphs from the active one onward.
+   * Line view      -> lines from the active one onward.
+   * Each item keeps the p_id / line_id it came from so the active highlight follows speech.
+   */
+  function buildSpeechQueue() {
+    var q = [];
+    var p = state.paraById[state.paraId];
+    if (!p) return q;
+    var paras = state.parasBySection[state.section] || [];
+    var i, j, text;
+
+    if (state.view === 'line') {
+      var startLid = state.lineId;
+      if (!startLid || !state.lineIndex[startLid]) startLid = (p.lines && p.lines[0]) ? p.lines[0].line_id : '';
+      var startedLine = false;
+      for (i = 0; i < paras.length; i++) {
+        var pp = paras[i];
+        var lines = pp.lines || [];
+        for (j = 0; j < lines.length; j++) {
+          var lid = lines[j].line_id;
+          if (lid === startLid) startedLine = true;
+          if (!startedLine) continue;
+          text = String(lines[j].text || '');
+          var lineChunks = splitChunks(text);
+          for (var c = 0; c < lineChunks.length; c++) q.push({ pId: pp.p_id, lId: lid, text: lineChunks[c] });
+        }
+      }
+      return q;
+    }
+
+    var startedPara = false;
+    for (i = 0; i < paras.length; i++) {
+      var pk = paras[i];
+      if (pk.p_id === state.paraId) startedPara = true;
+      if (!startedPara) continue;
+      var chunks = splitChunks(paraText(pk));
+      for (var k = 0; k < chunks.length; k++) q.push({ pId: pk.p_id, lId: '', text: chunks[k] });
+    }
+    return q;
+  }
+
+  function ttsCancelHard() {
+    var synth = getSynth();
+    if (!synth) return;
+    try { if (synth.paused) synth.resume(); } catch (e) { /* ignore */ }
+    try { synth.cancel(); } catch (e2) { /* ignore */ }
+    try {
+      global.setTimeout(function () {
+        try { synth.cancel(); } catch (e3) { /* ignore */ }
+      }, 60);
+    } catch (e4) { /* ignore */ }
+  }
+
+  function stopTts() {
+    clearResumeGuard();
+    clearSpeakDelay();
+    clearChunkWatch();
+    state.tts.chunkToken += 1;
+    state.tts.session += 1;
+    state.tts.playing = false;
+    state.tts.paused = false;
+    state.tts.error = '';
+    state.tts.queue = [];
+    state.tts.qIdx = 0;
+    state.tts.currentText = '';
+    ttsCancelHard();
+    if (state.booted) renderTts();
+  }
+
+  function pauseTts() {
+    var synth = getSynth();
+    if (!state.tts.playing || state.tts.paused) return;
+    clearResumeGuard();
+    state.tts.paused = true;
+    try { if (synth && synth.speaking) synth.pause(); } catch (e) { /* ignore */ }
+    renderTts();
+  }
+
+  function resumeTts() {
+    var synth = getSynth();
+    if (!state.tts.playing || !state.tts.paused) return;
+    var mySession = state.tts.session;
+    state.tts.paused = false;
+    try { if (synth) synth.resume(); } catch (e) { /* ignore */ }
+    renderTts();
+    clearResumeGuard();
+    // Some engines ignore resume() after pause; if nothing is speaking shortly after, re-speak the chunk.
+    state.tts.resumeGuardTimer = global.setTimeout(function () {
+      state.tts.resumeGuardTimer = null;
+      if (state.tts.session !== mySession || !state.tts.playing || state.tts.paused) return;
+      var s = getSynth();
+      if (!s) return;
+      var stuck = false;
+      try { stuck = !!s.paused || (!s.speaking && !s.pending); } catch (e) { /* ignore */ }
+      if (stuck) speakCurrentAfterCancel();
+    }, 450);
+  }
+
+  function restartCurrentChunk() {
+    if (!state.tts.playing) return;
+    clearResumeGuard();
+    state.tts.paused = false;
+    speakCurrentAfterCancel();
+  }
+
+  /**
+   * Cancel the in-flight utterance and speak the chunk at qIdx again.
+   * A tiny delay avoids the Chrome race where speak() immediately after cancel() is swallowed.
+   */
+  function speakCurrentAfterCancel() {
+    clearSpeakDelay();
+    clearChunkWatch();
+    state.tts.chunkToken += 1;
+    state.tts.session += 1;
+    var mySession = state.tts.session;
+    var synth = getSynth();
+    if (synth) {
+      try { if (synth.paused) synth.resume(); } catch (e) { /* ignore */ }
+      try { synth.cancel(); } catch (e2) { /* ignore */ }
+    }
+    renderTts();
+    state.tts.speakDelayTimer = global.setTimeout(function () {
+      state.tts.speakDelayTimer = null;
+      if (state.tts.session !== mySession || !state.tts.playing || state.tts.paused) return;
+      speakCurrent();
+    }, 55);
+  }
+
+  function startTts() {
+    if (!state.booted) return;
+    var synth = getSynth();
+    if (!synth || typeof global.SpeechSynthesisUtterance !== 'function') {
+      wmToast('Speech synthesis is not supported in this browser.', true);
+      return;
+    }
+    clearResumeGuard();
+    var q = buildSpeechQueue();
+    if (!q.length) {
+      wmToast('Nothing to read from this target.', true);
+      return;
+    }
+    state.tts.queue = q;
+    state.tts.qIdx = 0;
+    state.tts.playing = true;
+    state.tts.paused = false;
+    state.tts.error = '';
+    state.tts.currentText = q[0].text;
+    renderTts();
+    speakCurrentAfterCancel();
+  }
+
+  function finishTts() {
+    clearResumeGuard();
+    clearSpeakDelay();
+    clearChunkWatch();
+    state.tts.chunkToken += 1;
+    state.tts.session += 1;
+    state.tts.playing = false;
+    state.tts.paused = false;
+    state.tts.queue = [];
+    state.tts.qIdx = 0;
+    state.tts.currentText = '';
+    renderTts();
+    wmToast('End of section reached');
+  }
+
+  function speakCurrent() {
+    var synth = getSynth();
+    if (!synth || !state.tts.playing || state.tts.paused) return;
+    if (state.tts.qIdx >= state.tts.queue.length) { finishTts(); return; }
+
+    var item = state.tts.queue[state.tts.qIdx];
+    // Move the reading target forward with the speech (no restart, no extra toast).
+    if (item.pId && item.pId !== state.paraId) {
+      applyTarget(item.pId, item.lId || null, { fromTts: true });
+    } else if (item.lId && state.view === 'line' && item.lId !== state.lineId) {
+      applyTarget(item.pId, item.lId, { fromTts: true });
+    }
+
+    clearChunkWatch();
+    var token = ++state.tts.chunkToken;
+    state.tts.currentText = item.text;
+    var session = state.tts.session;
+    var u;
+    try {
+      u = new global.SpeechSynthesisUtterance(item.text);
+    } catch (e) {
+      state.tts.error = 'Speech engine error';
+      state.tts.playing = false;
+      state.tts.paused = false;
+      renderTts();
+      wmToast('Speech engine error.', true);
+      return;
+    }
+    u.rate = clamp(state.prefs.rate, RATE_MIN, RATE_MAX);
+    u.pitch = 1;
+    u.volume = 1;
+    if (state.prefs.voiceURI) {
+      var chosen = null;
+      for (var i = 0; i < state.tts.voices.length; i++) {
+        if (state.tts.voices[i].voiceURI === state.prefs.voiceURI) { chosen = state.tts.voices[i]; break; }
+      }
+      if (chosen) {
+        try { u.voice = chosen; u.lang = chosen.lang || ''; } catch (e2) { /* voice may be unavailable */ }
+      }
+    }
+    function stillCurrent() {
+      return session === state.tts.session && token === state.tts.chunkToken && state.tts.playing;
+    }
+    function advanceChunk() {
+      if (!stillCurrent()) return;
+      clearChunkWatch();
+      if (state.tts.qIdx < state.tts.queue.length - 1) {
+        state.tts.qIdx += 1;
+        if (!state.tts.paused) speakCurrent();
+      } else {
+        finishTts();
+      }
+    }
+    u.onend = advanceChunk;
+    u.onerror = function (ev) {
+      if (session !== state.tts.session || token !== state.tts.chunkToken) return;
+      var err = ev && ev.error ? String(ev.error) : 'unknown';
+      if (err === 'canceled' || err === 'interrupted' || err === 'aborted') return;
+      clearChunkWatch();
+      state.tts.chunkToken += 1;
+      state.tts.error = err;
+      state.tts.playing = false;
+      state.tts.paused = false;
+      renderTts();
+      wmToast('Speech error: ' + err, true);
+    };
+
+    renderTts();
+    try {
+      synth.speak(u);
+    } catch (e3) {
+      clearChunkWatch();
+      state.tts.chunkToken += 1;
+      state.tts.error = String((e3 && e3.message) || e3);
+      state.tts.playing = false;
+      state.tts.paused = false;
+      renderTts();
+      wmToast('Could not start speech.', true);
+      return;
+    }
+    // Watchdog: some Chromium builds silently drop an utterance (no onend, not speaking).
+    // If the engine reports idle 1.8s after speak(), move to the next chunk instead of hanging.
+    state.tts.chunkWatchTimer = global.setTimeout(function () {
+      state.tts.chunkWatchTimer = null;
+      if (!stillCurrent() || state.tts.paused) return;
+      var s = getSynth();
+      if (!s) return;
+      var idle = false;
+      try { idle = !s.speaking && !s.pending && !s.paused; } catch (e4) { /* ignore */ }
+      if (idle) advanceChunk();
+    }, 1800);
+  }
+
+  function togglePlay() {
+    if (!state.booted) return;
+    if (state.tts.playing && !state.tts.paused) { pauseTts(); return; }
+    if (state.tts.playing && state.tts.paused) { resumeTts(); return; }
+    startTts();
+  }
+
+  function setRate(rate, opts) {
+    opts = opts || {};
+    var r = Math.round(clamp(Number(rate), RATE_MIN, RATE_MAX) * 100) / 100;
+    if (!isFinite(r)) r = DEFAULT_RATE;
+    var changed = Math.abs(r - state.prefs.rate) > 0.0001;
+    state.prefs.rate = r;
+    if (changed) savePrefs();
+    renderTts();
+    if (changed && opts.applyToSpeech !== false && state.tts.playing) {
+      restartCurrentChunk();
+    }
+  }
+
+  function setVoice(uri) {
+    state.prefs.voiceURI = String(uri || '');
+    savePrefs();
+    if (state.tts.playing) restartCurrentChunk();
+  }
+
+  function loadVoices() {
+    var synth = getSynth();
+    var list = [];
+    if (synth && typeof synth.getVoices === 'function') {
+      try { list = synth.getVoices() || []; } catch (e) { list = []; }
+    }
+    list = Array.prototype.slice.call(list);
+    list.sort(function (a, b) {
+      var ae = /^en/i.test(a.lang || '') ? 0 : 1;
+      var be = /^en/i.test(b.lang || '') ? 0 : 1;
+      if (ae !== be) return ae - be;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    state.tts.voices = list;
+    var sel = $('wm-voice-select');
+    if (!sel) return;
+    var saved = state.prefs.voiceURI;
+    var found = false;
+    var html = '<option value="">System default</option>';
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var uri = String(v.voiceURI || v.name || '');
+      if (uri === saved) found = true;
+      html += '<option value="' + esc(uri) + '">' + esc(v.name || uri) + (v.lang ? ' · ' + esc(v.lang) : '') + '</option>';
+    }
+    if (saved && !found) {
+      html += '<option value="' + esc(saved) + '">Saved voice (not loaded yet)</option>';
+      found = true;
+    }
+    sel.innerHTML = html;
+    sel.value = found && saved ? saved : '';
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  DOM template                                                              */
+  /* -------------------------------------------------------------------------- */
+  function overlayHtml() {
+    var presetsHtml = PRESETS.map(function (r) {
+      return '<button type="button" class="wm-preset-btn" data-rate="' + r + '" title="Set speech rate to ' + r + 'x">' + r + '×</button>';
+    }).join('');
+
+    return '' +
+      '<div class="wm-shell">' +
+        '<header class="wm-header">' +
+          '<div class="wm-header-left">' +
+            '<span class="wm-mark" aria-hidden="true">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L20 12L12 21.5L4 12L12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>' +
+            '</span>' +
+            '<span class="wm-title">Work Mode</span>' +
+            '<span class="wm-title-badge">Reader · TTS · Commands</span>' +
+            '<span class="wm-header-sub" id="wm-header-sub"></span>' +
+          '</div>' +
+          '<div class="wm-viewtoggle" role="group" aria-label="Reading granularity">' +
+            '<button type="button" class="wm-toggle-btn is-active" id="wm-view-para-btn" aria-pressed="true" title="Paragraph view"><span class="wm-toggle-kind">P</span>Paragraph</button>' +
+            '<button type="button" class="wm-toggle-btn" id="wm-view-line-btn" aria-pressed="false" title="Line view"><span class="wm-toggle-kind">L</span>Line</button>' +
+          '</div>' +
+          '<div class="wm-header-right">' +
+            '<button type="button" class="wm-exit-btn" id="wm-exit-btn" title="Exit Work Mode (Esc)"><kbd>Esc</kbd> Exit</button>' +
+          '</div>' +
+        '</header>' +
+        '<div class="wm-progress" aria-hidden="true"><div class="wm-progress-fill" id="wm-progress-fill"></div></div>' +
+        '<div class="wm-body">' +
+          '<section class="wm-reader-pane" aria-label="Manuscript reader">' +
+            '<div class="wm-toolbar">' +
+              '<div class="wm-nav-group">' +
+                '<button type="button" class="wm-nav-btn" id="wm-prev-btn" title="Previous (Left arrow)" aria-label="Previous">‹</button>' +
+                '<button type="button" class="wm-nav-btn" id="wm-next-btn" title="Next (Right arrow)" aria-label="Next">›</button>' +
+                '<select class="wm-section-select" id="wm-section-select" aria-label="Jump to section" title="Jump to section"></select>' +
+              '</div>' +
+              '<div class="wm-reader-meta" id="wm-reader-meta"></div>' +
+            '</div>' +
+            '<div class="wm-reader-scroll" id="wm-reader-scroll" tabindex="-1">' +
+              '<div class="wm-reader" id="wm-reader"></div>' +
+            '</div>' +
+          '</section>' +
+          '<aside class="wm-rail" aria-label="Workbench">' +
+            '<section class="wm-card wm-tts-card" aria-label="Read aloud">' +
+              '<div class="wm-card-head">' +
+                '<span class="wm-card-title">Read Aloud</span>' +
+                '<span class="wm-status-pill" id="wm-tts-status" data-state="idle" title="Playback status">Ready</span>' +
+              '</div>' +
+              '<div class="wm-tts-transport">' +
+                '<button type="button" class="wm-tts-btn wm-tts-play" id="wm-tts-play-btn" title="Play / Pause (Space)">' + ICON_PLAY + '<span>Play</span></button>' +
+                '<button type="button" class="wm-tts-btn wm-tts-stop" id="wm-tts-stop-btn" title="Stop speech (X)" disabled>' + ICON_STOP + '<span>Stop</span></button>' +
+              '</div>' +
+              '<div class="wm-caption" id="wm-tts-caption" aria-live="off"></div>' +
+              '<div class="wm-rate-row">' +
+                '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x)" aria-label="Slower">−</button>' +
+                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="' + RATE_MAX + '" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 3x)" />' +
+                '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x)" aria-label="Faster">+</button>' +
+                '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate">1.15×</span>' +
+              '</div>' +
+              '<div class="wm-presets" id="wm-presets" role="group" aria-label="Speed presets">' + presetsHtml + '</div>' +
+              '<div class="wm-voice-row">' +
+                '<label for="wm-voice-select">Voice</label>' +
+                '<select class="wm-select" id="wm-voice-select" aria-label="Speech voice"><option value="">System default</option></select>' +
+              '</div>' +
+            '</section>' +
+            '<section class="wm-card wm-cmd-card" aria-label="Queue an edit command">' +
+              '<div class="wm-card-head">' +
+                '<span class="wm-card-title">Edit Command</span>' +
+                '<span class="wm-target-badge" id="wm-target-badge">PARA TARGET</span>' +
+              '</div>' +
+              '<div class="wm-target-card" id="wm-target-card"></div>' +
+              '<div class="wm-lock-note" id="wm-lock-note" hidden></div>' +
+              '<div class="wm-field-row">' +
+                '<label for="wm-action-select">Action</label>' +
+                '<select class="wm-select" id="wm-action-select" aria-label="Command action"></select>' +
+              '</div>' +
+              '<textarea id="wm-command-input" rows="3" spellcheck="false" placeholder="Describe the edit for this paragraph... (Ctrl+Enter to queue)" aria-label="Command text"></textarea>' +
+              '<div class="wm-compose-foot">' +
+                '<span class="wm-hint" id="wm-compose-hint">Ctrl/⌘+Enter</span>' +
+                '<button type="button" class="wm-btn wm-btn-primary" id="wm-queue-btn" title="Queue command (Ctrl/Cmd+Enter)">Queue Command</button>' +
+              '</div>' +
+              '<div class="wm-queue-head">' +
+                '<span class="wm-card-title">Queue <span class="wm-count" id="wm-queue-count">0</span></span>' +
+                '<span class="wm-sheet-status"><span class="wm-sheet-state" id="wm-sheet-state" title=""><span class="wm-dot" id="wm-sheet-dot"></span><span id="wm-sheet-text">Local only</span></span></span>' +
+              '</div>' +
+              '<div class="wm-queue-tools">' +
+                '<button type="button" class="wm-tool-btn is-accent" id="wm-push-btn" title="Push pending commands to the User Commands sheet tab">Push to Sheet</button>' +
+                '<button type="button" class="wm-tool-btn" id="wm-pull-btn" title="Pull commands from the User Commands sheet tab">Pull</button>' +
+                '<button type="button" class="wm-tool-btn" id="wm-copy-tsv-btn" title="Copy the queue as TSV (paste into the User Commands tab)">Copy TSV</button>' +
+                '<button type="button" class="wm-tool-btn" id="wm-csv-btn" title="Download the queue as CSV">CSV</button>' +
+                '<button type="button" class="wm-tool-btn" id="wm-connect-btn" title="Cloud Sync settings and Apps Script code">Sheet Setup</button>' +
+              '</div>' +
+              '<div class="wm-queue-list" id="wm-queue-list"></div>' +
+            '</section>' +
+          '</aside>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function ensureDom() {
+    if (root) return;
+    root = $(OVERLAY_ID);
+    if (!root) {
+      root = doc.createElement('div');
+      root.id = OVERLAY_ID;
+      root.setAttribute('role', 'dialog');
+      root.setAttribute('aria-modal', 'true');
+      root.setAttribute('aria-label', 'Work Mode - reader, read aloud, and edit commands');
+      root.setAttribute('aria-hidden', 'true');
+      root.innerHTML = overlayHtml();
+      doc.body.appendChild(root);
+    }
+    bindEvents();
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Reader rendering                                                          */
+  /* -------------------------------------------------------------------------- */
+  function renderSectionSelect() {
+    var sel = $('wm-section-select');
+    if (!sel) return;
+    var html = '';
+    for (var i = 0; i < state.sections.length; i++) {
+      var sec = state.sections[i];
+      var meta = state.sectionMeta[sec] || { title: sec };
+      html += '<option value="' + esc(sec) + '">' + (i + 1) + '. ' + esc(meta.title) + '</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = state.section;
+  }
+
+  function paraItemHtml(p) {
+    var words = Number(p.word_count) || countWords(paraText(p));
+    var chips = '<span class="wm-chip wm-chip-id" title="Paragraph ID">' + esc(p.p_id) + '</span>' +
+      '<span class="wm-chip" title="Paragraph hash (P_Hash)">#' + esc(hashOf(p.p_id)) + '</span>' +
+      '<span class="wm-chip wm-chip-soft" title="Word count">' + esc(words) + ' words</span>' +
+      (p.voice_protected ? '<span class="wm-chip wm-chip-lock" title="Voice-locked: only ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, COMMENT allowed">Voice-locked</span>' : '');
+    return '<article class="wm-para' + (p.is_heading ? ' is-heading' : '') + '" data-pid="' + esc(p.p_id) + '">' +
+      '<div class="wm-para-meta">' + chips +
+        '<span class="wm-para-actions"><button type="button" class="wm-mini-btn wm-read-here-btn" title="Read aloud from this paragraph">▶ Read from here</button></span>' +
+      '</div>' +
+      '<p class="wm-para-text">' + esc(paraText(p)) + '</p>' +
+      '</article>';
+  }
+
+  function lineGroupHtml(p) {
+    var pWords = Number(p.word_count) || countWords(paraText(p));
+    var lines = p.lines || [];
+    var html = '<section class="wm-group" data-pid="' + esc(p.p_id) + '">' +
+      '<div class="wm-group-head">' +
+        '<span class="wm-chip wm-chip-id" title="Paragraph ID">' + esc(p.p_id) + '</span>' +
+        '<span class="wm-chip" title="Paragraph hash (P_Hash)">#' + esc(hashOf(p.p_id)) + '</span>' +
+        '<span class="wm-chip wm-chip-soft" title="Paragraph word count">' + esc(pWords) + ' words</span>' +
+        (p.voice_protected ? '<span class="wm-chip wm-chip-lock" title="Voice-locked paragraph">Voice-locked</span>' : '') +
+        '<button type="button" class="wm-mini-btn" data-read-pid="' + esc(p.p_id) + '" title="Read aloud from the first line of this paragraph">▶ Read</button>' +
+      '</div>';
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      html += '<div class="wm-line" data-lid="' + esc(ln.line_id) + '" data-pid="' + esc(p.p_id) + '">' +
+        '<div class="wm-line-meta">' +
+          '<span class="wm-chip wm-chip-id" title="Line ID">' + esc(ln.line_id) + '</span>' +
+          '<span class="wm-chip" title="Line hash (L_Hash)">#' + esc(hashOf(ln.line_id)) + '</span>' +
+          '<span class="wm-chip wm-chip-soft" title="Line word count">' + esc(countWords(ln.text)) + ' words</span>' +
+        '</div>' +
+        '<p class="wm-line-text">' + esc(ln.text) + '</p>' +
+        '</div>';
+    }
+    return html + '</section>';
+  }
+
+  function renderReader() {
+    var host = $('wm-reader');
+    if (!host) return;
+    var sec = state.section;
+    var paras = state.parasBySection[sec] || [];
+    var meta = state.sectionMeta[sec] || { title: sec, words: 0, paras: 0 };
+    var html = '<header class="wm-section-opener">' +
+      '<div class="wm-section-kicker">' + esc(sec) + ' · Section</div>' +
+      '<h2 class="wm-section-title">' + esc(meta.title) + '</h2>' +
+      '<div class="wm-section-meta">' + esc(meta.paras) + ' paragraphs · ' + esc(Number(meta.words).toLocaleString('en-US')) + ' words</div>' +
+      '</header>';
+    var i;
+    if (state.view === 'para') {
+      for (i = 0; i < paras.length; i++) html += paraItemHtml(paras[i]);
+    } else {
+      for (i = 0; i < paras.length; i++) html += lineGroupHtml(paras[i]);
+    }
+    var secIdx = state.sections.indexOf(sec);
+    if (secIdx >= 0 && secIdx < state.sections.length - 1) {
+      var nextSec = state.sections[secIdx + 1];
+      var nextMeta = state.sectionMeta[nextSec] || { title: nextSec };
+      html += '<div class="wm-reader-end"><button type="button" class="wm-end-btn" data-next-section="' + esc(nextSec) + '">Next section: ' + esc(nextMeta.title) + ' →</button></div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function scrollActiveIntoView(el) {
+    if (!el) return;
+    var scroller = $('wm-reader-scroll');
+    if (!scroller) return;
+    var sRect = scroller.getBoundingClientRect();
+    var eRect = el.getBoundingClientRect();
+    if (eRect.top >= sRect.top + 12 && eRect.bottom <= sRect.bottom - 16) return;
+    try {
+      el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } catch (e) {
+      try { el.scrollIntoView(); } catch (e2) { /* ignore */ }
+    }
+  }
+
+  function updateActiveClasses(opts) {
+    opts = opts || {};
+    var reader = $('wm-reader');
+    if (!reader) return;
+    var el = null;
+    if (state.view === 'para') {
+      var paras = reader.querySelectorAll('.wm-para');
+      for (var i = 0; i < paras.length; i++) {
+        var on = paras[i].getAttribute('data-pid') === state.paraId;
+        paras[i].classList.toggle('is-active', on);
+        if (on) el = paras[i];
+      }
+    } else {
+      var activePara = state.paraId;
+      var recActive = state.lineId ? state.lineIndex[state.lineId] : null;
+      if (recActive) activePara = recActive.para.p_id;
+      var groups = reader.querySelectorAll('.wm-group');
+      for (var g = 0; g < groups.length; g++) {
+        groups[g].classList.toggle('is-active-group', groups[g].getAttribute('data-pid') === activePara);
+      }
+      var lines = reader.querySelectorAll('.wm-line');
+      for (var l = 0; l < lines.length; l++) {
+        var onL = lines[l].getAttribute('data-lid') === state.lineId;
+        lines[l].classList.toggle('is-active', onL);
+        if (onL) el = lines[l];
+      }
+    }
+    if (el && opts.scroll !== false) scrollActiveIntoView(el);
+  }
+
+  function renderToolbar() {
+    var sel = $('wm-section-select');
+    if (sel) sel.value = state.section;
+
+    var total = state.view === 'para' ? state.paras.length : state.flatLines.length;
+    var idx;
+    if (state.view === 'para') {
+      idx = state.paraOrder[state.paraId];
+      if (idx == null) idx = 0;
+    } else {
+      idx = state.lineId != null ? state.lineOrder[state.lineId] : undefined;
+      if (idx == null) idx = 0;
+    }
+    var pct = total ? ((idx + 1) / total) * 100 : 0;
+    var metaEl = $('wm-reader-meta');
+    if (metaEl) {
+      var label = state.view === 'para' ? 'Para' : 'Line';
+      metaEl.innerHTML = '<b>' + label + ' ' + (idx + 1).toLocaleString('en-US') + '</b> / ' + total.toLocaleString('en-US') + ' · ' + pct.toFixed(1) + '%';
+    }
+    var fill = $('wm-progress-fill');
+    if (fill) fill.style.width = pct.toFixed(2) + '%';
+    var prev = $('wm-prev-btn');
+    var next = $('wm-next-btn');
+    if (prev) prev.disabled = idx <= 0;
+    if (next) next.disabled = idx >= total - 1;
+    var sub = $('wm-header-sub');
+    if (sub) {
+      var sm = state.sectionMeta[state.section];
+      sub.textContent = 'ANTI-PHILOSOPHY · ' + (sm ? sm.title : '');
+    }
+  }
+
+  function syncViewButtons() {
+    var pb = $('wm-view-para-btn');
+    var lb = $('wm-view-line-btn');
+    if (pb) {
+      pb.classList.toggle('is-active', state.view === 'para');
+      pb.setAttribute('aria-pressed', state.view === 'para' ? 'true' : 'false');
+    }
+    if (lb) {
+      lb.classList.toggle('is-active', state.view === 'line');
+      lb.setAttribute('aria-pressed', state.view === 'line' ? 'true' : 'false');
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Target model + composer                                                   */
+  /* -------------------------------------------------------------------------- */
+  function currentTargetContext() {
+    var p = state.paraById[state.paraId];
+    if (!p) return null;
+    var isLine = state.view === 'line';
+    var rec = isLine && state.lineId ? state.lineIndex[state.lineId] : null;
+    if (isLine && !rec) isLine = false;
+    var locked = !!p.voice_protected;
+    var excerpt = isLine ? rec.text : paraText(p);
+    return {
+      target_type: isLine ? 'LINE' : 'PARA',
+      section: p.section,
+      p: p,
+      p_id: p.p_id,
+      p_hash: hashOf(p.p_id),
+      l_id: isLine ? rec.line.line_id : '',
+      l_hash: isLine ? hashOf(rec.line.line_id) : '',
+      voice_locked: locked,
+      excerpt: excerpt,
+      words: isLine ? rec.words : (Number(p.word_count) || countWords(excerpt)),
+      actions: locked ? LOCKED_ACTIONS.slice() : UNLOCKED_ACTIONS.slice(),
+      defaultAction: locked ? 'ENDNOTE_ADD' : 'REWRITE'
+    };
+  }
+
+  function actionLabel(a) {
+    return ACTION_LABELS[a] || a;
+  }
+
+  function updateActionPlaceholder(action) {
+    var input = $('wm-command-input');
+    if (!input) return;
+    input.placeholder = ACTION_PLACEHOLDERS[action] || 'Describe the edit...';
+  }
+
+  function renderComposer() {
+    var ctx = currentTargetContext();
+    if (!ctx) return;
+    state.ctx = ctx;
+
+    var badge = $('wm-target-badge');
+    if (badge) badge.textContent = ctx.target_type === 'LINE' ? 'LINE TARGET' : 'PARA TARGET';
+
+    var card = $('wm-target-card');
+    if (card) {
+      card.innerHTML = '<span class="wm-chip wm-chip-id" title="Paragraph ID (P_ID)">' + esc(ctx.p_id) + '</span>' +
+        '<span class="wm-chip" title="Paragraph hash (P_Hash)">#' + esc(ctx.p_hash) + '</span>' +
+        (ctx.target_type === 'LINE'
+          ? '<span class="wm-chip wm-chip-id" title="Line ID (L_ID)">' + esc(ctx.l_id) + '</span><span class="wm-chip" title="Line hash (L_Hash)">#' + esc(ctx.l_hash) + '</span>'
+          : '') +
+        '<span class="wm-chip wm-chip-soft" title="Section">' + esc(ctx.section) + '</span>' +
+        '<span class="wm-chip wm-chip-soft" title="Word count">' + esc(ctx.words) + ' words</span>' +
+        (ctx.voice_locked ? '<span class="wm-chip wm-chip-lock" title="Voice-locked paragraph">Voice-locked</span>' : '');
+    }
+
+    var note = $('wm-lock-note');
+    if (note) {
+      note.hidden = !ctx.voice_locked;
+      note.textContent = ctx.voice_locked
+        ? 'Voice-locked paragraph: raw prose stays untouched. Only ENDNOTE_ADD, FRAME_APPEND, FACT_CHECK, and COMMENT are allowed here.'
+        : '';
+    }
+
+    var sel = $('wm-action-select');
+    if (sel) {
+      var prev = sel.value;
+      var wanted = ctx.actions.indexOf(prev) >= 0 ? prev : ctx.defaultAction;
+      var html = '';
+      for (var i = 0; i < ctx.actions.length; i++) {
+        var a = ctx.actions[i];
+        html += '<option value="' + a + '">' + esc(actionLabel(a)) + ' · ' + a + '</option>';
+      }
+      sel.innerHTML = html;
+      sel.value = wanted;
+      updateActionPlaceholder(wanted);
+    }
+  }
+
+  function submitCommand() {
+    if (!state.open) return;
+    var ctx = state.ctx || currentTargetContext();
+    if (!ctx) { wmToast('No target selected.', true); return; }
+    var input = $('wm-command-input');
+    var text = input ? String(input.value || '').trim() : '';
+    if (!text) {
+      wmToast('Write the edit instruction first.', true);
+      if (input) { try { input.focus(); } catch (e) { /* ignore */ } }
+      return;
+    }
+    var sel = $('wm-action-select');
+    var action = sel ? String(sel.value || ctx.defaultAction) : ctx.defaultAction;
+    if (ctx.actions.indexOf(action) < 0) action = ctx.defaultAction;
+
+    var cmd = {
+      id: genCmdId(),
+      target_type: ctx.target_type,
+      section: ctx.section,
+      p_id: ctx.p_id,
+      p_hash: ctx.p_hash,
+      l_id: ctx.l_id,
+      l_hash: ctx.l_hash,
+      voice_locked: ctx.voice_locked,
+      action: action,
+      command_text: text,
+      target_excerpt: ctx.excerpt.slice(0, EXCERPT_MAX)
+    };
+
+    var cs = cloudSync();
+    if (cs && typeof cs.addUserCommand === 'function') {
+      try { cs.addUserCommand(cmd); } catch (e) { fallbackQueueAdd(cmd); }
+    } else {
+      fallbackQueueAdd(cmd);
+    }
+
+    if (input) {
+      input.value = '';
+      try { input.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    renderQueue();
+    var configured = isCloudConfigured();
+    wmToast('Queued ' + action + ' on ' + (ctx.l_id || ctx.p_id) + (configured ? '' : ' · saved locally (sheet not linked)'));
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Queue rendering + tools                                                   */
+  /* -------------------------------------------------------------------------- */
+  function columnValue(c, col) {
+    switch (col) {
+      case 'Command_ID': return c.id || c.Command_ID || '';
+      case 'Created_At': return c.created_at || c.Created_At || '';
+      case 'Target_Type': return c.target_type || c.Target_Type || '';
+      case 'Section': return c.section || c.Section || '';
+      case 'P_ID': return c.p_id || c.P_ID || '';
+      case 'P_Hash': return c.p_hash || c.P_Hash || hashOf(c.p_id || c.P_ID);
+      case 'L_ID': return c.l_id || c.L_ID || '';
+      case 'L_Hash': return c.l_hash || c.L_Hash || hashOf(c.l_id || c.L_ID);
+      case 'Voice_Locked': {
+        var v = c.voice_locked !== undefined ? c.voice_locked : c.Voice_Locked;
+        return v === true || String(v).toLowerCase() === 'true' ? 'TRUE' : 'FALSE';
+      }
+      case 'Action': return c.action || c.Action || '';
+      case 'Status': return c.status || c.Status || 'QUEUED';
+      case 'Command_Text': return c.command_text || c.Command_Text || '';
+      case 'Target_Excerpt': return c.target_excerpt || c.Target_Excerpt || '';
+      default: return '';
+    }
+  }
+
+  function queueColumns() {
+    var cs = cloudSync();
+    if (cs && Array.isArray(cs.USER_COMMAND_COLUMNS) && cs.USER_COMMAND_COLUMNS.length) return cs.USER_COMMAND_COLUMNS;
+    return FALLBACK_COLUMNS;
+  }
+
+  function tsvCell(value) {
+    return String(value === null || value === undefined ? '' : value).replace(/[\t\r\n]+/g, ' ');
+  }
+
+  function csvCell(value) {
+    var s = String(value === null || value === undefined ? '' : value);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function queueToTSV(rows) {
+    var cols = queueColumns();
+    var out = [cols.join('\t')];
+    for (var i = 0; i < rows.length; i++) {
+      var cells = [];
+      for (var c = 0; c < cols.length; c++) cells.push(tsvCell(columnValue(rows[i], cols[c])));
+      out.push(cells.join('\t'));
+    }
+    return out.join('\r\n');
+  }
+
+  function queueToCSV(rows) {
+    var cols = queueColumns();
+    var out = [cols.map(csvCell).join(',')];
+    for (var i = 0; i < rows.length; i++) {
+      var cells = [];
+      for (var c = 0; c < cols.length; c++) cells.push(csvCell(columnValue(rows[i], cols[c])));
+      out.push(cells.join(','));
+    }
+    return out.join('\r\n');
+  }
+
+  function copyText(text) {
+    if (global.navigator && global.navigator.clipboard && typeof global.navigator.clipboard.writeText === 'function' && global.isSecureContext !== false) {
+      global.navigator.clipboard.writeText(text).then(function () { wmToast('TSV copied to clipboard'); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      doc.body.appendChild(ta);
+      ta.select();
+      var ok = doc.execCommand('copy');
+      doc.body.removeChild(ta);
+      if (ok) wmToast('TSV copied to clipboard');
+      else wmToast('Copy blocked by browser. Use CSV instead.', true);
+    } catch (e) {
+      wmToast('Copy blocked by browser. Use CSV instead.', true);
+    }
+  }
+
+  function stampForFile() {
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    return String(d.getFullYear()) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function downloadCsv(rows) {
+    try {
+      var csv = '\ufeff' + queueToCSV(rows);
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var url = global.URL.createObjectURL(blob);
+      var a = doc.createElement('a');
+      a.href = url;
+      a.download = 'anti-philosophy-user-commands-' + stampForFile() + '.csv';
+      a.style.display = 'none';
+      doc.body.appendChild(a);
+      a.click();
+      global.setTimeout(function () {
+        try { doc.body.removeChild(a); } catch (e) { /* ignore */ }
+        try { global.URL.revokeObjectURL(url); } catch (e2) { /* ignore */ }
+      }, 600);
+      wmToast('CSV downloaded (' + rows.length + ' command' + (rows.length === 1 ? '' : 's') + ')');
+    } catch (e) {
+      wmToast('CSV download failed: ' + ((e && e.message) || e), true);
+    }
+  }
+
+  function queueItemHtml(c) {
+    var sync = String(c.sync_state || 'local_only');
+    var syncCls = sync === 'synced' ? 'is-synced' : (sync === 'pending_sync' ? 'is-pending' : (sync === 'error' ? 'is-error' : ''));
+    var syncLabel = sync === 'synced' ? 'SHEET' : (sync === 'pending_sync' ? 'PUSHING' : (sync === 'error' ? 'FAILED' : 'LOCAL'));
+    var fullId = String(c.id || c.Command_ID || '');
+    var tail = fullId.length > 16 ? '…' + fullId.slice(-12) : fullId;
+    var pId = c.p_id || c.P_ID || '';
+    var lId = c.l_id || c.L_ID || '';
+    var target = (c.target_type || c.Target_Type) === 'LINE'
+      ? '<span class="wm-chip">LINE</span><span class="wm-chip">' + esc(lId) + '</span><span class="wm-chip">#' + esc(c.l_hash || c.L_Hash || hashOf(lId)) + '</span><span class="wm-chip wm-chip-soft">P ' + esc(pId) + '</span>'
+      : '<span class="wm-chip">PARA</span><span class="wm-chip">' + esc(pId) + '</span><span class="wm-chip">#' + esc(c.p_hash || c.P_Hash || hashOf(pId)) + '</span>';
+    var lock = (c.voice_locked === true || c.Voice_Locked === true || String(c.voice_locked || c.Voice_Locked).toLowerCase() === 'true')
+      ? '<span class="wm-chip wm-chip-lock">LOCKED</span>' : '';
+    return '<article class="wm-queue-item" data-cmd-id="' + esc(fullId) + '">' +
+      '<div class="wm-qi-top">' +
+        '<span class="wm-qi-action">' + esc(c.action || c.Action || 'COMMENT') + '</span>' +
+        lock +
+        '<span class="wm-qi-sync ' + syncCls + '" title="' + esc(c.sync_error || sync) + '">' + syncLabel + '</span>' +
+        '<button type="button" class="wm-qi-del" data-wm-del="' + esc(fullId) + '" title="Delete command" aria-label="Delete command">×</button>' +
+      '</div>' +
+      '<p class="wm-qi-text">' + esc(c.command_text || c.Command_Text || '') + '</p>' +
+      '<div class="wm-qi-target">' + target + '<span class="wm-qi-id" title="' + esc(fullId) + '">' + esc(tail) + '</span></div>' +
+      '</article>';
+  }
+
+  function renderQueue() {
+    if (!state.booted) return;
+    var q = readQueue();
+    var i;
+
+    var countEl = $('wm-queue-count');
+    if (countEl) countEl.textContent = String(q.length);
+
+    var configured = isCloudConfigured();
+    var cfg = cloudConfig();
+    var pending = 0;
+    var failed = 0;
+    for (i = 0; i < q.length; i++) {
+      if (q[i].sync_state !== 'synced') pending++;
+      if (q[i].sync_state === 'error') failed++;
+    }
+
+    var dot = $('wm-sheet-dot');
+    var text = $('wm-sheet-text');
+    var stateEl = $('wm-sheet-state');
+    if (dot && text) {
+      dot.className = 'wm-dot' + (configured ? ' is-connected' : '') + (configured && failed > 0 ? ' is-error' : '');
+      var label;
+      if (configured) {
+        var pname = (cfg && cfg.provider === 'firebase') ? 'Firebase' : ((cfg && cfg.provider === 'webhook') ? 'Webhook' : 'Google Sheets');
+        label = pname + ' linked' + (pending ? ' · ' + pending + ' pending' : (q.length ? ' · all synced' : ''));
+      } else {
+        label = 'Local only' + (q.length ? ' · ' + q.length + ' in this browser' : '');
+      }
+      text.textContent = label;
+      if (stateEl) {
+        stateEl.title = configured
+          ? 'Commands push to the "User Commands" tab through your configured Web App.'
+          : 'Not linked. Open Sheet Setup to paste your Apps Script Web App URL, or use Copy TSV / CSV.';
+      }
+    }
+
+    var pushBtn = $('wm-push-btn');
+    if (pushBtn) {
+      pushBtn.disabled = q.length === 0 || (configured && pending === 0);
+      pushBtn.textContent = (configured && pending) ? 'Push to Sheet (' + pending + ')' : 'Push to Sheet';
+      pushBtn.classList.toggle('is-accent', configured && pending > 0);
+    }
+    var pullBtn = $('wm-pull-btn');
+    if (pullBtn) pullBtn.disabled = !configured;
+    var copyBtn = $('wm-copy-tsv-btn');
+    if (copyBtn) copyBtn.disabled = q.length === 0;
+    var csvBtn = $('wm-csv-btn');
+    if (csvBtn) csvBtn.disabled = q.length === 0;
+    var connectBtn = $('wm-connect-btn');
+    if (connectBtn) connectBtn.classList.toggle('is-accent', !configured);
+
+    var list = $('wm-queue-list');
+    if (!list) return;
+    if (!q.length) {
+      list.innerHTML = '<div class="wm-queue-empty">No commands queued yet. Pick an action, describe the edit, then press <b>Queue Command</b> (Ctrl/⌘+Enter).</div>';
+      return;
+    }
+    var html = '';
+    for (i = 0; i < q.length; i++) html += queueItemHtml(q[i]);
+    list.innerHTML = html;
+  }
+
+  function onPush() {
+    var cs = cloudSync();
+    if (!isCloudConfigured() || !cs || typeof cs.pushUserCommands !== 'function') {
+      wmToast('No sheet linked yet. Opening Sheet Setup...');
+      openSheetSetup();
+      return;
+    }
+    var pending = readQueue().filter(function (c) { return c.sync_state !== 'synced'; });
+    if (!pending.length) { wmToast('Queue already synced to the sheet.'); return; }
+    var btn = $('wm-push-btn');
+    if (btn) btn.disabled = true;
+    cs.pushUserCommands().then(function (res) {
+      if (res && res.ok) {
+        wmToast('Pushed ' + res.count + ' command' + (res.count === 1 ? '' : 's') + ' to "User Commands".' + (res.rejected ? ' ' + res.rejected + ' rejected by the server.' : ''));
+      } else if (res && res.skipped) {
+        wmToast(res.reason || 'Push skipped.', true);
+      } else {
+        wmToast('Push failed: ' + ((res && res.error) || 'unknown error'), true);
+      }
+      renderQueue();
+    });
+  }
+
+  function onPull() {
+    var cs = cloudSync();
+    if (!isCloudConfigured() || !cs || typeof cs.pullUserCommands !== 'function') {
+      wmToast('No sheet linked yet. Opening Sheet Setup...');
+      openSheetSetup();
+      return;
+    }
+    var btn = $('wm-pull-btn');
+    if (btn) btn.disabled = true;
+    cs.pullUserCommands().then(function (sum) {
+      wmToast('Pulled from "User Commands": ' + (sum.added || 0) + ' new, ' + (sum.updated || 0) + ' updated.');
+      renderQueue();
+    }, function (err) {
+      wmToast('Pull failed: ' + ((err && err.message) || err), true);
+      renderQueue();
+    });
+  }
+
+  function onCopyTsv() {
+    var q = readQueue();
+    if (!q.length) { wmToast('Queue is empty.', true); return; }
+    copyText(queueToTSV(q));
+  }
+
+  function onDownloadCsv() {
+    var q = readQueue();
+    if (!q.length) { wmToast('Queue is empty.', true); return; }
+    downloadCsv(q);
+  }
+
+  function onDeleteCommand(id) {
+    var cs = cloudSync();
+    if (cs && typeof cs.deleteUserCommand === 'function') {
+      try { cs.deleteUserCommand(id); } catch (e) { /* fall through */ }
+    } else {
+      fallbackQueueWrite(fallbackQueueRead().filter(function (c) { return (c.id || c.Command_ID) !== id; }));
+    }
+    renderQueue();
+    wmToast('Command removed from queue');
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  TTS UI                                                                    */
+  /* -------------------------------------------------------------------------- */
+  function renderTts() {
+    if (!state.booted) return;
+    var playBtn = $('wm-tts-play-btn');
+    var stopBtn = $('wm-tts-stop-btn');
+    var pill = $('wm-tts-status');
+    var cap = $('wm-tts-caption');
+    var slider = $('wm-rate-slider');
+    var readout = $('wm-rate-readout');
+    var playing = state.tts.playing;
+    var paused = state.tts.paused;
+
+    if (playBtn) {
+      if (playing && !paused) {
+        playBtn.innerHTML = ICON_PAUSE + '<span>Pause</span>';
+        playBtn.title = 'Pause (Space)';
+      } else if (playing && paused) {
+        playBtn.innerHTML = ICON_PLAY + '<span>Resume</span>';
+        playBtn.title = 'Resume (Space)';
+      } else {
+        playBtn.innerHTML = ICON_PLAY + '<span>Play</span>';
+        playBtn.title = 'Play from the active target (Space)';
+      }
+    }
+    if (stopBtn) {
+      stopBtn.disabled = !playing;
+      stopBtn.classList.toggle('is-armed', playing);
+      stopBtn.title = playing ? 'Stop speech now (X)' : 'Nothing playing';
+    }
+    if (pill) {
+      var st = state.tts.error ? 'error' : (playing ? (paused ? 'paused' : 'playing') : 'idle');
+      pill.setAttribute('data-state', st);
+      pill.textContent = state.tts.error ? 'Error' : (playing ? (paused ? 'Paused' : 'Speaking') : 'Ready');
+      pill.title = state.tts.error ? ('Speech error: ' + state.tts.error) : 'Playback status';
+    }
+    if (cap) {
+      var txt = playing ? (state.tts.currentText || '') : '';
+      cap.textContent = txt;
+      cap.classList.toggle('is-visible', !!txt);
+    }
+    if (slider) {
+      if (doc.activeElement !== slider) slider.value = String(state.prefs.rate);
+      slider.setAttribute('aria-valuetext', fmtRate(state.prefs.rate) + 'x');
+    }
+    if (readout) readout.textContent = fmtRate(state.prefs.rate) + '×';
+
+    var presets = $('wm-presets');
+    if (presets) {
+      var btns = presets.querySelectorAll('.wm-preset-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', Math.abs(Number(btns[i].getAttribute('data-rate')) - state.prefs.rate) < 0.005);
+      }
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Target application / navigation                                           */
+  /* -------------------------------------------------------------------------- */
+  function applyTarget(pid, lid, opts) {
+    opts = opts || {};
+    var p = state.paraById[pid];
+    if (!p) return;
+    var prevPara = state.paraId;
+    var prevLine = state.lineId;
+    var prevSection = state.section;
+
+    var sectionChanged = prevSection !== p.section;
+    state.section = p.section;
+    state.paraId = pid;
+    if (state.view === 'line') {
+      if (lid && state.lineIndex[lid] && state.lineIndex[lid].para.p_id === pid) {
+        state.lineId = lid;
+      } else if (pid === prevPara && prevLine && state.lineIndex[prevLine]) {
+        state.lineId = prevLine;
+      } else {
+        state.lineId = (p.lines && p.lines[0]) ? p.lines[0].line_id : '';
+      }
+    } else {
+      state.lineId = '';
+    }
+
+    if (sectionChanged || opts.rerender) renderReader();
+    updateActiveClasses({ scroll: opts.scroll !== false });
+    renderToolbar();
+    renderComposer();
+    savePos();
+
+    if (!opts.fromTts && !opts.suppressRestart && state.tts.playing) {
+      startTts();
+    }
+  }
+
+  function selectPara(pid) {
+    applyTarget(pid, null);
+  }
+
+  function selectLine(lid) {
+    var rec = state.lineIndex[lid];
+    if (!rec) return;
+    applyTarget(rec.para.p_id, lid);
+  }
+
+  function readFromHere(pid, lid) {
+    applyTarget(pid, lid || null, { suppressRestart: true });
+    startTts();
+  }
+
+  function step(delta) {
+    if (!state.open) return;
+    if (state.view === 'para') {
+      var idx = state.paraOrder[state.paraId];
+      if (idx == null) idx = 0;
+      var ni = clamp(idx + delta, 0, state.paras.length - 1);
+      if (ni === idx) return;
+      applyTarget(state.paras[ni].p_id, null);
+    } else {
+      var li = state.lineOrder[state.lineId];
+      if (li == null) {
+        var p = state.paraById[state.paraId];
+        li = (p && p.lines && p.lines[0] && state.lineOrder[p.lines[0].line_id] != null) ? state.lineOrder[p.lines[0].line_id] : 0;
+      }
+      var nl = clamp(li + delta, 0, state.flatLines.length - 1);
+      if (nl === li) return;
+      var rec = state.flatLines[nl];
+      applyTarget(rec.para.p_id, rec.line.line_id);
+    }
+  }
+
+  function jumpSection(sec) {
+    var paras = state.parasBySection[sec];
+    if (!paras || !paras.length) return;
+    state.section = sec;
+    renderReader();
+    applyTarget(paras[0].p_id, null, { scroll: false });
+    var scroller = $('wm-reader-scroll');
+    if (scroller) scroller.scrollTop = 0;
+  }
+
+  function setView(view) {
+    view = view === 'line' ? 'line' : 'para';
+    if (state.view === view) return;
+    state.view = view;
+    storageSet(VIEW_KEY, view);
+    syncViewButtons();
+    var p = state.paraById[state.paraId];
+    if (view === 'line') {
+      if (!(state.lineId && state.lineIndex[state.lineId])) {
+        state.lineId = (p && p.lines && p.lines[0]) ? p.lines[0].line_id : '';
+      }
+    } else {
+      state.lineId = '';
+    }
+    if (!state.open) return;
+    renderReader();
+    applyTarget(state.paraId, view === 'line' ? state.lineId : null, { rerender: true });
+    savePos();
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Open / close                                                              */
+  /* -------------------------------------------------------------------------- */
+  function open() {
+    if (state.open) return;
+    if (!state.booted) {
+      if (!buildIndex()) {
+        // BOOK_GRAPH is injected just after this script; retry once the page finishes bootstrapping.
+        if (!state._retryOpen) {
+          state._retryOpen = true;
+          global.setTimeout(function () { state._retryOpen = false; open(); }, 180);
+        }
+        return;
+      }
+      loadPrefs();
+      restorePosition();
+      ensureDom();
+      state.booted = true;
+
+      var cs = cloudSync();
+      if (cs && typeof cs.onChange === 'function') {
+        cs.onChange(function (snapshot) {
+          if (!state.open) return;
+          var type = snapshot && snapshot.type ? String(snapshot.type) : '';
+          if (/^user_command|^init|^config|^sync/.test(type)) renderQueue();
+        });
+      }
+      var synth = getSynth();
+      if (synth) {
+        try {
+          if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', loadVoices);
+          else synth.onvoiceschanged = loadVoices;
+        } catch (e) { /* ignore */ }
+        loadVoices();
+        global.setTimeout(loadVoices, 350);
+        global.setTimeout(loadVoices, 1400);
+      }
+    }
+
+    state.lastFocus = doc.activeElement && doc.activeElement.focus ? doc.activeElement : null;
+    // Never let the legacy audio reader talk over Work Mode.
+    try {
+      if (global.AtelierTTS && typeof global.AtelierTTS.stop === 'function') global.AtelierTTS.stop();
+    } catch (e2) { /* ignore */ }
+
+    state.open = true;
+    restorePosition();
+    doc.body.classList.add('work-mode-open');
+    if (root) {
+      root.classList.add('is-open');
+      root.setAttribute('aria-hidden', 'false');
+    }
+    renderSectionSelect();
+    renderReader();
+    syncViewButtons();
+    updateActiveClasses({ scroll: false });
+    renderToolbar();
+    renderComposer();
+    renderTts();
+    renderQueue();
+
+    state.cfgSig = configSignature();
+    if (state.statusTimer) clearInterval(state.statusTimer);
+    state.statusTimer = global.setInterval(function () {
+      if (!state.open) return;
+      var sig = configSignature();
+      if (sig !== state.cfgSig) {
+        state.cfgSig = sig;
+        renderQueue();
+      }
+    }, 1500);
+
+    var scroller = $('wm-reader-scroll');
+    if (scroller) {
+      try { scroller.focus({ preventScroll: true }); } catch (e3) { try { scroller.focus(); } catch (e4) { /* ignore */ } }
+    }
+    var activeEl = root ? root.querySelector(state.view === 'para' ? '.wm-para.is-active' : '.wm-line.is-active') : null;
+    if (activeEl) scrollActiveIntoView(activeEl);
+
+    try {
+      if (global.StudioBus && typeof global.StudioBus.emit === 'function') {
+        global.StudioBus.emit('workmode:open', { p_id: state.paraId, l_id: state.lineId, view: state.view });
+      }
+    } catch (e5) { /* ignore */ }
+  }
+
+  function close() {
+    if (!state.open) return;
+    stopTts();
+    state.open = false;
+    doc.body.classList.remove('work-mode-open');
+    if (root) {
+      root.classList.remove('is-open');
+      root.setAttribute('aria-hidden', 'true');
+    }
+    if (state.statusTimer) { clearInterval(state.statusTimer); state.statusTimer = null; }
+    var toastEl = $(TOAST_ID);
+    if (toastEl) toastEl.classList.remove('is-visible');
+    savePos();
+    try {
+      if (state.lastFocus && state.lastFocus !== doc.body && state.lastFocus.focus && doc.contains(state.lastFocus)) {
+        state.lastFocus.focus({ preventScroll: true });
+      } else if (doc.activeElement && typeof doc.activeElement.blur === 'function') {
+        doc.activeElement.blur();
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      if (global.StudioBus && typeof global.StudioBus.emit === 'function') {
+        global.StudioBus.emit('workmode:close', { p_id: state.paraId, l_id: state.lineId, view: state.view });
+      }
+    } catch (e2) { /* ignore */ }
+  }
+
+  function toggle() {
+    if (state.open) close(); else open();
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Events                                                                    */
+  /* -------------------------------------------------------------------------- */
+  function isEditable(node) {
+    if (!node || node.nodeType !== 1) return false;
+    var tag = String(node.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+    if (node.isContentEditable) return true;
+    return !!(node.closest && node.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]'));
+  }
+
+  function isOverlayButton(node) {
+    if (!node || node.nodeType !== 1 || !root) return false;
+    var el = node.closest ? node.closest('button, a[href]') : null;
+    return !!(el && root.contains(el));
+  }
+
+  function bindEvents() {
+    if (!root) return;
+
+    $('wm-exit-btn').addEventListener('click', close);
+    $('wm-view-para-btn').addEventListener('click', function () { setView('para'); });
+    $('wm-view-line-btn').addEventListener('click', function () { setView('line'); });
+    $('wm-prev-btn').addEventListener('click', function () { step(-1); });
+    $('wm-next-btn').addEventListener('click', function () { step(1); });
+    $('wm-section-select').addEventListener('change', function (e) { jumpSection(e.target.value); });
+
+    $('wm-reader').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var endBtn = t.closest('[data-next-section]');
+      if (endBtn) { jumpSection(endBtn.getAttribute('data-next-section')); return; }
+      var groupRead = t.closest('[data-read-pid]');
+      if (groupRead) {
+        var rpid = groupRead.getAttribute('data-read-pid');
+        var rp = state.paraById[rpid];
+        var rlid = (state.view === 'line' && rp && rp.lines && rp.lines[0]) ? rp.lines[0].line_id : null;
+        readFromHere(rpid, rlid);
+        return;
+      }
+      var hereBtn = t.closest('.wm-read-here-btn');
+      if (hereBtn) {
+        var hostPara = hereBtn.closest('.wm-para');
+        if (hostPara) readFromHere(hostPara.getAttribute('data-pid'), null);
+        return;
+      }
+      var lineEl = t.closest('.wm-line');
+      if (lineEl) { applyTarget(lineEl.getAttribute('data-pid'), lineEl.getAttribute('data-lid')); return; }
+      var paraEl = t.closest('.wm-para');
+      if (paraEl) { applyTarget(paraEl.getAttribute('data-pid'), null); return; }
+      var groupEl = t.closest('.wm-group');
+      if (groupEl) { applyTarget(groupEl.getAttribute('data-pid'), null); return; }
+    });
+
+    // TTS controls
+    $('wm-tts-play-btn').addEventListener('click', togglePlay);
+    $('wm-tts-stop-btn').addEventListener('click', function () {
+      if (!state.tts.playing) return;
+      stopTts();
+      wmToast('Speech stopped');
+    });
+    $('wm-rate-dec-btn').addEventListener('click', function () { setRate(state.prefs.rate - RATE_STEP); });
+    $('wm-rate-inc-btn').addEventListener('click', function () { setRate(state.prefs.rate + RATE_STEP); });
+    var slider = $('wm-rate-slider');
+    slider.addEventListener('input', function () {
+      var ro = $('wm-rate-readout');
+      if (ro) ro.textContent = fmtRate(slider.value) + '×';
+    });
+    slider.addEventListener('change', function () { setRate(slider.value); });
+    $('wm-presets').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.wm-preset-btn') : null;
+      if (b) setRate(Number(b.getAttribute('data-rate')));
+    });
+    $('wm-voice-select').addEventListener('change', function (e) { setVoice(e.target.value); });
+
+    // Composer
+    $('wm-queue-btn').addEventListener('click', submitCommand);
+    $('wm-action-select').addEventListener('change', function (e) { updateActionPlaceholder(e.target.value); });
+
+    // Queue tools
+    $('wm-push-btn').addEventListener('click', onPush);
+    $('wm-pull-btn').addEventListener('click', onPull);
+    $('wm-copy-tsv-btn').addEventListener('click', onCopyTsv);
+    $('wm-csv-btn').addEventListener('click', onDownloadCsv);
+    $('wm-connect-btn').addEventListener('click', openSheetSetup);
+    $('wm-queue-list').addEventListener('click', function (e) {
+      var del = e.target && e.target.closest ? e.target.closest('[data-wm-del]') : null;
+      if (del) onDeleteCommand(del.getAttribute('data-wm-del'));
+    });
+
+    // Refresh status when returning to the tab (CloudSync modal may have changed the config).
+    global.addEventListener('focus', function () {
+      if (!state.open) return;
+      var sig = configSignature();
+      if (sig !== state.cfgSig) { state.cfgSig = sig; renderQueue(); }
+    });
+  }
+
+  function onKeyDown(e) {
+    if (e.isComposing || e.keyCode === 229) return;
+    var key = e.key || '';
+    var low = key.toLowerCase();
+    var target = (e.target && e.target.nodeType === 1) ? e.target : doc.activeElement;
+
+    if (!state.open) {
+      if (e.ctrlKey || e.metaKey) return;
+      if (isEditable(target) || isEditable(doc.activeElement)) return;
+      if (!(low === 'w' || e.code === 'KeyW')) return;
+      if (e.altKey || !e.shiftKey) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open();
+      }
+      return;
+    }
+
+    // Work Mode is open: it owns the keyboard, except while the CloudSync modal is stacked above it.
+    if (doc.getElementById('ap-v28-cloud-sync-modal')) return;
+    if (key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+      return;
+    }
+
+    if (isEditable(target)) {
+      // Cmd/Ctrl+K would otherwise open the legacy Spotlight palette on top of Work Mode.
+      if ((e.ctrlKey || e.metaKey) && low === 'k') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && key === 'Enter') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        submitCommand();
+      }
+      return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      if (!/^F\d+$/.test(key)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      return;
+    }
+
+    if (isOverlayButton(target) && (key === 'Enter' || key === ' ' || e.code === 'Space')) return;
+
+    if (key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      togglePlay();
+      return;
+    }
+    if (key === 'ArrowLeft') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      step(-1);
+      return;
+    }
+    if (key === 'ArrowRight') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      step(1);
+      return;
+    }
+    if (low === 'x') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (state.tts.playing) {
+        stopTts();
+        wmToast('Speech stopped');
+      }
+      return;
+    }
+    if (key === 'Tab' || /^F\d+$/.test(key)) return;
+
+    // Swallow everything else so legacy global hotkeys never leak through behind the overlay.
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+
+  function bindLaunchButton() {
+    var btn = $('wm-launch-btn');
+    if (btn && !btn.__wmBound) {
+      btn.__wmBound = true;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        open();
+      });
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  Expose + init                                                             */
+  /* -------------------------------------------------------------------------- */
+  global.addEventListener('keydown', onKeyDown, true);
+
+  function init() {
+    bindLaunchButton();
+    // The button is static in the built HTML; retry briefly in case the script loads first.
+    if (!document.getElementById('wm-launch-btn')) {
+      var tries = 0;
+      var timer = global.setInterval(function () {
+        tries++;
+        bindLaunchButton();
+        if (document.getElementById('wm-launch-btn') || tries > 20) global.clearInterval(timer);
+      }, 150);
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  global.WorkMode = {
+    open: open,
+    close: close,
+    toggle: toggle,
+    isOpen: function () { return state.open; },
+    version: '1.0'
   };
 })(window);
 </script>

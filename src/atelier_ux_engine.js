@@ -771,15 +771,58 @@
     cluster.setAttribute('aria-label', 'Atelier Utility Controls');
 
     cluster.innerHTML = [
-      '<button type="button" class="atelier-util-btn" id="atelier-cmdk-btn" title="Spotlight Command Palette (Cmd+K / Ctrl+K)">⌘K</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-audio-btn" title="Toggle Audio Reader">🔊 Audio</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-type-btn" title="Typography Tuner">Aa</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-theme-btn" title="Cycle Theme (T)">◐</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-zen-btn" title="Zen Focus Mode (Z)">⛶</button>',
-      '<button type="button" class="atelier-util-btn" id="atelier-shortcuts-btn" title="Keyboard Shortcuts (?)">?</button>'
+      '<button type="button" class="atelier-tools-btn" id="atelier-tools-btn" aria-haspopup="true" aria-expanded="false" title="Tools">Tools <span class="atelier-tools-caret" aria-hidden="true">▾</span></button>',
+      '<div class="atelier-tools-menu" id="atelier-tools-menu" role="menu" aria-label="Atelier Tools">',
+      '  <div class="atelier-tools-label">Tools</div>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-cmdk-btn" role="menuitem" title="Spotlight Command Palette (Cmd+K / Ctrl+K)"><span class="util-ico">⌘</span><span class="util-label">Spotlight Palette</span><kbd>⌘K</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-audio-btn" role="menuitem" title="Toggle Audio Reader"><span class="util-ico">🔊</span><span class="util-label">Audio Reader</span></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-type-btn" role="menuitem" title="Typography Tuner"><span class="util-ico">Aa</span><span class="util-label">Typography</span></button>',
+      '  <div class="atelier-tools-sep" role="separator"></div>',
+      '  <div class="atelier-tools-label">Diagnostics</div>',
+      '  <button type="button" class="atelier-util-btn" role="menuitem" data-proxy-target="#atelier-slop-radar-btn" title="Forensic Hash Slop Radar (Alt+D)"><span class="util-ico">⌖</span><span class="util-label">Slop Radar</span><kbd>Alt+D</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" role="menuitem" data-proxy-target="#atelier-alien-btn" title="Alien Intelligence Command Deck (Alt+X)"><span class="util-ico">👽</span><span class="util-label">Alien Lab</span><kbd>Alt+X</kbd></button>',
+      '  <div class="atelier-tools-sep" role="separator"></div>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-theme-btn" role="menuitem" title="Cycle Theme (T)"><span class="util-ico">◐</span><span class="util-label">Cycle Theme</span><kbd>T</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-zen-btn" role="menuitem" title="Zen Focus Mode (Z)"><span class="util-ico">⛶</span><span class="util-label">Zen Focus</span><kbd>Z</kbd></button>',
+      '  <button type="button" class="atelier-util-btn" id="atelier-shortcuts-btn" role="menuitem" title="Keyboard Shortcuts (?)"><span class="util-ico">?</span><span class="util-label">Shortcuts</span><kbd>?</kbd></button>',
+      '</div>'
     ].join('');
 
     topbar.appendChild(cluster);
+
+    // Single "Tools ▾" entry point: wires the menu, keeps all legacy button IDs working.
+    (function bindToolsMenu() {
+      const toolsBtn = cluster.querySelector('#atelier-tools-btn');
+      const toolsMenu = cluster.querySelector('#atelier-tools-menu');
+      if (!toolsBtn || !toolsMenu) return;
+      function setToolsOpen(open) {
+        toolsBtn.classList.toggle('is-active', open);
+        toolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toolsMenu.classList.toggle('is-open', open);
+      }
+      toolsBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setToolsOpen(!toolsMenu.classList.contains('is-open'));
+      });
+      toolsMenu.addEventListener('click', function (e) {
+        const item = e.target && e.target.closest ? e.target.closest('.atelier-util-btn') : null;
+        if (!item) return;
+        const proxySel = item.getAttribute('data-proxy-target');
+        if (proxySel) {
+          const real = document.querySelector(proxySel);
+          if (real) real.click();
+        }
+        setToolsOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!toolsMenu.classList.contains('is-open')) return;
+        if (cluster.contains(e.target)) return;
+        setToolsOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toolsMenu.classList.contains('is-open')) setToolsOpen(false);
+      });
+    })();
 
     document.getElementById('atelier-cmdk-btn').addEventListener('click', function () {
       openCommandPalette();
