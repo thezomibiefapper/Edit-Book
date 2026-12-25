@@ -2031,7 +2031,11 @@
 
   var DialecticSourcesView = {
     mount: function (container, bookGraph, mentalModels) {
-      state.container = container || null;
+      if (typeof container === 'string') {
+        state.container = document.querySelector(container) || document.getElementById(container.replace(/^#/, '')) || null;
+      } else {
+        state.container = container || null;
+      }
       state.bookGraph = bookGraph || null;
       state.mentalModels = mentalModels || null;
       loadPersistedData();
