@@ -6,7 +6,7 @@
     "total_lines": 6798,
     "total_key_lines": 1493,
     "total_words": 111199,
-    "total_edges": 1880,
+    "total_edges": 2019,
     "unique_lexicon_terms": 392,
     "voice_protected_paragraphs": 649,
     "flagged_paragraphs": 216,
@@ -27,10 +27,10 @@
     },
     "unified_lexicon_terms": 380,
     "pillar_terms": 108,
-    "depends_on_edges": 1824,
+    "depends_on_edges": 1963,
     "foreshadows_edges": 56,
-    "zero_degree_paragraphs": 373,
-    "zero_degree_substantive_wc25": 108
+    "zero_degree_paragraphs": 348,
+    "zero_degree_substantive_wc25": 85
   },
   "zone_structural_notes": {
     "zone_01": [
@@ -522,6 +522,7 @@
       "sets_up": [
         "P0014-130e64",
         "P0015-76786e",
+        "P0071-623654",
         "P0074-2f4642",
         "P0092-5afb6c"
       ],
@@ -552,9 +553,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 4,
+      "in_degree": 5,
       "out_degree": 0,
-      "composite_score": 9.4,
+      "composite_score": 9.75,
       "word_count": 147,
       "line_count": 15,
       "lines": [
@@ -1458,12 +1459,14 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0262-93f464"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 3.0,
+      "composite_score": 3.35,
       "word_count": 28,
       "line_count": 2,
       "lines": [
@@ -1639,7 +1642,8 @@
       "depends_on": [],
       "sets_up": [
         "P0027-5ca982",
-        "P0075-14e0f9"
+        "P0075-14e0f9",
+        "P0896-0a0409"
       ],
       "key_lines": [
         {
@@ -1662,9 +1666,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 0,
-      "composite_score": 7.7,
+      "composite_score": 8.05,
       "word_count": 266,
       "line_count": 18,
       "lines": [
@@ -1842,7 +1846,9 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0439-39c29a"
+      ],
       "key_lines": [
         {
           "line_id": "L00190-139acf",
@@ -1858,9 +1864,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 6.0,
+      "composite_score": 6.35,
       "word_count": 185,
       "line_count": 12,
       "lines": [
@@ -2590,7 +2596,9 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0051-70fc11"
+      ],
       "key_lines": [
         {
           "line_id": "L00265-71e3ac",
@@ -2600,9 +2608,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 5.0,
+      "composite_score": 5.35,
       "word_count": 160,
       "line_count": 9,
       "lines": [
@@ -3014,7 +3022,10 @@
       "depends_on": [
         "P0025-a18ac1"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0272-093ea7",
+        "P0361-5285f5"
+      ],
       "key_lines": [
         {
           "line_id": "L00291-2ab373",
@@ -3024,9 +3035,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 2,
       "out_degree": 2,
-      "composite_score": 6.3,
+      "composite_score": 7.0,
       "word_count": 76,
       "line_count": 8,
       "lines": [
@@ -3252,7 +3263,9 @@
       "summary": "Directs skeptical readers to the Bibliography and urges building their own worldview.",
       "concepts_introduced": [],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0038-670fac"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -3270,8 +3283,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 5.0,
+      "out_degree": 1,
+      "composite_score": 5.15,
       "word_count": 171,
       "line_count": 8,
       "lines": [
@@ -4238,7 +4251,9 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0073-0a830d"
+      ],
       "key_lines": [
         {
           "line_id": "L00413-3a3447",
@@ -4250,9 +4265,9 @@
       "structural_flags": [
         "deliberate_tension: reversed rhetorically in P0073-0a830d"
       ],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 7.0,
+      "composite_score": 7.35,
       "word_count": 174,
       "line_count": 10,
       "lines": [
@@ -4377,7 +4392,9 @@
       "concepts_referenced": [
         "Guru Culture"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0013-6fe4ee"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -4401,8 +4418,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 9.0,
+      "out_degree": 1,
+      "composite_score": 9.15,
       "word_count": 237,
       "line_count": 16,
       "lines": [
@@ -4589,9 +4606,12 @@
         "Academic Slop"
       ],
       "depends_on": [
-        "P0033-33b650"
+        "P0033-33b650",
+        "P0069-9fc67c"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0439-39c29a"
+      ],
       "key_lines": [
         {
           "line_id": "L00453-01773d",
@@ -4615,9 +4635,9 @@
       "structural_flags": [
         "deliberate_tension: explicitly pivots back to agreeing with Socrates after P0069"
       ],
-      "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "in_degree": 1,
+      "out_degree": 2,
+      "composite_score": 7.65,
       "word_count": 114,
       "line_count": 8,
       "lines": [
@@ -5441,7 +5461,9 @@
       "depends_on": [
         "P0088-56f45c"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0090-8d716a"
+      ],
       "key_lines": [
         {
           "line_id": "L00525-d4a1a6",
@@ -5457,9 +5479,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 9.15,
+      "composite_score": 9.5,
       "word_count": 179,
       "line_count": 11,
       "lines": [
@@ -5523,7 +5545,9 @@
       "summary": "Drops group drama to inspect internal models, asking whether we can trust our own gut.",
       "concepts_introduced": [],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0089-720965"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -5535,8 +5559,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 6.0,
+      "out_degree": 1,
+      "composite_score": 6.15,
       "word_count": 112,
       "line_count": 9,
       "lines": [
@@ -6286,6 +6310,7 @@
       ],
       "sets_up": [
         "P0100-cbcc59",
+        "P0118-c432c8",
         "P1112-c53b6b",
         "P1211-692ba5",
         "P1230-aefa12",
@@ -6301,9 +6326,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 6,
+      "in_degree": 7,
       "out_degree": 3,
-      "composite_score": 9.55,
+      "composite_score": 9.9,
       "word_count": 80,
       "line_count": 5,
       "lines": [
@@ -6657,7 +6682,8 @@
         "P0083-44ab40"
       ],
       "sets_up": [
-        "P0108-6a589c"
+        "P0108-6a589c",
+        "P0653-deaa3f"
       ],
       "key_lines": [
         {
@@ -6668,9 +6694,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 1,
-      "composite_score": 8.5,
+      "composite_score": 8.85,
       "word_count": 143,
       "line_count": 8,
       "lines": [
@@ -7376,6 +7402,7 @@
         "Epistemology"
       ],
       "depends_on": [
+        "P0102-5cd2fc",
         "P0114-d50e9b",
         "P0116-8913c2"
       ],
@@ -7398,8 +7425,8 @@
       ],
       "structural_flags": [],
       "in_degree": 7,
-      "out_degree": 2,
-      "composite_score": 9.75,
+      "out_degree": 3,
+      "composite_score": 9.9,
       "word_count": 52,
       "line_count": 4,
       "lines": [
@@ -7594,7 +7621,8 @@
       ],
       "sets_up": [
         "P0116-8913c2",
-        "P0123-3ad849"
+        "P0123-3ad849",
+        "P0272-093ea7"
       ],
       "key_lines": [
         {
@@ -7605,9 +7633,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 1,
-      "composite_score": 7.85,
+      "composite_score": 8.2,
       "word_count": 152,
       "line_count": 11,
       "lines": [
@@ -7684,6 +7712,7 @@
         "P0476-f97df8",
         "P0477-4023a9",
         "P0484-58d75d",
+        "P0526-d208b5",
         "P0642-b1fd14"
       ],
       "key_lines": [
@@ -7703,9 +7732,9 @@
       "structural_flags": [
         "minor_pedagogical_note: stopped-clock counterexample is historically Russell's (1948), later generalized into Gettier problems"
       ],
-      "in_degree": 6,
+      "in_degree": 7,
       "out_degree": 1,
-      "composite_score": 10.25,
+      "composite_score": 10.6,
       "word_count": 163,
       "line_count": 11,
       "lines": [
@@ -7879,11 +7908,13 @@
       "depends_on": [],
       "sets_up": [
         "P0128-d89b3c",
+        "P0129-468fd2",
         "P0130-00e332",
         "P0139-9edd2e",
         "P1065-e38733",
         "P1110-0e8921",
-        "P1111-d05eb5"
+        "P1111-d05eb5",
+        "P1216-3f428d"
       ],
       "key_lines": [
         {
@@ -7900,9 +7931,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 7,
+      "in_degree": 9,
       "out_degree": 0,
-      "composite_score": 10.45,
+      "composite_score": 11.15,
       "word_count": 212,
       "line_count": 12,
       "lines": [
@@ -8050,7 +8081,9 @@
         "Empiricism"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0127-4f02ae"
+      ],
       "sets_up": [
         "P0130-00e332",
         "P0131-12f5dc",
@@ -8066,8 +8099,8 @@
       ],
       "structural_flags": [],
       "in_degree": 3,
-      "out_degree": 0,
-      "composite_score": 8.05,
+      "out_degree": 1,
+      "composite_score": 8.2,
       "word_count": 77,
       "line_count": 7,
       "lines": [
@@ -8146,7 +8179,12 @@
         "P0622-fe565f",
         "P0623-5ddb33",
         "P0624-8deed4",
+        "P0627-656687",
+        "P0628-3612c3",
+        "P0632-924dc8",
         "P0664-938939",
+        "P0704-0af6af",
+        "P0726-cb8f33",
         "P0820-77af6f",
         "P0867-7b0e01",
         "P1149-a76944",
@@ -8173,7 +8211,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 25,
+      "in_degree": 30,
       "out_degree": 2,
       "composite_score": 13.0,
       "word_count": 146,
@@ -8782,14 +8820,18 @@
         "P0158-9e7e87",
         "P0481-7adbd0",
         "P0495-39b28c",
+        "P0589-1721e9",
         "P0592-382ab5",
         "P0593-c3f6bc",
         "P0594-e0fcee",
         "P0601-e61c04",
+        "P0603-083bad",
+        "P0651-f5972a",
         "P0663-dbfc18",
         "P0708-5b34a1",
         "P0709-d65af8",
         "P1063-48786e",
+        "P1173-5e6fde",
         "P1188-2dae22"
       ],
       "key_lines": [
@@ -8819,7 +8861,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 24,
+      "in_degree": 28,
       "out_degree": 5,
       "composite_score": 15.0,
       "word_count": 163,
@@ -8890,7 +8932,8 @@
         "P0139-9edd2e"
       ],
       "sets_up": [
-        "P0151-413021"
+        "P0151-413021",
+        "P1253-4d30db"
       ],
       "key_lines": [
         {
@@ -8901,9 +8944,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 2,
-      "composite_score": 7.65,
+      "composite_score": 8.0,
       "word_count": 51,
       "line_count": 4,
       "lines": [
@@ -9404,7 +9447,9 @@
         "P0571-db9227",
         "P0658-cf5be2",
         "P0744-2660c5",
+        "P0790-67758c",
         "P1031-76bcd4",
+        "P1061-f0b59e",
         "P1063-48786e",
         "P1124-c68479",
         "P1125-4a0bd8",
@@ -9427,7 +9472,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 18,
+      "in_degree": 20,
       "out_degree": 4,
       "composite_score": 15.0,
       "word_count": 132,
@@ -9492,7 +9537,13 @@
         "P0036-21efae",
         "P0045-4fa43c"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0662-cdce2b",
+        "P1125-4a0bd8",
+        "P1126-2250f2",
+        "P1128-cf6f79",
+        "P1181-962ff3"
+      ],
       "key_lines": [
         {
           "line_id": "L00913-8ddd2a",
@@ -9516,9 +9567,9 @@
       "structural_flags": [
         "pacing_note: 322-word methodological pause sits directly between Žižek's Real and the three registers"
       ],
-      "in_degree": 0,
+      "in_degree": 5,
       "out_degree": 3,
-      "composite_score": 9.45,
+      "composite_score": 11.2,
       "word_count": 322,
       "line_count": 27,
       "lines": [
@@ -10196,13 +10247,14 @@
         "P0516-8d8666",
         "P1107-352db3",
         "P1111-d05eb5",
+        "P1135-b7eaa7",
         "P1228-03aa7e"
       ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 5,
+      "in_degree": 6,
       "out_degree": 0,
-      "composite_score": 8.75,
+      "composite_score": 9.1,
       "word_count": 123,
       "line_count": 6,
       "lines": [
@@ -10810,11 +10862,13 @@
         "P0898-a48145",
         "P0959-445f6c",
         "P0976-1d81c4",
+        "P0978-1dd5eb",
         "P1000-88ae8c",
         "P1005-8b551b",
         "P1053-a1493b",
         "P1061-f0b59e",
         "P1074-ba9dd6",
+        "P1212-11e17b",
         "P1220-3d5ab9",
         "P1224-219cfa",
         "P1244-3a9b0a",
@@ -10839,7 +10893,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 41,
+      "in_degree": 43,
       "out_degree": 2,
       "composite_score": 13.0,
       "word_count": 119,
@@ -11447,15 +11501,20 @@
         "P0181-7870d2",
         "P0188-56a318",
         "P0227-63b74f",
+        "P0408-82a70d",
+        "P0447-64aa8f",
         "P0448-a71d4b",
         "P0570-940bfe",
         "P0669-9d9971",
         "P0785-dd4c0b",
         "P0790-67758c",
         "P0876-4947f8",
+        "P0899-87e9d1",
         "P0914-9c66b2",
+        "P0916-13bab6",
         "P0963-76f212",
         "P0981-c56b52",
+        "P0982-56ecdd",
         "P1053-a1493b",
         "P1061-f0b59e",
         "P1063-48786e",
@@ -11473,6 +11532,7 @@
         "P1237-9f9f5a",
         "P1239-10d16e",
         "P1241-17788b",
+        "P1242-0d370a",
         "P1247-4f5a1b",
         "P1270-a5acc6"
       ],
@@ -11485,7 +11545,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 36,
+      "in_degree": 42,
       "out_degree": 3,
       "composite_score": 10.0,
       "word_count": 99,
@@ -11716,7 +11776,8 @@
         "P0177-8da552"
       ],
       "sets_up": [
-        "P0180-999268"
+        "P0180-999268",
+        "P1239-10d16e"
       ],
       "key_lines": [
         {
@@ -11733,9 +11794,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 2,
-      "composite_score": 8.65,
+      "composite_score": 9.0,
       "word_count": 102,
       "line_count": 7,
       "lines": [
@@ -11866,7 +11927,9 @@
         "P0167-390364",
         "P0175-f6cd7b"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0251-391646"
+      ],
       "key_lines": [
         {
           "line_id": "L01130-25b458",
@@ -11882,9 +11945,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 3,
-      "composite_score": 9.45,
+      "composite_score": 9.8,
       "word_count": 74,
       "line_count": 4,
       "lines": [
@@ -14036,7 +14099,8 @@
       "depends_on": [],
       "sets_up": [
         "P0212-607ec7",
-        "P0226-4c2cd9"
+        "P0226-4c2cd9",
+        "P0945-7ff18e"
       ],
       "key_lines": [
         {
@@ -14055,9 +14119,9 @@
       "structural_flags": [
         "unhedged_empirical_claim: 'probably impossible for a grown adult to learn to empathize' conflicts with psychology research and Ch 2 standards"
       ],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 0,
-      "composite_score": 7.7,
+      "composite_score": 8.05,
       "word_count": 218,
       "line_count": 18,
       "lines": [
@@ -16063,7 +16127,9 @@
       "concepts_referenced": [
         "map vs territory"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0181-7870d2"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -16075,8 +16141,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 6.0,
+      "out_degree": 1,
+      "composite_score": 6.15,
       "word_count": 66,
       "line_count": 5,
       "lines": [
@@ -16701,6 +16767,7 @@
         "logical fallacy"
       ],
       "depends_on": [
+        "P0023-f8ffe5",
         "P0252-4f943f"
       ],
       "sets_up": [
@@ -16716,8 +16783,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 1,
-      "composite_score": 7.5,
+      "out_degree": 2,
+      "composite_score": 7.65,
       "word_count": 96,
       "line_count": 5,
       "lines": [
@@ -17211,6 +17278,7 @@
         "P0272-093ea7",
         "P0273-6cb10d",
         "P0289-9f5f76",
+        "P0325-5b1274",
         "P0326-f129d3",
         "P0899-87e9d1"
       ],
@@ -17229,9 +17297,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 6,
+      "in_degree": 7,
       "out_degree": 3,
-      "composite_score": 11.55,
+      "composite_score": 11.9,
       "word_count": 98,
       "line_count": 5,
       "lines": [
@@ -17279,13 +17347,18 @@
         "fight of logic vs fight of will"
       ],
       "depends_on": [
+        "P0047-2b25a3",
+        "P0122-4ecfef",
         "P0271-14846f"
       ],
       "sets_up": [
         "P0273-6cb10d",
         "P0276-56cf7f",
         "P0329-44c4af",
-        "P0330-de0bb2"
+        "P0330-de0bb2",
+        "P0409-81019f",
+        "P0614-69c02b",
+        "P1173-5e6fde"
       ],
       "key_lines": [
         {
@@ -17308,9 +17381,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 4,
-      "out_degree": 1,
-      "composite_score": 10.55,
+      "in_degree": 7,
+      "out_degree": 3,
+      "composite_score": 11.9,
       "word_count": 202,
       "line_count": 11,
       "lines": [
@@ -19088,12 +19161,14 @@
         "bandwagon fallacy"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0516-8d8666"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 3.0,
+      "composite_score": 3.35,
       "word_count": 32,
       "line_count": 1,
       "lines": [
@@ -19120,7 +19195,9 @@
         "bandwagon fallacy"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0516-8d8666"
+      ],
       "key_lines": [
         {
           "line_id": "L01688-2545bd",
@@ -19130,9 +19207,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 5.0,
+      "composite_score": 5.35,
       "word_count": 47,
       "line_count": 3,
       "lines": [
@@ -19700,7 +19777,9 @@
       "concepts_referenced": [
         "straw man"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0271-14846f"
+      ],
       "sets_up": [
         "P0292-a31a12",
         "P0326-f129d3"
@@ -19721,8 +19800,8 @@
       ],
       "structural_flags": [],
       "in_degree": 2,
-      "out_degree": 0,
-      "composite_score": 8.7,
+      "out_degree": 1,
+      "composite_score": 8.85,
       "word_count": 81,
       "line_count": 4,
       "lines": [
@@ -20280,7 +20359,8 @@
       "depends_on": [],
       "sets_up": [
         "P0338-2859a6",
-        "P0339-4a9225"
+        "P0339-4a9225",
+        "P1284-24a94d"
       ],
       "key_lines": [
         {
@@ -20303,9 +20383,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 0,
-      "composite_score": 8.7,
+      "composite_score": 9.05,
       "word_count": 95,
       "line_count": 7,
       "lines": [
@@ -20361,7 +20441,8 @@
         "P0337-cea6f1"
       ],
       "sets_up": [
-        "P0339-4a9225"
+        "P0339-4a9225",
+        "P1284-24a94d"
       ],
       "key_lines": [
         {
@@ -20378,9 +20459,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 1,
-      "composite_score": 8.5,
+      "composite_score": 8.85,
       "word_count": 88,
       "line_count": 4,
       "lines": [
@@ -20423,7 +20504,9 @@
         "P0337-cea6f1",
         "P0338-2859a6"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0439-39c29a"
+      ],
       "key_lines": [
         {
           "line_id": "L01761-809d1a",
@@ -20439,9 +20522,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 2,
-      "composite_score": 7.3,
+      "composite_score": 7.65,
       "word_count": 118,
       "line_count": 7,
       "lines": [
@@ -21625,9 +21708,12 @@
       ],
       "concepts_referenced": [],
       "depends_on": [
-        "P0025-a18ac1"
+        "P0025-a18ac1",
+        "P0047-2b25a3"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1164-4d4219"
+      ],
       "key_lines": [
         {
           "line_id": "L01857-59a19b",
@@ -21643,9 +21729,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "in_degree": 1,
+      "out_degree": 2,
+      "composite_score": 7.65,
       "word_count": 77,
       "line_count": 4,
       "lines": [
@@ -23085,7 +23171,9 @@
       "depends_on": [
         "P0388-30d437"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1095-8aa9cf"
+      ],
       "key_lines": [
         {
           "line_id": "L01958-2154fc",
@@ -23095,9 +23183,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 7.15,
+      "composite_score": 7.5,
       "word_count": 104,
       "line_count": 6,
       "lines": [
@@ -23146,7 +23234,9 @@
       "depends_on": [
         "P0388-30d437"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1095-8aa9cf"
+      ],
       "key_lines": [
         {
           "line_id": "L01959-774d0d",
@@ -23156,9 +23246,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 6.15,
+      "composite_score": 6.5,
       "word_count": 49,
       "line_count": 3,
       "lines": [
@@ -23933,7 +24023,9 @@
         "Isaac Newton"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0175-f6cd7b"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -23957,8 +24049,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 7.0,
+      "out_degree": 1,
+      "composite_score": 7.15,
       "word_count": 253,
       "line_count": 13,
       "lines": [
@@ -24034,11 +24126,14 @@
       ],
       "concepts_referenced": [],
       "depends_on": [
+        "P0272-093ea7",
         "P0411-ad2bb9"
       ],
       "sets_up": [
         "P0427-ce7600",
-        "P0630-842ede"
+        "P0630-842ede",
+        "P0879-eae2c8",
+        "P1111-d05eb5"
       ],
       "key_lines": [
         {
@@ -24055,9 +24150,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
-      "out_degree": 2,
-      "composite_score": 6.65,
+      "in_degree": 3,
+      "out_degree": 3,
+      "composite_score": 7.5,
       "word_count": 347,
       "line_count": 13,
       "lines": [
@@ -24746,11 +24841,13 @@
         "P0701-dcb52a",
         "P0703-5a2eac",
         "P0705-f1ea91",
+        "P0707-a9a105",
         "P0718-ec16ce",
         "P0752-14cee6",
         "P0758-6f12c5",
         "P0822-de5e90",
         "P0848-28a3a9",
+        "P0851-11d866",
         "P0856-a6bb2b",
         "P0857-3340e2",
         "P0858-9fef1e",
@@ -24775,7 +24872,9 @@
         "P0912-7f972e",
         "P1023-3ba70b",
         "P1072-51b812",
-        "P1095-8aa9cf"
+        "P1095-8aa9cf",
+        "P1245-ce0eec",
+        "P1267-37f058"
       ],
       "key_lines": [
         {
@@ -24786,7 +24885,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 50,
+      "in_degree": 54,
       "out_degree": 0,
       "composite_score": 11.0,
       "word_count": 32,
@@ -25453,7 +25552,8 @@
         "P0487-8a034e"
       ],
       "sets_up": [
-        "P0429-9cc9a1"
+        "P0429-9cc9a1",
+        "P0450-39def1"
       ],
       "key_lines": [
         {
@@ -25478,9 +25578,9 @@
       "structural_flags": [
         "LONG_PARAGRAPH"
       ],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 5,
-      "composite_score": 10.1,
+      "composite_score": 10.45,
       "word_count": 393,
       "line_count": 20,
       "lines": [
@@ -26388,9 +26488,14 @@
         "Bertrand Russell"
       ],
       "depends_on": [
-        "P0123-3ad849"
+        "P0028-e50407",
+        "P0073-0a830d",
+        "P0123-3ad849",
+        "P0339-4a9225"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0614-69c02b"
+      ],
       "key_lines": [
         {
           "line_id": "L02306-72e167",
@@ -26412,9 +26517,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "in_degree": 1,
+      "out_degree": 4,
+      "composite_score": 7.95,
       "word_count": 189,
       "line_count": 14,
       "lines": [
@@ -26905,11 +27010,15 @@
         "Saguna Brahman"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0175-f6cd7b"
+      ],
       "sets_up": [
         "P0448-a71d4b",
         "P0485-f95f72",
-        "P0876-4947f8"
+        "P0497-811fa5",
+        "P0876-4947f8",
+        "P1111-d05eb5"
       ],
       "key_lines": [
         {
@@ -26944,9 +27053,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 4,
-      "out_degree": 1,
-      "composite_score": 10.55,
+      "in_degree": 6,
+      "out_degree": 2,
+      "composite_score": 11.4,
       "word_count": 169,
       "line_count": 7,
       "lines": [
@@ -27115,11 +27224,14 @@
         "apatheism"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0428-d332ef"
+      ],
       "sets_up": [
         "P0451-c383cf",
         "P0487-8a034e",
         "P0489-161de8",
+        "P0846-b32e70",
         "P1196-6bbd32"
       ],
       "key_lines": [
@@ -27137,9 +27249,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 4,
-      "out_degree": 0,
-      "composite_score": 9.4,
+      "in_degree": 5,
+      "out_degree": 1,
+      "composite_score": 9.9,
       "word_count": 110,
       "line_count": 6,
       "lines": [
@@ -27194,6 +27306,7 @@
       ],
       "sets_up": [
         "P0485-f95f72",
+        "P0552-35e4db",
         "P0618-3fc9a9"
       ],
       "key_lines": [
@@ -27211,9 +27324,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 2,
-      "composite_score": 8.65,
+      "composite_score": 9.0,
       "word_count": 275,
       "line_count": 13,
       "lines": [
@@ -27956,7 +28069,8 @@
         "P0457-5b0c36"
       ],
       "sets_up": [
-        "P0464-6fdb6d"
+        "P0464-6fdb6d",
+        "P0526-d208b5"
       ],
       "key_lines": [
         {
@@ -27973,9 +28087,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 1,
-      "composite_score": 8.85,
+      "composite_score": 9.2,
       "word_count": 219,
       "line_count": 8,
       "lines": [
@@ -28522,7 +28636,8 @@
       "depends_on": [],
       "sets_up": [
         "P0474-592dea",
-        "P0475-184feb"
+        "P0475-184feb",
+        "P0616-d9312a"
       ],
       "key_lines": [
         {
@@ -28539,9 +28654,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 3,
+      "in_degree": 4,
       "out_degree": 0,
-      "composite_score": 9.05,
+      "composite_score": 9.4,
       "word_count": 194,
       "line_count": 10,
       "lines": [
@@ -28705,7 +28820,9 @@
         "P0130-00e332",
         "P0472-2bf15d"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1108-c95e9e"
+      ],
       "key_lines": [
         {
           "line_id": "L02522-ad1545",
@@ -28733,9 +28850,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 2,
-      "composite_score": 9.3,
+      "composite_score": 9.65,
       "word_count": 220,
       "line_count": 10,
       "lines": [
@@ -28893,7 +29010,9 @@
       "depends_on": [
         "P0130-00e332"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0653-deaa3f"
+      ],
       "key_lines": [
         {
           "line_id": "L02539-3e1069",
@@ -28909,9 +29028,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 7.15,
+      "composite_score": 7.5,
       "word_count": 139,
       "line_count": 8,
       "lines": [
@@ -29134,7 +29253,9 @@
       "concepts_referenced": [],
       "depends_on": [],
       "sets_up": [
-        "P0483-5f3a57"
+        "P0483-5f3a57",
+        "P0641-74148a",
+        "P1004-c5c188"
       ],
       "key_lines": [
         {
@@ -29151,9 +29272,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 3,
       "out_degree": 0,
-      "composite_score": 8.35,
+      "composite_score": 9.05,
       "word_count": 179,
       "line_count": 12,
       "lines": [
@@ -29233,7 +29354,9 @@
         "P0200-58e702",
         "P0482-5b3b54"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0552-35e4db"
+      ],
       "key_lines": [
         {
           "line_id": "L02572-980594",
@@ -29249,9 +29372,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 3,
-      "composite_score": 8.45,
+      "composite_score": 8.8,
       "word_count": 210,
       "line_count": 10,
       "lines": [
@@ -29953,6 +30076,7 @@
         "Unchosen Desires"
       ],
       "depends_on": [
+        "P0447-64aa8f",
         "P0494-cf44fc"
       ],
       "sets_up": [
@@ -29984,8 +30108,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 3,
-      "composite_score": 8.85,
+      "out_degree": 4,
+      "composite_score": 9.0,
       "word_count": 210,
       "line_count": 11,
       "lines": [
@@ -30409,7 +30533,9 @@
         "God"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1157-cf8290"
+      ],
       "key_lines": [
         {
           "line_id": "L02646-d6dd4f",
@@ -30425,9 +30551,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 8.0,
+      "composite_score": 8.35,
       "word_count": 87,
       "line_count": 4,
       "lines": [
@@ -30894,7 +31020,8 @@
         "P0520-f355c7",
         "P0543-68b831",
         "P0564-e92e97",
-        "P0566-87f97b"
+        "P0566-87f97b",
+        "P1205-a0a37d"
       ],
       "key_lines": [
         {
@@ -30917,9 +31044,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 6,
+      "in_degree": 7,
       "out_degree": 4,
-      "composite_score": 11.7,
+      "composite_score": 12.05,
       "word_count": 127,
       "line_count": 7,
       "lines": [
@@ -31138,6 +31265,8 @@
       ],
       "depends_on": [
         "P0160-2e7c2b",
+        "P0310-acc717",
+        "P0311-754311",
         "P0497-811fa5",
         "P0508-f95874",
         "P0515-290bfa",
@@ -31171,8 +31300,8 @@
         "pacing: early dismissal precedes full steelman in P0559-P0562"
       ],
       "in_degree": 1,
-      "out_degree": 6,
-      "composite_score": 9.25,
+      "out_degree": 8,
+      "composite_score": 9.55,
       "word_count": 159,
       "line_count": 8,
       "lines": [
@@ -31895,7 +32024,10 @@
         "Turtles All the Way Down"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0123-3ad849",
+        "P0463-e9f4e4"
+      ],
       "sets_up": [
         "P0527-3ff99d",
         "P0561-7c6095"
@@ -31903,8 +32035,8 @@
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 2,
-      "out_degree": 0,
-      "composite_score": 4.7,
+      "out_degree": 2,
+      "composite_score": 5.0,
       "word_count": 85,
       "line_count": 5,
       "lines": [
@@ -33775,21 +33907,29 @@
       ],
       "depends_on": [
         "P0381-f15939",
+        "P0451-c383cf",
+        "P0483-5f3a57",
         "P0549-e6c4d1"
       ],
       "sets_up": [
         "P0570-940bfe",
+        "P0619-1ce94e",
+        "P0750-8a11e7",
         "P0755-a8f767",
         "P0756-6e475c",
         "P0757-95692b",
         "P0758-6f12c5",
         "P0867-7b0e01",
+        "P0874-b3106d",
         "P0876-4947f8",
+        "P0879-eae2c8",
         "P1110-0e8921",
+        "P1121-298422",
         "P1124-c68479",
         "P1127-a6b53c",
         "P1128-cf6f79",
         "P1164-4d4219",
+        "P1192-f36f39",
         "P1204-750870",
         "P1274-913f37",
         "P1275-f05dcf",
@@ -33816,8 +33956,8 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 13,
-      "out_degree": 6,
+      "in_degree": 19,
+      "out_degree": 8,
       "composite_score": 14.0,
       "word_count": 198,
       "line_count": 11,
@@ -34120,7 +34260,8 @@
         "P1213-1c02ba"
       ],
       "sets_up": [
-        "P0574-800ec8"
+        "P0574-800ec8",
+        "P0847-995116"
       ],
       "key_lines": [
         {
@@ -34143,9 +34284,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 3,
-      "composite_score": 8.8,
+      "composite_score": 9.15,
       "word_count": 175,
       "line_count": 13,
       "lines": [
@@ -34568,7 +34709,8 @@
       ],
       "sets_up": [
         "P0571-db9227",
-        "P0572-a75ae2"
+        "P0572-a75ae2",
+        "P1111-d05eb5"
       ],
       "key_lines": [
         {
@@ -34597,9 +34739,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 11,
-      "composite_score": 12.35,
+      "composite_score": 12.7,
       "word_count": 173,
       "line_count": 9,
       "lines": [
@@ -36118,6 +36260,7 @@
         "Virtue Ethics"
       ],
       "depends_on": [
+        "P0139-9edd2e",
         "P0587-83ad1a"
       ],
       "sets_up": [
@@ -36146,8 +36289,8 @@
         "dense_multi_beat"
       ],
       "in_degree": 5,
-      "out_degree": 3,
-      "composite_score": 10.2,
+      "out_degree": 4,
+      "composite_score": 10.35,
       "word_count": 287,
       "line_count": 13,
       "lines": [
@@ -36884,7 +37027,9 @@
         "P0597-80b75c",
         "P0599-64d0d6"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1000-88ae8c"
+      ],
       "key_lines": [
         {
           "line_id": "L03182-5211f3",
@@ -36894,9 +37039,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 3,
-      "composite_score": 8.45,
+      "composite_score": 8.8,
       "word_count": 120,
       "line_count": 7,
       "lines": [
@@ -37100,6 +37245,7 @@
         "Normative Ethics"
       ],
       "depends_on": [
+        "P0139-9edd2e",
         "P0589-1721e9"
       ],
       "sets_up": [
@@ -37115,8 +37261,8 @@
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 12,
-      "out_degree": 1,
-      "composite_score": 10.35,
+      "out_degree": 2,
+      "composite_score": 10.5,
       "word_count": 107,
       "line_count": 5,
       "lines": [
@@ -37353,12 +37499,14 @@
         "objective morality"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1157-cf8290"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 5.0,
+      "composite_score": 5.35,
       "word_count": 63,
       "line_count": 3,
       "lines": [
@@ -37695,6 +37843,8 @@
         "God"
       ],
       "depends_on": [
+        "P0272-093ea7",
+        "P0439-39c29a",
         "P0597-80b75c"
       ],
       "sets_up": [
@@ -37718,8 +37868,8 @@
         "long_paragraph"
       ],
       "in_degree": 2,
-      "out_degree": 1,
-      "composite_score": 9.85,
+      "out_degree": 3,
+      "composite_score": 10.15,
       "word_count": 193,
       "line_count": 10,
       "lines": [
@@ -37867,6 +38017,7 @@
       ],
       "depends_on": [
         "P0130-00e332",
+        "P0472-2bf15d",
         "P0605-0267df"
       ],
       "sets_up": [],
@@ -37880,8 +38031,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 7.3,
+      "out_degree": 3,
+      "composite_score": 7.45,
       "word_count": 148,
       "line_count": 8,
       "lines": [
@@ -38013,12 +38164,14 @@
       "depends_on": [
         "P0617-a73f65"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1025-04d77e"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 1,
-      "composite_score": 5.5,
+      "composite_score": 5.85,
       "word_count": 34,
       "line_count": 2,
       "lines": [
@@ -38053,14 +38206,15 @@
         "objective morality"
       ],
       "depends_on": [
+        "P0552-35e4db",
         "P0617-a73f65"
       ],
       "sets_up": [],
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 6.15,
+      "out_degree": 2,
+      "composite_score": 6.3,
       "word_count": 47,
       "line_count": 2,
       "lines": [
@@ -38589,6 +38743,7 @@
         "Hume's Guillotine"
       ],
       "depends_on": [
+        "P0130-00e332",
         "P0622-fe565f"
       ],
       "sets_up": [
@@ -38597,8 +38752,8 @@
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 1,
-      "composite_score": 6.5,
+      "out_degree": 2,
+      "composite_score": 6.65,
       "word_count": 116,
       "line_count": 5,
       "lines": [
@@ -38643,6 +38798,7 @@
         "Hume's Guillotine"
       ],
       "depends_on": [
+        "P0130-00e332",
         "P0593-c3f6bc",
         "P0622-fe565f",
         "P0627-656687"
@@ -38658,8 +38814,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 7.45,
+      "out_degree": 4,
+      "composite_score": 7.6,
       "word_count": 151,
       "line_count": 9,
       "lines": [
@@ -38898,6 +39054,7 @@
         "Open Question Argument"
       ],
       "depends_on": [
+        "P0130-00e332",
         "P0501-bdbb2b",
         "P0622-fe565f",
         "P0626-9d1590",
@@ -38914,8 +39071,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 8.6,
+      "out_degree": 5,
+      "composite_score": 8.75,
       "word_count": 105,
       "line_count": 6,
       "lines": [
@@ -39458,6 +39615,7 @@
         "Moral Realism"
       ],
       "depends_on": [
+        "P0482-5b3b54",
         "P0639-db9e54"
       ],
       "sets_up": [
@@ -39480,8 +39638,8 @@
         "line_split_initial_artifact_L03404"
       ],
       "in_degree": 7,
-      "out_degree": 2,
-      "composite_score": 11.75,
+      "out_degree": 3,
+      "composite_score": 11.9,
       "word_count": 79,
       "line_count": 7,
       "lines": [
@@ -40110,7 +40268,9 @@
       "concepts_referenced": [
         "evolution"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0139-9edd2e"
+      ],
       "sets_up": [
         "P0650-a39954",
         "P0654-7a2429",
@@ -40135,8 +40295,8 @@
         "dense_multi_beat"
       ],
       "in_degree": 4,
-      "out_degree": 0,
-      "composite_score": 9.4,
+      "out_degree": 1,
+      "composite_score": 9.55,
       "word_count": 297,
       "line_count": 16,
       "lines": [
@@ -40332,10 +40492,15 @@
         "evolution"
       ],
       "depends_on": [
+        "P0107-77f6a3",
+        "P0478-aed0f5",
         "P0639-db9e54"
       ],
       "sets_up": [
-        "P0654-7a2429"
+        "P0654-7a2429",
+        "P0703-5a2eac",
+        "P0749-361a7a",
+        "P0774-6f8f66"
       ],
       "key_lines": [
         {
@@ -40354,9 +40519,9 @@
       "structural_flags": [
         "load_bearing_pillar"
       ],
-      "in_degree": 2,
-      "out_degree": 1,
-      "composite_score": 9.85,
+      "in_degree": 5,
+      "out_degree": 3,
+      "composite_score": 11.2,
       "word_count": 82,
       "line_count": 6,
       "lines": [
@@ -40982,14 +41147,15 @@
       ],
       "concepts_referenced": [],
       "depends_on": [
+        "P0150-884418",
         "P0495-39b28c"
       ],
       "sets_up": [],
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 4.15,
+      "out_degree": 2,
+      "composite_score": 4.3,
       "word_count": 64,
       "line_count": 4,
       "lines": [
@@ -41109,6 +41275,11 @@
         "P0674-e366c8",
         "P0677-d15422",
         "P0679-6e6279",
+        "P0710-7f71b0",
+        "P0712-f63039",
+        "P0715-016b3e",
+        "P0752-14cee6",
+        "P0898-a48145",
         "P0958-64db09"
       ],
       "key_lines": [
@@ -41143,9 +41314,9 @@
         "load_bearing_pillar",
         "opening_bookend_callback"
       ],
-      "in_degree": 4,
+      "in_degree": 9,
       "out_degree": 7,
-      "composite_score": 12.45,
+      "composite_score": 14.2,
       "word_count": 372,
       "line_count": 17,
       "lines": [
@@ -41268,12 +41439,14 @@
         "objective morality"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1157-cf8290"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 6.0,
+      "composite_score": 6.35,
       "word_count": 47,
       "line_count": 3,
       "lines": [
@@ -41529,8 +41702,10 @@
       ],
       "sets_up": [
         "P0671-0895c5",
+        "P0673-60db03",
         "P0674-e366c8",
-        "P0677-d15422"
+        "P0677-d15422",
+        "P0981-c56b52"
       ],
       "key_lines": [
         {
@@ -41556,9 +41731,9 @@
         "long_paragraph",
         "dense_multi_beat"
       ],
-      "in_degree": 7,
+      "in_degree": 9,
       "out_degree": 2,
-      "composite_score": 10.75,
+      "composite_score": 11.45,
       "word_count": 349,
       "line_count": 20,
       "lines": [
@@ -41666,12 +41841,14 @@
       "depends_on": [
         "P0670-db3751"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0981-c56b52"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 4,
-      "composite_score": 7.6,
+      "composite_score": 7.95,
       "word_count": 57,
       "line_count": 4,
       "lines": [
@@ -41748,7 +41925,8 @@
       "depends_on": [
         "P0639-db9e54",
         "P0641-74148a",
-        "P0644-665d9f"
+        "P0644-665d9f",
+        "P0670-db3751"
       ],
       "sets_up": [
         "P0674-e366c8",
@@ -41779,8 +41957,8 @@
         "signature_concept"
       ],
       "in_degree": 2,
-      "out_degree": 5,
-      "composite_score": 11.45,
+      "out_degree": 6,
+      "composite_score": 11.6,
       "word_count": 95,
       "line_count": 8,
       "lines": [
@@ -41844,12 +42022,14 @@
         "P0670-db3751",
         "P0673-60db03"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0981-c56b52"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 5,
-      "composite_score": 8.75,
+      "composite_score": 9.1,
       "word_count": 74,
       "line_count": 4,
       "lines": [
@@ -42983,7 +43163,8 @@
         "P0821-18dce1",
         "P0824-9914cd",
         "P0831-53adba",
-        "P0933-021b13"
+        "P0933-021b13",
+        "P1245-ce0eec"
       ],
       "key_lines": [
         {
@@ -43000,9 +43181,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 11,
+      "in_degree": 12,
       "out_degree": 2,
-      "composite_score": 12.15,
+      "composite_score": 12.5,
       "word_count": 84,
       "line_count": 4,
       "lines": [
@@ -43562,7 +43743,8 @@
         "Friedrich Nietzsche"
       ],
       "depends_on": [
-        "P0417-ec02b6"
+        "P0417-ec02b6",
+        "P0653-deaa3f"
       ],
       "sets_up": [],
       "key_lines": [
@@ -43587,8 +43769,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 8.15,
+      "out_degree": 2,
+      "composite_score": 8.3,
       "word_count": 114,
       "line_count": 7,
       "lines": [
@@ -43639,6 +43821,7 @@
         "Hume's Guillotine"
       ],
       "depends_on": [
+        "P0130-00e332",
         "P0622-fe565f"
       ],
       "sets_up": [],
@@ -43658,8 +43841,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 8.15,
+      "out_degree": 2,
+      "composite_score": 8.3,
       "word_count": 133,
       "line_count": 8,
       "lines": [
@@ -43808,6 +43991,7 @@
         "Chapter 6"
       ],
       "depends_on": [
+        "P0417-ec02b6",
         "P0495-39b28c"
       ],
       "sets_up": [
@@ -43830,8 +44014,8 @@
       ],
       "structural_flags": [],
       "in_degree": 2,
-      "out_degree": 1,
-      "composite_score": 7.85,
+      "out_degree": 2,
+      "composite_score": 8.0,
       "word_count": 104,
       "line_count": 5,
       "lines": [
@@ -43982,6 +44166,7 @@
         "Will (Schopenhauer)"
       ],
       "depends_on": [
+        "P0664-938939",
         "P0709-d65af8"
       ],
       "sets_up": [],
@@ -44007,8 +44192,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 8.15,
+      "out_degree": 2,
+      "composite_score": 8.3,
       "word_count": 161,
       "line_count": 10,
       "lines": [
@@ -44081,7 +44266,8 @@
         "P0495-39b28c"
       ],
       "sets_up": [
-        "P1000-88ae8c"
+        "P1000-88ae8c",
+        "P1220-3d5ab9"
       ],
       "key_lines": [
         {
@@ -44104,9 +44290,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 2,
       "out_degree": 2,
-      "composite_score": 9.65,
+      "composite_score": 10.0,
       "word_count": 300,
       "line_count": 16,
       "lines": [
@@ -44195,7 +44381,8 @@
         "Arthur Schopenhauer"
       ],
       "depends_on": [
-        "P0495-39b28c"
+        "P0495-39b28c",
+        "P0664-938939"
       ],
       "sets_up": [],
       "key_lines": [
@@ -44214,8 +44401,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 8.15,
+      "out_degree": 2,
+      "composite_score": 8.3,
       "word_count": 127,
       "line_count": 8,
       "lines": [
@@ -44349,6 +44536,7 @@
       ],
       "depends_on": [
         "P0495-39b28c",
+        "P0664-938939",
         "P0709-d65af8"
       ],
       "sets_up": [],
@@ -44368,8 +44556,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 8.3,
+      "out_degree": 3,
+      "composite_score": 8.45,
       "word_count": 93,
       "line_count": 6,
       "lines": [
@@ -45021,6 +45209,7 @@
         "Philipp Mainländer"
       ],
       "depends_on": [
+        "P0130-00e332",
         "P0622-fe565f",
         "P0718-ec16ce",
         "P0722-3d3850"
@@ -45042,8 +45231,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 9.45,
+      "out_degree": 4,
+      "composite_score": 9.6,
       "word_count": 85,
       "line_count": 6,
       "lines": [
@@ -46431,7 +46620,9 @@
       "summary": "Challenges Eurocentric framing: ancient India discarded cosmic purpose 2,000 years earlier.",
       "concepts_introduced": [],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0653-deaa3f"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -46443,8 +46634,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 7.0,
+      "out_degree": 1,
+      "composite_score": 7.15,
       "word_count": 59,
       "line_count": 3,
       "lines": [
@@ -46479,7 +46670,9 @@
         "Samannaphala Sutta"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0552-35e4db"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -46491,8 +46684,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 7.0,
+      "out_degree": 1,
+      "composite_score": 7.15,
       "word_count": 141,
       "line_count": 8,
       "lines": [
@@ -46638,7 +46831,8 @@
         "Friedrich Nietzsche"
       ],
       "depends_on": [
-        "P0417-ec02b6"
+        "P0417-ec02b6",
+        "P0664-938939"
       ],
       "sets_up": [],
       "key_lines": [
@@ -46657,8 +46851,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 8.15,
+      "out_degree": 2,
+      "composite_score": 8.3,
       "word_count": 247,
       "line_count": 13,
       "lines": [
@@ -46894,6 +47088,7 @@
         "P0755-a8f767",
         "P0757-95692b",
         "P1127-a6b53c",
+        "P1189-ff98dc",
         "P1192-f36f39",
         "P1204-750870",
         "P1274-913f37",
@@ -46927,9 +47122,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 10,
+      "in_degree": 11,
       "out_degree": 2,
-      "composite_score": 13.8,
+      "composite_score": 14.15,
       "word_count": 211,
       "line_count": 13,
       "lines": [
@@ -47829,7 +48024,12 @@
       "depends_on": [],
       "sets_up": [
         "P0774-6f8f66",
-        "P0777-229f9b"
+        "P0777-229f9b",
+        "P1015-fe0f66",
+        "P1026-28d749",
+        "P1102-c8fff0",
+        "P1173-5e6fde",
+        "P1197-4e7e36"
       ],
       "key_lines": [
         {
@@ -47846,9 +48046,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 3,
+      "in_degree": 8,
       "out_degree": 0,
-      "composite_score": 9.05,
+      "composite_score": 10.8,
       "word_count": 345,
       "line_count": 21,
       "lines": [
@@ -47958,9 +48158,11 @@
         "teleology"
       ],
       "depends_on": [
+        "P0653-deaa3f",
         "P0773-6d9cec"
       ],
       "sets_up": [
+        "P0807-fa1730",
         "P1277-d31d8f"
       ],
       "key_lines": [
@@ -47978,9 +48180,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
-      "out_degree": 1,
-      "composite_score": 9.5,
+      "in_degree": 2,
+      "out_degree": 2,
+      "composite_score": 10.0,
       "word_count": 108,
       "line_count": 7,
       "lines": [
@@ -48923,6 +49125,7 @@
       ],
       "depends_on": [
         "P0045-4fa43c",
+        "P0149-00f338",
         "P0167-390364",
         "P0175-f6cd7b",
         "P0785-dd4c0b"
@@ -48955,8 +49158,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 4,
-      "composite_score": 10.0,
+      "out_degree": 5,
+      "composite_score": 10.15,
       "word_count": 173,
       "line_count": 12,
       "lines": [
@@ -49426,7 +49629,8 @@
       "sets_up": [
         "P0797-f6a5d3",
         "P0798-a72b99",
-        "P0799-769678"
+        "P0799-769678",
+        "P1200-6b0531"
       ],
       "key_lines": [
         {
@@ -49455,9 +49659,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 3,
+      "in_degree": 4,
       "out_degree": 1,
-      "composite_score": 10.2,
+      "composite_score": 10.55,
       "word_count": 325,
       "line_count": 19,
       "lines": [
@@ -50111,7 +50315,9 @@
         "Albert Camus"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0774-6f8f66"
+      ],
       "sets_up": [
         "P0776-b08505",
         "P0808-2164d7",
@@ -50138,8 +50344,8 @@
       ],
       "structural_flags": [],
       "in_degree": 10,
-      "out_degree": 0,
-      "composite_score": 11.5,
+      "out_degree": 1,
+      "composite_score": 11.65,
       "word_count": 113,
       "line_count": 6,
       "lines": [
@@ -52431,6 +52637,7 @@
         "P0898-a48145",
         "P0899-87e9d1",
         "P0906-76e959",
+        "P0926-396c3a",
         "P1164-4d4219"
       ],
       "key_lines": [
@@ -52454,7 +52661,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 16,
+      "in_degree": 17,
       "out_degree": 0,
       "composite_score": 13.0,
       "word_count": 287,
@@ -52547,6 +52754,7 @@
         "prohairesis"
       ],
       "depends_on": [
+        "P0450-39def1",
         "P0845-6b9315"
       ],
       "sets_up": [
@@ -52582,8 +52790,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 1,
-      "composite_score": 8.55,
+      "out_degree": 2,
+      "composite_score": 8.7,
       "word_count": 120,
       "line_count": 8,
       "lines": [
@@ -52644,6 +52852,7 @@
         "Stoicism"
       ],
       "depends_on": [
+        "P0557-4a8f44",
         "P0845-6b9315"
       ],
       "sets_up": [
@@ -52674,8 +52883,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 1,
-      "composite_score": 9.55,
+      "out_degree": 2,
+      "composite_score": 9.7,
       "word_count": 223,
       "line_count": 11,
       "lines": [
@@ -52912,6 +53121,7 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [
+        "P0417-ec02b6",
         "P0685-6af7a9"
       ],
       "sets_up": [],
@@ -52920,8 +53130,8 @@
         "sensitive_topic_content_warning"
       ],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 3.15,
+      "out_degree": 2,
+      "composite_score": 3.3,
       "word_count": 28,
       "line_count": 2,
       "lines": [
@@ -54475,14 +54685,15 @@
       ],
       "depends_on": [
         "P0196-75748c",
-        "P0551-5cc6c2"
+        "P0551-5cc6c2",
+        "P0552-35e4db"
       ],
       "sets_up": [],
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 5.3,
+      "out_degree": 3,
+      "composite_score": 5.45,
       "word_count": 85,
       "line_count": 4,
       "lines": [
@@ -54834,7 +55045,10 @@
         "Zorba the Buddha"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0409-81019f",
+        "P0552-35e4db"
+      ],
       "sets_up": [
         "P0880-05b497"
       ],
@@ -54848,8 +55062,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 0,
-      "composite_score": 6.35,
+      "out_degree": 2,
+      "composite_score": 6.65,
       "word_count": 130,
       "line_count": 10,
       "lines": [
@@ -55300,7 +55514,9 @@
         "P0417-ec02b6",
         "P0845-6b9315"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0937-1e5689"
+      ],
       "key_lines": [
         {
           "line_id": "L04850-98cfb5",
@@ -55310,9 +55526,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 3,
-      "composite_score": 6.45,
+      "composite_score": 6.8,
       "word_count": 108,
       "line_count": 7,
       "lines": [
@@ -55373,7 +55589,11 @@
         "P0845-6b9315"
       ],
       "sets_up": [
-        "P0895-79ee68"
+        "P0891-65cab4",
+        "P0895-79ee68",
+        "P0896-0a0409",
+        "P0908-4a7343",
+        "P0912-7f972e"
       ],
       "key_lines": [
         {
@@ -55390,9 +55610,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
+      "in_degree": 5,
       "out_degree": 3,
-      "composite_score": 8.8,
+      "composite_score": 10.2,
       "word_count": 355,
       "line_count": 21,
       "lines": [
@@ -55539,7 +55759,8 @@
         "P0036-21efae",
         "P0417-ec02b6",
         "P0845-6b9315",
-        "P0847-995116"
+        "P0847-995116",
+        "P0889-5c6416"
       ],
       "sets_up": [
         "P0893-2484a9",
@@ -55569,8 +55790,8 @@
         "core_chapter_thesis"
       ],
       "in_degree": 2,
-      "out_degree": 4,
-      "composite_score": 10.3,
+      "out_degree": 5,
+      "composite_score": 10.45,
       "word_count": 188,
       "line_count": 10,
       "lines": [
@@ -55937,9 +56158,11 @@
         "Friedrich Nietzsche"
       ],
       "depends_on": [
+        "P0026-6915ff",
         "P0417-ec02b6",
         "P0845-6b9315",
         "P0887-4fd5ff",
+        "P0889-5c6416",
         "P0895-79ee68"
       ],
       "sets_up": [
@@ -55972,6 +56195,7 @@
         "P0938-53f035",
         "P0943-e84129",
         "P0981-c56b52",
+        "P1164-4d4219",
         "P1206-265dba"
       ],
       "key_lines": [
@@ -55991,8 +56215,8 @@
       "structural_flags": [
         "core_framework_definition"
       ],
-      "in_degree": 53,
-      "out_degree": 4,
+      "in_degree": 54,
+      "out_degree": 6,
       "composite_score": 14.0,
       "word_count": 163,
       "line_count": 11,
@@ -56072,6 +56296,8 @@
         "P0896-0a0409"
       ],
       "sets_up": [
+        "P0898-a48145",
+        "P0899-87e9d1",
         "P0900-be6b06",
         "P0901-04c3fb",
         "P0905-0ed79c",
@@ -56113,7 +56339,7 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 19,
+      "in_degree": 21,
       "out_degree": 8,
       "composite_score": 14.0,
       "word_count": 135,
@@ -56177,13 +56403,16 @@
         "P0167-390364",
         "P0417-ec02b6",
         "P0495-39b28c",
+        "P0664-938939",
         "P0845-6b9315",
         "P0848-28a3a9",
         "P0858-9fef1e",
         "P0895-79ee68",
-        "P0896-0a0409"
+        "P0896-0a0409",
+        "P0897-b2b24d"
       ],
       "sets_up": [
+        "P0899-87e9d1",
         "P0900-be6b06",
         "P0901-04c3fb",
         "P0908-4a7343",
@@ -56225,8 +56454,8 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 19,
-      "out_degree": 8,
+      "in_degree": 20,
+      "out_degree": 10,
       "composite_score": 14.0,
       "word_count": 199,
       "line_count": 13,
@@ -56309,13 +56538,16 @@
       "depends_on": [
         "P0117-2abc74",
         "P0118-c432c8",
+        "P0175-f6cd7b",
         "P0271-14846f",
         "P0417-ec02b6",
         "P0718-ec16ce",
         "P0729-dd8a7c",
         "P0845-6b9315",
         "P0895-79ee68",
-        "P0896-0a0409"
+        "P0896-0a0409",
+        "P0897-b2b24d",
+        "P0898-a48145"
       ],
       "sets_up": [
         "P0900-be6b06",
@@ -56354,7 +56586,7 @@
       ],
       "structural_flags": [],
       "in_degree": 19,
-      "out_degree": 9,
+      "out_degree": 12,
       "composite_score": 14.0,
       "word_count": 113,
       "line_count": 4,
@@ -56840,12 +57072,16 @@
         "P0197-99e492",
         "P0279-7573a3",
         "P0849-009660",
+        "P0889-5c6416",
         "P0896-0a0409",
         "P0897-b2b24d",
         "P0898-a48145",
         "P0899-87e9d1"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0926-396c3a",
+        "P1164-4d4219"
+      ],
       "key_lines": [
         {
           "line_id": "L04984-9979eb",
@@ -56869,9 +57105,9 @@
       "structural_flags": [
         "major_pillar"
       ],
-      "in_degree": 0,
-      "out_degree": 7,
-      "composite_score": 10.05,
+      "in_degree": 2,
+      "out_degree": 8,
+      "composite_score": 10.9,
       "word_count": 239,
       "line_count": 14,
       "lines": [
@@ -57158,6 +57394,7 @@
       ],
       "depends_on": [
         "P0417-ec02b6",
+        "P0889-5c6416",
         "P0896-0a0409",
         "P0897-b2b24d",
         "P0898-a48145"
@@ -57187,8 +57424,8 @@
         "explicit_tension_mode_n_vs_mode_s"
       ],
       "in_degree": 0,
-      "out_degree": 5,
-      "composite_score": 8.75,
+      "out_degree": 6,
+      "composite_score": 8.9,
       "word_count": 163,
       "line_count": 11,
       "lines": [
@@ -57339,7 +57576,9 @@
         "P0898-a48145",
         "P0899-87e9d1"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0921-7ee128"
+      ],
       "key_lines": [
         {
           "line_id": "L05031-0d2128",
@@ -57349,9 +57588,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 6,
-      "composite_score": 7.9,
+      "composite_score": 8.25,
       "word_count": 104,
       "line_count": 6,
       "lines": [
@@ -57400,6 +57639,7 @@
         "Emil Cioran"
       ],
       "depends_on": [
+        "P0175-f6cd7b",
         "P0729-dd8a7c",
         "P0896-0a0409",
         "P0899-87e9d1"
@@ -57421,8 +57661,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 8.45,
+      "out_degree": 4,
+      "composite_score": 8.6,
       "word_count": 100,
       "line_count": 4,
       "lines": [
@@ -57464,7 +57704,9 @@
         "P0896-0a0409",
         "P0899-87e9d1"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P0926-396c3a"
+      ],
       "key_lines": [
         {
           "line_id": "L05038-d6c87c",
@@ -57488,9 +57730,9 @@
       "structural_flags": [
         "bridge_to_ch11"
       ],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 2,
-      "composite_score": 8.3,
+      "composite_score": 8.65,
       "word_count": 136,
       "line_count": 8,
       "lines": [
@@ -57755,7 +57997,8 @@
         "P0896-0a0409",
         "P0897-b2b24d",
         "P0898-a48145",
-        "P0899-87e9d1"
+        "P0899-87e9d1",
+        "P0915-52c670"
       ],
       "sets_up": [],
       "key_lines": [
@@ -57782,8 +58025,8 @@
         "best_worked_example"
       ],
       "in_degree": 0,
-      "out_degree": 6,
-      "composite_score": 9.9,
+      "out_degree": 7,
+      "composite_score": 10.05,
       "word_count": 296,
       "line_count": 17,
       "lines": [
@@ -58119,9 +58362,12 @@
         "Switch Protocol"
       ],
       "depends_on": [
+        "P0845-6b9315",
         "P0896-0a0409",
         "P0897-b2b24d",
         "P0899-87e9d1",
+        "P0908-4a7343",
+        "P0917-2d1324",
         "P0929-a6b3eb"
       ],
       "sets_up": [],
@@ -58141,8 +58387,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 5,
-      "composite_score": 7.75,
+      "out_degree": 8,
+      "composite_score": 8.2,
       "word_count": 123,
       "line_count": 8,
       "lines": [
@@ -58907,6 +59153,7 @@
         "Integrity Threshold"
       ],
       "depends_on": [
+        "P0888-4e10f2",
         "P0935-7aa093"
       ],
       "sets_up": [],
@@ -58926,8 +59173,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "out_degree": 2,
+      "composite_score": 7.3,
       "word_count": 93,
       "line_count": 5,
       "lines": [
@@ -59413,7 +59660,9 @@
         "Erin Buckels",
         "Henri Chabrol"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0211-e3bbb4"
+      ],
       "sets_up": [
         "P0946-61c986",
         "P0948-1ba963",
@@ -59436,8 +59685,8 @@
       ],
       "structural_flags": [],
       "in_degree": 5,
-      "out_degree": 0,
-      "composite_score": 9.75,
+      "out_degree": 1,
+      "composite_score": 9.9,
       "word_count": 243,
       "line_count": 14,
       "lines": [
@@ -59932,14 +60181,16 @@
       "concepts_introduced": [],
       "concepts_referenced": [],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P0953-57fbd7"
+      ],
       "key_lines": [],
       "structural_flags": [
         "callback_to_prior_chapter:promise"
       ],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 2.0,
+      "composite_score": 2.35,
       "word_count": 34,
       "line_count": 2,
       "lines": [
@@ -59973,7 +60224,8 @@
       ],
       "depends_on": [
         "P0944-ef19d6",
-        "P0947-0c2f82"
+        "P0947-0c2f82",
+        "P0952-e7bfc1"
       ],
       "sets_up": [],
       "key_lines": [
@@ -59992,8 +60244,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 7.3,
+      "out_degree": 3,
+      "composite_score": 7.45,
       "word_count": 150,
       "line_count": 9,
       "lines": [
@@ -60508,7 +60760,9 @@
         "Heinz Kohut"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1269-01616f"
+      ],
       "key_lines": [
         {
           "line_id": "L05309-967a2a",
@@ -60524,9 +60778,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 7.0,
+      "composite_score": 7.35,
       "word_count": 99,
       "line_count": 6,
       "lines": [
@@ -61315,7 +61569,8 @@
         "P1101-1eced5",
         "P1158-43764f",
         "P1201-5af772",
-        "P1209-5cb138"
+        "P1209-5cb138",
+        "P1266-08406f"
       ],
       "key_lines": [
         {
@@ -61338,9 +61593,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 10,
+      "in_degree": 11,
       "out_degree": 7,
-      "composite_score": 13.55,
+      "composite_score": 13.9,
       "word_count": 287,
       "line_count": 18,
       "lines": [
@@ -61500,6 +61755,7 @@
         "Anna Freud"
       ],
       "depends_on": [
+        "P0167-390364",
         "P1212-11e17b"
       ],
       "sets_up": [
@@ -61528,8 +61784,8 @@
       ],
       "structural_flags": [],
       "in_degree": 2,
-      "out_degree": 1,
-      "composite_score": 8.85,
+      "out_degree": 2,
+      "composite_score": 9.0,
       "word_count": 203,
       "line_count": 11,
       "lines": [
@@ -61669,6 +61925,9 @@
       ],
       "depends_on": [
         "P0175-f6cd7b",
+        "P0670-db3751",
+        "P0671-0895c5",
+        "P0674-e366c8",
         "P0896-0a0409",
         "P0899-87e9d1",
         "P1137-59e940"
@@ -61698,8 +61957,8 @@
         "callback_to_prior_chapter:Mode R"
       ],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 9.6,
+      "out_degree": 7,
+      "composite_score": 10.05,
       "word_count": 139,
       "line_count": 8,
       "lines": [
@@ -61757,6 +62016,7 @@
         "Asmund Havsteen-Mikkelsen"
       ],
       "depends_on": [
+        "P0175-f6cd7b",
         "P1137-59e940"
       ],
       "sets_up": [
@@ -61766,7 +62026,8 @@
         "P0987-12861f",
         "P0988-f9b1f7",
         "P0990-b535b5",
-        "P1014-2b4c4f"
+        "P1014-2b4c4f",
+        "P1149-a76944"
       ],
       "key_lines": [
         {
@@ -61789,9 +62050,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 7,
-      "out_degree": 1,
-      "composite_score": 11.6,
+      "in_degree": 8,
+      "out_degree": 2,
+      "composite_score": 12.1,
       "word_count": 134,
       "line_count": 10,
       "lines": [
@@ -62719,6 +62980,7 @@
       "depends_on": [
         "P0167-390364",
         "P0599-64d0d6",
+        "P0600-748a49",
         "P0711-851d45",
         "P0790-67758c"
       ],
@@ -62746,8 +63008,8 @@
         "forward_pointer:CH13"
       ],
       "in_degree": 3,
-      "out_degree": 4,
-      "composite_score": 8.65,
+      "out_degree": 5,
+      "composite_score": 8.8,
       "word_count": 139,
       "line_count": 6,
       "lines": [
@@ -62972,6 +63234,7 @@
         "Epicurus"
       ],
       "depends_on": [
+        "P0482-5b3b54",
         "P0846-b32e70"
       ],
       "sets_up": [
@@ -62999,8 +63262,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 1,
-      "composite_score": 8.5,
+      "out_degree": 2,
+      "composite_score": 8.65,
       "word_count": 325,
       "line_count": 21,
       "lines": [
@@ -63800,6 +64063,7 @@
       ],
       "depends_on": [
         "P0603-083bad",
+        "P0773-6d9cec",
         "P0988-f9b1f7"
       ],
       "sets_up": [
@@ -63829,8 +64093,8 @@
       ],
       "structural_flags": [],
       "in_degree": 3,
-      "out_degree": 2,
-      "composite_score": 9.35,
+      "out_degree": 3,
+      "composite_score": 9.5,
       "word_count": 370,
       "line_count": 23,
       "lines": [
@@ -64506,9 +64770,12 @@
       "concepts_referenced": [
         "Jaimini"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0618-3fc9a9"
+      ],
       "sets_up": [
-        "P1026-28d749"
+        "P1026-28d749",
+        "P1197-4e7e36"
       ],
       "key_lines": [
         {
@@ -64525,9 +64792,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 1,
-      "out_degree": 0,
-      "composite_score": 9.35,
+      "in_degree": 2,
+      "out_degree": 1,
+      "composite_score": 9.85,
       "word_count": 200,
       "line_count": 11,
       "lines": [
@@ -64598,6 +64865,7 @@
       ],
       "depends_on": [
         "P0603-083bad",
+        "P0773-6d9cec",
         "P1015-fe0f66",
         "P1025-04d77e"
       ],
@@ -64618,8 +64886,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 8.6,
+      "out_degree": 5,
+      "composite_score": 8.75,
       "word_count": 94,
       "line_count": 7,
       "lines": [
@@ -64670,7 +64938,9 @@
         "Pūrva Mīmāṃsā"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1197-4e7e36"
+      ],
       "key_lines": [
         {
           "line_id": "L05695-f4cfec",
@@ -64686,9 +64956,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 8.0,
+      "composite_score": 8.35,
       "word_count": 167,
       "line_count": 11,
       "lines": [
@@ -65394,7 +65664,9 @@
       "depends_on": [
         "P0815-980322"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1038-f50118"
+      ],
       "key_lines": [
         {
           "line_id": "L05766-72a21e",
@@ -65406,9 +65678,9 @@
       "structural_flags": [
         "callback_to_prior_chapter:CH08"
       ],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 5.15,
+      "composite_score": 5.5,
       "word_count": 45,
       "line_count": 2,
       "lines": [
@@ -65444,7 +65716,8 @@
       ],
       "depends_on": [
         "P0617-a73f65",
-        "P0815-980322"
+        "P0815-980322",
+        "P1037-a10992"
       ],
       "sets_up": [],
       "key_lines": [
@@ -65463,8 +65736,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 7.45,
+      "out_degree": 4,
+      "composite_score": 7.6,
       "word_count": 126,
       "line_count": 8,
       "lines": [
@@ -66940,6 +67213,7 @@
       ],
       "depends_on": [
         "P0045-4fa43c",
+        "P0149-00f338",
         "P0167-390364",
         "P0175-f6cd7b"
       ],
@@ -66966,8 +67240,8 @@
       ],
       "structural_flags": [],
       "in_degree": 6,
-      "out_degree": 3,
-      "composite_score": 10.55,
+      "out_degree": 4,
+      "composite_score": 10.7,
       "word_count": 158,
       "line_count": 8,
       "lines": [
@@ -67340,7 +67614,9 @@
         "P0640-652001",
         "P1065-e38733"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1110-0e8921"
+      ],
       "key_lines": [
         {
           "line_id": "L05934-f90a79",
@@ -67356,9 +67632,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 3,
-      "composite_score": 7.45,
+      "composite_score": 7.8,
       "word_count": 152,
       "line_count": 8,
       "lines": [
@@ -68488,7 +68764,9 @@
       "depends_on": [
         "P1082-8bad64"
       ],
-      "sets_up": [],
+      "sets_up": [
+        "P1164-4d4219"
+      ],
       "key_lines": [
         {
           "line_id": "L06041-bef23c",
@@ -68512,9 +68790,9 @@
       "structural_flags": [
         "voice_anchor"
       ],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 1,
-      "composite_score": 8.15,
+      "composite_score": 8.5,
       "word_count": 226,
       "line_count": 12,
       "lines": [
@@ -69370,6 +69648,8 @@
         "P0037-992ea5",
         "P0175-f6cd7b",
         "P0388-30d437",
+        "P0389-111e2e",
+        "P0390-e47179",
         "P0417-ec02b6"
       ],
       "sets_up": [],
@@ -69397,8 +69677,8 @@
         "epistemic_humility_pseudo_theory"
       ],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 9.6,
+      "out_degree": 6,
+      "composite_score": 9.9,
       "word_count": 204,
       "line_count": 12,
       "lines": [
@@ -69754,7 +70034,8 @@
         "Physics"
       ],
       "depends_on": [
-        "P0603-083bad"
+        "P0603-083bad",
+        "P0773-6d9cec"
       ],
       "sets_up": [],
       "key_lines": [
@@ -69773,8 +70054,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "out_degree": 2,
+      "composite_score": 7.3,
       "word_count": 179,
       "line_count": 14,
       "lines": [
@@ -70152,7 +70433,8 @@
       "depends_on": [
         "P0099-54f9c4",
         "P0100-cbcc59",
-        "P0161-3018d9"
+        "P0161-3018d9",
+        "P0475-184feb"
       ],
       "sets_up": [
         "P1135-b7eaa7"
@@ -70173,8 +70455,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 3,
-      "composite_score": 8.8,
+      "out_degree": 4,
+      "composite_score": 8.95,
       "word_count": 167,
       "line_count": 12,
       "lines": [
@@ -70302,6 +70584,7 @@
         "P0603-083bad",
         "P0755-a8f767",
         "P0866-83b644",
+        "P1066-86055b",
         "P1132-1f5f73",
         "P1202-5e3bf9",
         "P1246-7f1d35",
@@ -70314,8 +70597,8 @@
       "key_lines": [],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 11,
-      "composite_score": 10.0,
+      "out_degree": 12,
+      "composite_score": 10.15,
       "word_count": 158,
       "line_count": 11,
       "lines": [
@@ -70396,7 +70679,10 @@
       "depends_on": [
         "P0127-4f02ae",
         "P0160-2e7c2b",
+        "P0409-81019f",
+        "P0447-64aa8f",
         "P0560-457f52",
+        "P0562-14b340",
         "P1192-f36f39",
         "P1231-828af0",
         "P1250-a6d92a"
@@ -70417,8 +70703,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 7,
-      "composite_score": 10.45,
+      "out_degree": 10,
+      "composite_score": 10.9,
       "word_count": 261,
       "line_count": 16,
       "lines": [
@@ -70706,12 +70992,14 @@
         "Donald Hoffman"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1177-cac6b5"
+      ],
       "key_lines": [],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 6.0,
+      "composite_score": 6.35,
       "word_count": 65,
       "line_count": 4,
       "lines": [
@@ -71002,7 +71290,9 @@
         "Donald Hoffman"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1177-cac6b5"
+      ],
       "key_lines": [
         {
           "line_id": "L06296-7e7c9b",
@@ -71018,9 +71308,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 8.0,
+      "composite_score": 8.35,
       "word_count": 197,
       "line_count": 15,
       "lines": [
@@ -71105,7 +71395,9 @@
         "Donald Hoffman"
       ],
       "depends_on": [],
-      "sets_up": [],
+      "sets_up": [
+        "P1177-cac6b5"
+      ],
       "key_lines": [
         {
           "line_id": "L06303-e9edb8",
@@ -71121,9 +71413,9 @@
         }
       ],
       "structural_flags": [],
-      "in_degree": 0,
+      "in_degree": 1,
       "out_degree": 0,
-      "composite_score": 7.0,
+      "composite_score": 7.35,
       "word_count": 95,
       "line_count": 5,
       "lines": [
@@ -71172,6 +71464,7 @@
       ],
       "depends_on": [
         "P0161-3018d9",
+        "P0552-35e4db",
         "P1116-714177",
         "P1211-692ba5",
         "P1238-e6c2c4"
@@ -71195,8 +71488,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 5,
-      "composite_score": 9.75,
+      "out_degree": 6,
+      "composite_score": 9.9,
       "word_count": 142,
       "line_count": 11,
       "lines": [
@@ -71405,7 +71698,8 @@
       "depends_on": [
         "P0045-4fa43c",
         "P0133-a71b45",
-        "P0149-00f338"
+        "P0149-00f338",
+        "P0150-884418"
       ],
       "sets_up": [],
       "key_lines": [],
@@ -71413,8 +71707,8 @@
         "voice_anchor"
       ],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 4.45,
+      "out_degree": 4,
+      "composite_score": 4.6,
       "word_count": 68,
       "line_count": 3,
       "lines": [
@@ -71458,6 +71752,7 @@
         "P0045-4fa43c",
         "P0133-a71b45",
         "P0149-00f338",
+        "P0150-884418",
         "P0175-f6cd7b"
       ],
       "sets_up": [],
@@ -71483,8 +71778,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 8.6,
+      "out_degree": 5,
+      "composite_score": 8.75,
       "word_count": 219,
       "line_count": 17,
       "lines": [
@@ -71676,6 +71971,7 @@
       ],
       "depends_on": [
         "P0133-a71b45",
+        "P0150-884418",
         "P0552-35e4db",
         "P0755-a8f767",
         "P1274-913f37"
@@ -71699,8 +71995,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 5,
-      "composite_score": 7.75,
+      "out_degree": 6,
+      "composite_score": 7.9,
       "word_count": 89,
       "line_count": 7,
       "lines": [
@@ -72172,6 +72468,7 @@
         "Leibniz's Mill"
       ],
       "depends_on": [
+        "P0160-2e7c2b",
         "P0161-3018d9",
         "P0175-f6cd7b",
         "P1108-c95e9e",
@@ -72202,8 +72499,8 @@
         "hard_problem_unresolved"
       ],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 9.6,
+      "out_degree": 5,
+      "composite_score": 9.75,
       "word_count": 116,
       "line_count": 8,
       "lines": [
@@ -73171,6 +73468,7 @@
         "P0161-3018d9",
         "P0189-f42b14",
         "P0718-ec16ce",
+        "P0982-56ecdd",
         "P1091-f1586c",
         "P1132-1f5f73",
         "P1133-6dc362",
@@ -73184,6 +73482,7 @@
         "P0630-842ede",
         "P0636-a0ee8e",
         "P0639-db9e54",
+        "P1218-b5ee72",
         "P1234-099c85"
       ],
       "key_lines": [
@@ -73217,9 +73516,9 @@
         "hard_problem_unresolved",
         "zone_apex"
       ],
-      "in_degree": 6,
-      "out_degree": 11,
-      "composite_score": 13.75,
+      "in_degree": 7,
+      "out_degree": 12,
+      "composite_score": 14.25,
       "word_count": 156,
       "line_count": 10,
       "lines": [
@@ -73590,6 +73889,9 @@
         "cosmic meaning"
       ],
       "depends_on": [
+        "P0505-4827ef",
+        "P0608-28aab7",
+        "P0666-febf22",
         "P0831-53adba"
       ],
       "sets_up": [],
@@ -73611,8 +73913,8 @@
         "spine_recap"
       ],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 9.15,
+      "out_degree": 4,
+      "composite_score": 9.6,
       "word_count": 62,
       "line_count": 3,
       "lines": [
@@ -73997,13 +74299,17 @@
         "Yoga Sūtras"
       ],
       "depends_on": [
+        "P0361-5285f5",
         "P0381-f15939",
         "P0552-35e4db",
         "P0641-74148a",
         "P0839-d0d1e4",
         "P0841-0f757d",
         "P0845-6b9315",
-        "P1036-6cb265"
+        "P0896-0a0409",
+        "P0908-4a7343",
+        "P1036-6cb265",
+        "P1083-c884b0"
       ],
       "sets_up": [],
       "key_lines": [
@@ -74030,8 +74336,8 @@
         "reading_guide"
       ],
       "in_degree": 0,
-      "out_degree": 7,
-      "composite_score": 8.05,
+      "out_degree": 11,
+      "composite_score": 8.65,
       "word_count": 170,
       "line_count": 12,
       "lines": [
@@ -74498,7 +74804,11 @@
         "Upanishads",
         "Kant"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0139-9edd2e",
+        "P0272-093ea7",
+        "P0773-6d9cec"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -74516,8 +74826,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 7.0,
+      "out_degree": 3,
+      "composite_score": 7.45,
       "word_count": 196,
       "line_count": 12,
       "lines": [
@@ -74755,7 +75065,10 @@
         "Bayesian math"
       ],
       "depends_on": [
-        "P0094-75d510"
+        "P0094-75d510",
+        "P1115-74ccd5",
+        "P1119-53cec5",
+        "P1120-f6d626"
       ],
       "sets_up": [],
       "key_lines": [
@@ -74774,8 +75087,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "out_degree": 4,
+      "composite_score": 7.6,
       "word_count": 137,
       "line_count": 8,
       "lines": [
@@ -74974,6 +75287,7 @@
       ],
       "depends_on": [
         "P0133-a71b45",
+        "P0150-884418",
         "P0375-688842",
         "P0381-f15939",
         "P0400-c01f42",
@@ -75006,8 +75320,8 @@
         "method_disclosure"
       ],
       "in_degree": 0,
-      "out_degree": 6,
-      "composite_score": 8.9,
+      "out_degree": 7,
+      "composite_score": 9.05,
       "word_count": 101,
       "line_count": 6,
       "lines": [
@@ -75400,7 +75714,8 @@
         "Śūnyatā"
       ],
       "depends_on": [
-        "P0381-f15939"
+        "P0381-f15939",
+        "P0756-6e475c"
       ],
       "sets_up": [
         "P1274-913f37"
@@ -75415,8 +75730,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 2,
-      "composite_score": 7.65,
+      "out_degree": 3,
+      "composite_score": 7.8,
       "word_count": 55,
       "line_count": 2,
       "lines": [
@@ -75549,6 +75864,7 @@
       ],
       "depends_on": [
         "P0196-75748c",
+        "P0552-35e4db",
         "P0756-6e475c",
         "P0872-ad9792",
         "P1231-828af0"
@@ -75572,8 +75888,8 @@
         "cross_entry_overlap_with_P1238"
       ],
       "in_degree": 7,
-      "out_degree": 5,
-      "composite_score": 10.2,
+      "out_degree": 6,
+      "composite_score": 10.35,
       "word_count": 34,
       "line_count": 2,
       "lines": [
@@ -75806,7 +76122,10 @@
       ],
       "depends_on": [
         "P0603-083bad",
-        "P1015-fe0f66"
+        "P0773-6d9cec",
+        "P1015-fe0f66",
+        "P1025-04d77e",
+        "P1027-50cf5f"
       ],
       "sets_up": [],
       "key_lines": [
@@ -75819,8 +76138,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 6.3,
+      "out_degree": 5,
+      "composite_score": 6.75,
       "word_count": 35,
       "line_count": 2,
       "lines": [
@@ -75952,7 +76271,8 @@
         "Jean-Paul Sartre"
       ],
       "depends_on": [
-        "P0795-d14cdf"
+        "P0795-d14cdf",
+        "P0796-7d9896"
       ],
       "sets_up": [],
       "key_lines": [
@@ -75965,8 +76285,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 6.15,
+      "out_degree": 2,
+      "composite_score": 6.3,
       "word_count": 22,
       "line_count": 2,
       "lines": [
@@ -76188,7 +76508,8 @@
       ],
       "depends_on": [
         "P0194-fd7f31",
-        "P0508-f95874"
+        "P0508-f95874",
+        "P0513-d23358"
       ],
       "sets_up": [
         "P0515-290bfa",
@@ -76211,8 +76532,8 @@
       ],
       "structural_flags": [],
       "in_degree": 9,
-      "out_degree": 2,
-      "composite_score": 9.45,
+      "out_degree": 3,
+      "composite_score": 9.6,
       "word_count": 26,
       "line_count": 1,
       "lines": [
@@ -76544,6 +76865,7 @@
         "Reaction Formation"
       ],
       "depends_on": [
+        "P0167-390364",
         "P0656-9ed71e"
       ],
       "sets_up": [
@@ -76561,8 +76883,8 @@
       ],
       "structural_flags": [],
       "in_degree": 3,
-      "out_degree": 2,
-      "composite_score": 8.35,
+      "out_degree": 3,
+      "composite_score": 8.5,
       "word_count": 24,
       "line_count": 1,
       "lines": [
@@ -76754,7 +77076,8 @@
         "Descartes"
       ],
       "depends_on": [
-        "P0101-c3fbc4"
+        "P0101-c3fbc4",
+        "P0127-4f02ae"
       ],
       "sets_up": [],
       "key_lines": [
@@ -76767,8 +77090,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 6.15,
+      "out_degree": 2,
+      "composite_score": 6.3,
       "word_count": 24,
       "line_count": 1,
       "lines": [
@@ -76855,7 +77178,8 @@
         "P0175-f6cd7b",
         "P0197-99e492",
         "P1091-f1586c",
-        "P1138-f15fd1"
+        "P1138-f15fd1",
+        "P1149-a76944"
       ],
       "sets_up": [],
       "key_lines": [
@@ -76870,8 +77194,8 @@
         "core_pillar"
       ],
       "in_degree": 0,
-      "out_degree": 4,
-      "composite_score": 9.6,
+      "out_degree": 5,
+      "composite_score": 9.75,
       "word_count": 33,
       "line_count": 2,
       "lines": [
@@ -76951,6 +77275,7 @@
       ],
       "depends_on": [
         "P0167-390364",
+        "P0711-851d45",
         "P1079-c16884"
       ],
       "sets_up": [
@@ -76966,8 +77291,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 2,
-      "composite_score": 7.65,
+      "out_degree": 3,
+      "composite_score": 7.8,
       "word_count": 30,
       "line_count": 2,
       "lines": [
@@ -77889,6 +78214,7 @@
       "depends_on": [
         "P0175-f6cd7b",
         "P0177-8da552",
+        "P0179-86d43f",
         "P1138-f15fd1"
       ],
       "sets_up": [
@@ -77908,8 +78234,8 @@
         "lacanian_cluster"
       ],
       "in_degree": 3,
-      "out_degree": 3,
-      "composite_score": 7.5,
+      "out_degree": 4,
+      "composite_score": 7.65,
       "word_count": 18,
       "line_count": 2,
       "lines": [
@@ -78040,6 +78366,7 @@
         "Empty Center"
       ],
       "depends_on": [
+        "P0175-f6cd7b",
         "P0895-79ee68",
         "P0911-4a6adb",
         "P1138-f15fd1"
@@ -78064,8 +78391,8 @@
         "core_pillar"
       ],
       "in_degree": 0,
-      "out_degree": 3,
-      "composite_score": 10.45,
+      "out_degree": 4,
+      "composite_score": 10.6,
       "word_count": 45,
       "line_count": 2,
       "lines": [
@@ -78196,6 +78523,8 @@
       ],
       "depends_on": [
         "P0025-a18ac1",
+        "P0417-ec02b6",
+        "P0694-d97eac",
         "P0824-9914cd"
       ],
       "sets_up": [
@@ -78214,8 +78543,8 @@
       ],
       "structural_flags": [],
       "in_degree": 4,
-      "out_degree": 3,
-      "composite_score": 8.85,
+      "out_degree": 5,
+      "composite_score": 9.15,
       "word_count": 25,
       "line_count": 1,
       "lines": [
@@ -78574,7 +78903,9 @@
         "Phenomenology / Phenomenological"
       ],
       "concepts_referenced": [],
-      "depends_on": [],
+      "depends_on": [
+        "P0140-8dfbac"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -78586,8 +78917,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 5.0,
+      "out_degree": 1,
+      "composite_score": 5.15,
       "word_count": 21,
       "line_count": 1,
       "lines": [
@@ -79198,6 +79529,7 @@
       ],
       "depends_on": [
         "P0167-390364",
+        "P0976-1d81c4",
         "P0978-1dd5eb",
         "P1212-11e17b"
       ],
@@ -79212,8 +79544,8 @@
       ],
       "structural_flags": [],
       "in_degree": 1,
-      "out_degree": 3,
-      "composite_score": 7.8,
+      "out_degree": 4,
+      "composite_score": 7.95,
       "word_count": 38,
       "line_count": 2,
       "lines": [
@@ -79247,6 +79579,7 @@
       ],
       "depends_on": [
         "P0025-a18ac1",
+        "P0417-ec02b6",
         "P0420-2d30e5"
       ],
       "sets_up": [],
@@ -79260,8 +79593,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 2,
-      "composite_score": 7.3,
+      "out_degree": 3,
+      "composite_score": 7.45,
       "word_count": 21,
       "line_count": 2,
       "lines": [
@@ -79338,7 +79671,9 @@
       "concepts_referenced": [
         "Heinz Kohut"
       ],
-      "depends_on": [],
+      "depends_on": [
+        "P0962-a27793"
+      ],
       "sets_up": [],
       "key_lines": [
         {
@@ -79350,8 +79685,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 0,
-      "composite_score": 6.0,
+      "out_degree": 1,
+      "composite_score": 6.15,
       "word_count": 23,
       "line_count": 1,
       "lines": [
@@ -80076,7 +80411,9 @@
       ],
       "concepts_referenced": [],
       "depends_on": [
-        "P0335-e47adb"
+        "P0335-e47adb",
+        "P0337-cea6f1",
+        "P0338-2859a6"
       ],
       "sets_up": [],
       "key_lines": [
@@ -80089,8 +80426,8 @@
       ],
       "structural_flags": [],
       "in_degree": 0,
-      "out_degree": 1,
-      "composite_score": 7.15,
+      "out_degree": 3,
+      "composite_score": 7.45,
       "word_count": 29,
       "line_count": 2,
       "lines": [
@@ -92214,6 +92551,979 @@
       "concept": "functionalism / causal",
       "type": "depends_on",
       "note": "semantic_bridge(cos=0.142,idf=17.6,n=3)"
+    },
+    {
+      "source": "P0051-70fc11",
+      "target": "P0038-670fac",
+      "concept": "Editorial: VOICE_GOLD",
+      "type": "depends_on",
+      "note": "editorial_ref(P0051-70fc11): Good faith sourcing pledge, slightly undermined by the ironic tension with P0038's earlier dismissal of prior papers."
+    },
+    {
+      "source": "P0073-0a830d",
+      "target": "P0069-9fc67c",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0073-0a830d): Sharp anti-self-help declaration ('not selling self-help slop'), though the reversal back to agreeing with Socrates creates mild whiplash after P0069."
+    },
+    {
+      "source": "P0090-8d716a",
+      "target": "P0089-720965",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0090-8d716a): Stacks 'it doesn't matter', 'at the end of the day' (8x), and 'maybe' right after the razor-sharp P0089 line, slightly blurring the punch."
+    },
+    {
+      "source": "P0937-1e5689",
+      "target": "P0888-4e10f2",
+      "concept": "Callback: VOICE_GOLD",
+      "type": "depends_on",
+      "note": "editorial_ref(P0937-1e5689): The folded scrap of paper in the wallet brings the chapter full circle to the monitor scraps in P0888."
+    },
+    {
+      "source": "P0891-65cab4",
+      "target": "P0889-5c6416",
+      "concept": "Editorial: VOICE_GOLD",
+      "type": "depends_on",
+      "note": "editorial_ref(P0891-65cab4): Strong pragmatic unbundling argument: rejecting Stoic Logos while retaining the anxiety tool is sharp and clear, though the YouTube mashup line sligh…"
+    },
+    {
+      "source": "P0896-0a0409",
+      "target": "P0889-5c6416",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0896-0a0409): Cleanly defines Mode S / Mode N / Mode R, but spends half the paragraph re-explaining tribal school loyalty already nailed in P0889 and P0895."
+    },
+    {
+      "source": "P0908-4a7343",
+      "target": "P0889-5c6416",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0908-4a7343): 'Stoic bro and Buddhist escapist trap' repeats P0889's caricature word-for-word, and 'don't want to' echoes 5x across the slice; also conflates numbn…"
+    },
+    {
+      "source": "P0912-7f972e",
+      "target": "P0889-5c6416",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0912-7f972e): Good point about lowering the Stoic shield selectively, though mocking 'online Nietzschean larpers' again repeats P0889 and ends with a cheap ad homi…"
+    },
+    {
+      "source": "P0926-396c3a",
+      "target": "P0908-4a7343",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0926-396c3a): Accurately flags 'fake zen' and cynicism, but repeats the exact same three-gear failure modes already walked through in P0908 and P0917."
+    },
+    {
+      "source": "P0921-7ee128",
+      "target": "P0915-52c670",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0921-7ee128): Stages 2 and 3 work strongly in sequence, especially the forged-will courtroom pivot; trims slightly on the repeated 'swallow the shock whole' phrasi…"
+    },
+    {
+      "source": "P0926-396c3a",
+      "target": "P0917-2d1324",
+      "concept": "Echo: REPEATED_BEAT",
+      "type": "depends_on",
+      "note": "editorial_ref(P0926-396c3a): Accurately flags 'fake zen' and cynicism, but repeats the exact same three-gear failure modes already walked through in P0908 and P0917."
+    },
+    {
+      "source": "P0953-57fbd7",
+      "target": "P0952-e7bfc1",
+      "concept": "Editorial: COWARD_LINE",
+      "type": "depends_on",
+      "note": "editorial_ref(P0952-e7bfc1): Meta-chatty filler ('before you start flipping back to the table of contents')."
+    },
+    {
+      "source": "P1038-f50118",
+      "target": "P1037-a10992",
+      "concept": "Echo: REPEATED_CRINGE",
+      "type": "depends_on",
+      "note": "editorial_ref(P1037-a10992): The 'Rishikesh with a DSLR' jab lands lightly, slightly meme-ish."
+    },
+    {
+      "source": "P0898-a48145",
+      "target": "P0897-b2b24d",
+      "concept": "Contrast: MMP Operational Modes (Triad)",
+      "type": "depends_on",
+      "note": "contrast:Mode S vs Mode N | Mode S (Stoic defense/steadiness under uncontrollable blows) vs Mode N (Nietzschean creative/aggressive drive & Will to Power) vs…"
+    },
+    {
+      "source": "P0899-87e9d1",
+      "target": "P0897-b2b24d",
+      "concept": "Contrast: MMP Operational Modes (Triad)",
+      "type": "depends_on",
+      "note": "contrast:Mode S vs Mode R | Mode S (Stoic defense/steadiness under uncontrollable blows) vs Mode N (Nietzschean creative/aggressive drive & Will to Power) vs…"
+    },
+    {
+      "source": "P0899-87e9d1",
+      "target": "P0898-a48145",
+      "concept": "Contrast: MMP Operational Modes (Triad)",
+      "type": "depends_on",
+      "note": "contrast:Mode N vs Mode R | Mode S (Stoic defense/steadiness under uncontrollable blows) vs Mode N (Nietzschean creative/aggressive drive & Will to Power) vs…"
+    },
+    {
+      "source": "P1205-a0a37d",
+      "target": "P0513-d23358",
+      "concept": "Contrast: Free Will Positions (Triad)",
+      "type": "depends_on",
+      "note": "contrast:Hard Incompatibilism vs Compatibilism | Hard Incompatibilism (determinism/luck precludes basic desert; quarantine model only) vs Compatibilism (redefines freedom as unco…"
+    },
+    {
+      "source": "P0129-468fd2",
+      "target": "P0127-4f02ae",
+      "concept": "Contrast: Epistemic Sources",
+      "type": "depends_on",
+      "note": "contrast:Empiricism vs Rationalism | Knowledge grounded in sensory experience and observation (Empiricism) vs reason and deduction (Rationalism)."
+    },
+    {
+      "source": "P0118-c432c8",
+      "target": "P0102-5cd2fc",
+      "concept": "Contrast: Reality Stances",
+      "type": "depends_on",
+      "note": "contrast:Realism vs Idealism | Mind-independent external world (Realism) vs mind-dependent or experience-constituted reality (Idealism)."
+    },
+    {
+      "source": "P0325-5b1274",
+      "target": "P0271-14846f",
+      "concept": "Contrast: Modes of Disagreement",
+      "type": "depends_on",
+      "note": "contrast:Fight of Logic vs Fight of Will vs Principle of Charity | Truth-seeking contest governed by evidence (Fight of Logic) vs dominance/status contest (Fight of Will)."
+    },
+    {
+      "source": "P0450-39def1",
+      "target": "P0428-d332ef",
+      "concept": "Contrast: Theistic Non-Belief Stances",
+      "type": "depends_on",
+      "note": "contrast:Apatheism vs Parasitic Atheism | Genuine indifference to God-claims (Apatheism) vs identity-invested anti-theism fed by ressentiment (Parasitic Atheism)."
+    },
+    {
+      "source": "P0673-60db03",
+      "target": "P0670-db3751",
+      "concept": "Contrast: Post-Error-Theory Options",
+      "type": "depends_on",
+      "note": "contrast:Moral Abolitionism vs. Moral Fictionalism vs Two-Track Moral Talk (Hybrid Expressivism with Pragmatic Fictionalism) | Dropping moral talk outright vs keeping it as a useful fiction/pragmatic tool."
+    },
+    {
+      "source": "P0807-fa1730",
+      "target": "P0774-6f8f66",
+      "concept": "Contrast: Purpose Frameworks",
+      "type": "depends_on",
+      "note": "contrast:teleology vs. teleonomy vs Absurdism | Built-in cosmic purpose (teleology) vs evolved apparent goal-directedness (teleonomy) vs confronting the universe's silence witho…"
+    },
+    {
+      "source": "P1266-08406f",
+      "target": "P0976-1d81c4",
+      "concept": "Contrast: Impulse Handling",
+      "type": "depends_on",
+      "note": "contrast:Repression vs. Emotional Regulation vs Repression | Conscious noticing and deliberate response (regulation) vs burying impulses underground where they leak out sideways (repression)."
+    },
+    {
+      "source": "P0945-7ff18e",
+      "target": "P0211-e3bbb4",
+      "concept": "Contrast: Empathy Types",
+      "type": "depends_on",
+      "note": "contrast:Cognitive vs. Affective Empathy vs Cognitive Empathy (Cold Empathy) | Intellectually modeling another's mental state (cognitive/cold empathy) vs viscerally sharing their feeling (affective empathy)."
+    },
+    {
+      "source": "P1220-3d5ab9",
+      "target": "P0711-851d45",
+      "concept": "Contrast: Psychoanalytic Drives",
+      "type": "depends_on",
+      "note": "contrast:Eros & Thanatos vs Todestrieb (death drive) | Life-binding constructive drive (Eros) vs tension-dissolving destructive/return-to-silence drive (Thanatos / Todestrieb)."
+    },
+    {
+      "source": "P1189-ff98dc",
+      "target": "P0756-6e475c",
+      "concept": "Contrast: svabhava vs Abhāva",
+      "type": "depends_on",
+      "note": "non_merge_contrast: Completely distinct Sanskrit terms: svabhāva (inherent essence) vs abhāva (non-existence/absence)."
+    },
+    {
+      "source": "P0846-b32e70",
+      "target": "P0450-39def1",
+      "concept": "Contrast: Apatheism vs Apatheia",
+      "type": "depends_on",
+      "note": "non_merge_contrast: Distinct concepts: Apatheism (CH04, indifference to God's existence) vs Apatheia (CH09, Stoic freedom from destructive passions)."
+    },
+    {
+      "source": "P1245-ce0eec",
+      "target": "P0694-d97eac",
+      "concept": "Contrast: Existential Nihilism vs Nihilism",
+      "type": "depends_on",
+      "note": "non_merge_contrast: Parent-subtype hierarchy (general Nihilism vs Existential Nihilism vs Moral Nihilism), not true duplicates."
+    },
+    {
+      "source": "P1267-37f058",
+      "target": "P0417-ec02b6",
+      "concept": "Thinker: Friedrich Nietzsche",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0851-11d866",
+      "target": "P0417-ec02b6",
+      "concept": "Thinker: Friedrich Nietzsche",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1245-ce0eec",
+      "target": "P0417-ec02b6",
+      "concept": "Thinker: Friedrich Nietzsche",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0707-a9a105",
+      "target": "P0417-ec02b6",
+      "concept": "Thinker: Friedrich Nietzsche",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0790-67758c",
+      "target": "P0149-00f338",
+      "concept": "Thinker: Slavoj Žižek",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1061-f0b59e",
+      "target": "P0149-00f338",
+      "concept": "Thinker: Slavoj Žižek",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0916-13bab6",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Jacques Lacan",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0899-87e9d1",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Jacques Lacan",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0982-56ecdd",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Jacques Lacan",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1242-0d370a",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Jacques Lacan",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0704-0af6af",
+      "target": "P0130-00e332",
+      "concept": "Thinker: David Hume",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0726-cb8f33",
+      "target": "P0130-00e332",
+      "concept": "Thinker: David Hume",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0627-656687",
+      "target": "P0130-00e332",
+      "concept": "Thinker: David Hume",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0628-3612c3",
+      "target": "P0130-00e332",
+      "concept": "Thinker: David Hume",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0632-924dc8",
+      "target": "P0130-00e332",
+      "concept": "Thinker: David Hume",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0978-1dd5eb",
+      "target": "P0167-390364",
+      "concept": "Thinker: Sigmund Freud",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1212-11e17b",
+      "target": "P0167-390364",
+      "concept": "Thinker: Sigmund Freud",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1026-28d749",
+      "target": "P0773-6d9cec",
+      "concept": "Thinker: Aristotle",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1102-c8fff0",
+      "target": "P0773-6d9cec",
+      "concept": "Thinker: Aristotle",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1173-5e6fde",
+      "target": "P0773-6d9cec",
+      "concept": "Thinker: Aristotle",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1197-4e7e36",
+      "target": "P0773-6d9cec",
+      "concept": "Thinker: Aristotle",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1015-fe0f66",
+      "target": "P0773-6d9cec",
+      "concept": "Thinker: Aristotle",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1173-5e6fde",
+      "target": "P0139-9edd2e",
+      "concept": "Thinker: Immanuel Kant",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0651-f5972a",
+      "target": "P0139-9edd2e",
+      "concept": "Thinker: Immanuel Kant",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0589-1721e9",
+      "target": "P0139-9edd2e",
+      "concept": "Thinker: Immanuel Kant",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0603-083bad",
+      "target": "P0139-9edd2e",
+      "concept": "Thinker: Immanuel Kant",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0710-7f71b0",
+      "target": "P0664-938939",
+      "concept": "Thinker: Arthur Schopenhauer",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0898-a48145",
+      "target": "P0664-938939",
+      "concept": "Thinker: Arthur Schopenhauer",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0712-f63039",
+      "target": "P0664-938939",
+      "concept": "Thinker: Arthur Schopenhauer",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0752-14cee6",
+      "target": "P0664-938939",
+      "concept": "Thinker: Arthur Schopenhauer",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0715-016b3e",
+      "target": "P0664-938939",
+      "concept": "Thinker: Arthur Schopenhauer",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0526-d208b5",
+      "target": "P0123-3ad849",
+      "concept": "Thinker: Bertrand Russell",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0662-cdce2b",
+      "target": "P0150-884418",
+      "concept": "Thinker: Georg Wilhelm Friedrich Hegel",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1125-4a0bd8",
+      "target": "P0150-884418",
+      "concept": "Thinker: Georg Wilhelm Friedrich Hegel",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1181-962ff3",
+      "target": "P0150-884418",
+      "concept": "Thinker: Georg Wilhelm Friedrich Hegel",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1126-2250f2",
+      "target": "P0150-884418",
+      "concept": "Thinker: Georg Wilhelm Friedrich Hegel",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1128-cf6f79",
+      "target": "P0150-884418",
+      "concept": "Thinker: Georg Wilhelm Friedrich Hegel",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0749-361a7a",
+      "target": "P0653-deaa3f",
+      "concept": "Thinker: Charles Darwin",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0774-6f8f66",
+      "target": "P0653-deaa3f",
+      "concept": "Thinker: Charles Darwin",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0703-5a2eac",
+      "target": "P0653-deaa3f",
+      "concept": "Thinker: Charles Darwin",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0653-deaa3f",
+      "target": "P0107-77f6a3",
+      "concept": "Thinker: Charles Darwin",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0653-deaa3f",
+      "target": "P0478-aed0f5",
+      "concept": "Thinker: Charles Darwin",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0619-1ce94e",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Siddhartha Gautama (Buddha)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0750-8a11e7",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Siddhartha Gautama (Buddha)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0879-eae2c8",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Siddhartha Gautama (Buddha)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0552-35e4db",
+      "target": "P0451-c383cf",
+      "concept": "Thinker: Siddhartha Gautama (Buddha)",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P0874-b3106d",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Adi Śaṅkara (Shankara)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1121-298422",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Adi Śaṅkara (Shankara)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1192-f36f39",
+      "target": "P0552-35e4db",
+      "concept": "Thinker: Adi Śaṅkara (Shankara)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0552-35e4db",
+      "target": "P0483-5f3a57",
+      "concept": "Thinker: Adi Śaṅkara (Shankara)",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P0614-69c02b",
+      "target": "P0272-093ea7",
+      "concept": "Thinker: Plato",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P1173-5e6fde",
+      "target": "P0272-093ea7",
+      "concept": "Thinker: Plato",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0272-093ea7",
+      "target": "P0122-4ecfef",
+      "concept": "Thinker: Plato",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P0272-093ea7",
+      "target": "P0047-2b25a3",
+      "concept": "Thinker: Plato",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P0614-69c02b",
+      "target": "P0439-39c29a",
+      "concept": "Thinker: Socrates",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0439-39c29a",
+      "target": "P0028-e50407",
+      "concept": "Thinker: Socrates",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0439-39c29a",
+      "target": "P0339-4a9225",
+      "concept": "Thinker: Socrates",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0439-39c29a",
+      "target": "P0073-0a830d",
+      "concept": "Thinker: Socrates",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P1135-b7eaa7",
+      "target": "P0160-2e7c2b",
+      "concept": "Thinker: David Chalmers",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Referenced)"
+    },
+    {
+      "source": "P0641-74148a",
+      "target": "P0482-5b3b54",
+      "concept": "Thinker: J. L. Mackie",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P1216-3f428d",
+      "target": "P0127-4f02ae",
+      "concept": "Thinker: René Descartes",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P1111-d05eb5",
+      "target": "P0409-81019f",
+      "concept": "Thinker: Daniel Dennett",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P1111-d05eb5",
+      "target": "P0562-14b340",
+      "concept": "Thinker: Daniel Dennett",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P1164-4d4219",
+      "target": "P0896-0a0409",
+      "concept": "Thinker: Epictetus",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P1218-b5ee72",
+      "target": "P1149-a76944",
+      "concept": "Thinker: Asmund Havsteen-Mikkelsen",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P1149-a76944",
+      "target": "P0982-56ecdd",
+      "concept": "Thinker: Asmund Havsteen-Mikkelsen",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0497-811fa5",
+      "target": "P0447-64aa8f",
+      "concept": "Thinker: Albert Einstein",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Referenced)"
+    },
+    {
+      "source": "P0447-64aa8f",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Albert Einstein",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Referenced)"
+    },
+    {
+      "source": "P1164-4d4219",
+      "target": "P0361-5285f5",
+      "concept": "Thinker: Gautama (Nyāya Sūtras)",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P0361-5285f5",
+      "target": "P0047-2b25a3",
+      "concept": "Thinker: Gautama (Nyāya Sūtras)",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P1200-6b0531",
+      "target": "P0796-7d9896",
+      "concept": "Thinker: Jean-Paul Sartre",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1095-8aa9cf",
+      "target": "P0389-111e2e",
+      "concept": "Thinker: Kurt Gödel",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P1095-8aa9cf",
+      "target": "P0390-e47179",
+      "concept": "Thinker: Kurt Gödel",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0926-396c3a",
+      "target": "P0845-6b9315",
+      "concept": "Thinker: Marcus Aurelius",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P0981-c56b52",
+      "target": "P0671-0895c5",
+      "concept": "Thinker: Richard Joyce",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P0981-c56b52",
+      "target": "P0674-e366c8",
+      "concept": "Thinker: Richard Joyce",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P0981-c56b52",
+      "target": "P0670-db3751",
+      "concept": "Thinker: Richard Joyce",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Synthesized)"
+    },
+    {
+      "source": "P1164-4d4219",
+      "target": "P1083-c884b0",
+      "concept": "Thinker: Bernard Williams",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P1004-c5c188",
+      "target": "P0482-5b3b54",
+      "concept": "Thinker: Epicurus",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Referenced)"
+    },
+    {
+      "source": "P1108-c95e9e",
+      "target": "P0475-184feb",
+      "concept": "Thinker: Gottfried Wilhelm Leibniz",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P1000-88ae8c",
+      "target": "P0600-748a49",
+      "concept": "Thinker: Jeremy Bentham",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Critiqued)"
+    },
+    {
+      "source": "P0409-81019f",
+      "target": "P0272-093ea7",
+      "concept": "Thinker: Sophists",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0616-d9312a",
+      "target": "P0472-2bf15d",
+      "concept": "Thinker: Thomas Aquinas",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Critiqued)"
+    },
+    {
+      "source": "P0526-d208b5",
+      "target": "P0463-e9f4e4",
+      "concept": "Thinker: William James",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Synthesized)"
+    },
+    {
+      "source": "P1111-d05eb5",
+      "target": "P0447-64aa8f",
+      "concept": "Thinker: Baruch Spinoza",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Referenced)"
+    },
+    {
+      "source": "P0896-0a0409",
+      "target": "P0026-6915ff",
+      "concept": "Thinker: Bruce Lee",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0847-995116",
+      "target": "P0557-4a8f44",
+      "concept": "Thinker: Chrysippus",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Referenced)"
+    },
+    {
+      "source": "P1110-0e8921",
+      "target": "P1066-86055b",
+      "concept": "Thinker: Heraclitus",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Adopted)"
+    },
+    {
+      "source": "P0408-82a70d",
+      "target": "P0175-f6cd7b",
+      "concept": "Thinker: Isaac Newton",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Referenced)"
+    },
+    {
+      "source": "P0879-eae2c8",
+      "target": "P0409-81019f",
+      "concept": "Thinker: Osho",
+      "type": "depends_on",
+      "note": "thinker_lineage:anchor_callback_to_earlier (Referenced)"
+    },
+    {
+      "source": "P1164-4d4219",
+      "target": "P0908-4a7343",
+      "concept": "Thinker: Seneca",
+      "type": "depends_on",
+      "note": "thinker_lineage:later_to_anchor (Adopted)"
+    },
+    {
+      "source": "P1253-4d30db",
+      "target": "P0140-8dfbac",
+      "concept": "Variant: Phenomenology / Phenomenological",
+      "type": "depends_on",
+      "note": "near_dup_merge(noun_adjective_duplicate): Phenomenological <-> Phenomenology / Phenomenological"
+    },
+    {
+      "source": "P1239-10d16e",
+      "target": "P0179-86d43f",
+      "concept": "Variant: Méconnaissance",
+      "type": "depends_on",
+      "note": "near_dup_merge(english_french_near_duplicate): Misrecognition & Alienation <-> Méconnaissance"
+    },
+    {
+      "source": "P1025-04d77e",
+      "target": "P0618-3fc9a9",
+      "concept": "Variant: Purva Mimamsa",
+      "type": "depends_on",
+      "note": "near_dup_merge(diacritic_and_compound_duplicate): Purva Mimamsa <-> Pūrva Mīmāṃsā & Apūrva / Adṛṣṭa"
+    },
+    {
+      "source": "P1197-4e7e36",
+      "target": "P1025-04d77e",
+      "concept": "Variant: Apūrva",
+      "type": "depends_on",
+      "note": "near_dup_merge(compound_duplicate): Apūrva <-> Pūrva Mīmāṃsā & Apūrva / Adṛṣṭa"
+    },
+    {
+      "source": "P1284-24a94d",
+      "target": "P0337-cea6f1",
+      "concept": "Variant: Validity",
+      "type": "depends_on",
+      "note": "near_dup_merge(cheat_sheet_redundant_bundle): Validity <-> Validity vs. Soundness"
+    },
+    {
+      "source": "P1284-24a94d",
+      "target": "P0338-2859a6",
+      "concept": "Variant: Soundness",
+      "type": "depends_on",
+      "note": "near_dup_merge(cheat_sheet_redundant_bundle): Soundness <-> Validity vs. Soundness"
+    },
+    {
+      "source": "P1269-01616f",
+      "target": "P0962-a27793",
+      "concept": "Variant: Selfobject",
+      "type": "depends_on",
+      "note": "near_dup_merge(bundle_overlap): Selfobject <-> Grandiose Self, Optimal Frustration & Selfobjects"
+    },
+    {
+      "source": "P0262-93f464",
+      "target": "P0023-f8ffe5",
+      "concept": "respected / education",
+      "type": "depends_on",
+      "note": "orphan_rescue:tfidf(cos=0.216,idf=19.9,stems=3)"
+    },
+    {
+      "source": "P0071-623654",
+      "target": "P0013-6fe4ee",
+      "concept": "Concept: Guru Culture",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(guru culture,is_def=0)"
+    },
+    {
+      "source": "P0251-391646",
+      "target": "P0181-7870d2",
+      "concept": "Concept: Map Vs Territory",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(map vs territory,is_def=0)"
+    },
+    {
+      "source": "P0516-8d8666",
+      "target": "P0310-acc717",
+      "concept": "Concept: Bandwagon Fallacy",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(bandwagon fallacy,is_def=0)"
+    },
+    {
+      "source": "P0516-8d8666",
+      "target": "P0311-754311",
+      "concept": "Concept: Bandwagon Fallacy",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(bandwagon fallacy,is_def=0)"
+    },
+    {
+      "source": "P1157-cf8290",
+      "target": "P0505-4827ef",
+      "concept": "Concept: Free Will",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(free will,is_def=0)"
+    },
+    {
+      "source": "P1157-cf8290",
+      "target": "P0608-28aab7",
+      "concept": "Concept: Objective Morality",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(objective morality,is_def=0)"
+    },
+    {
+      "source": "P1157-cf8290",
+      "target": "P0666-febf22",
+      "concept": "Concept: Objective Morality",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(objective morality,is_def=0)"
+    },
+    {
+      "source": "P1197-4e7e36",
+      "target": "P1027-50cf5f",
+      "concept": "Concept: Pūrva Mīmāṃsā",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(pūrva mīmāṃsā,is_def=0)"
+    },
+    {
+      "source": "P1177-cac6b5",
+      "target": "P1115-74ccd5",
+      "concept": "Concept: Donald Hoffman",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(donald hoffman,is_def=0)"
+    },
+    {
+      "source": "P1177-cac6b5",
+      "target": "P1119-53cec5",
+      "concept": "Concept: Donald Hoffman",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(donald hoffman,is_def=0)"
+    },
+    {
+      "source": "P1177-cac6b5",
+      "target": "P1120-f6d626",
+      "concept": "Concept: Donald Hoffman",
+      "type": "depends_on",
+      "note": "orphan_rescue:shared_concept(donald hoffman,is_def=0)"
     }
   ],
   "lexicon": [

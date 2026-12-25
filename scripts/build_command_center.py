@@ -222,6 +222,7 @@ def main():
     bg_slim = {
         "manuscript": bg.get("manuscript", "ANTI-PHILOSOPHY v28"),
         "stats": bg.get("stats", {}),
+        "zone_structural_notes": bg.get("zone_structural_notes", {}),
         "paragraphs": bg["paragraphs"],
         "edges": bg["edges"],
         "lexicon": bg["lexicon"],
@@ -264,8 +265,10 @@ def main():
     js_graph_phys = (MODS / "alien_graph_physics.js").read_text(encoding="utf-8")
     js_arg_xray = (MODS / "alien_argument_xray.js").read_text(encoding="utf-8")
     js_alien = (MODS / "atelier_alien_lab.js").read_text(encoding="utf-8")
+    js_work_mode_composer = (MODS / "work_mode_composer.js").read_text(encoding="utf-8")
     js_work_mode = (MODS / "work_mode_engine.js").read_text(encoding="utf-8")
     js_work_mode_lab = (MODS / "work_mode_lab.js").read_text(encoding="utf-8")
+    js_work_mode_intel = (MODS / "work_mode_intel.js").read_text(encoding="utf-8")
     css_work_mode = (MODS / "work_mode.css").read_text(encoding="utf-8")
     css_hyper = (MODS / "hyper_atelier_theme.css").read_text(encoding="utf-8")
     js_synaptic = (MODS / "synaptic_hud_engine.js").read_text(encoding="utf-8")
@@ -685,8 +688,10 @@ def main():
   <script>{js_graph_phys}</script>
   <script>{js_arg_xray}</script>
   <script>{js_alien}</script>
+  <script>{js_work_mode_composer}</script>
   <script>{js_work_mode}</script>
   <script>{js_work_mode_lab}</script>
+  <script>{js_work_mode_intel}</script>
   <script>{js_synaptic}</script>
   <script>{js_quantum}</script>
   <script>{js_oracle}</script>
