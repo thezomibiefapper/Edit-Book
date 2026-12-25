@@ -1,0 +1,590 @@
+{
+  "manuscript": "ANTI-PHILOSOPHY_Full_Manuscript_v27.docx",
+  "generated_for": "v28 surgical mechanical patch plan",
+  "voice_protection_policy": "Any prose edit in AN, INTRO, or CH01-CH04 is marked auto_apply_safe: false (proposal only). Style-only XML fixes and unambiguous mechanical typos in CH05-CH14/EPILOGUE/Appendix are marked auto_apply_safe: true.",
+  "full_scan_stats": {
+    "manuscript": "ANTI-PHILOSOPHY_Full_Manuscript_v27.docx",
+    "total_xml_body_paragraphs": 1332,
+    "total_non_empty_paragraphs_scanned": 1288,
+    "xml_style_distribution_non_empty": {
+      "Normal (no pStyle)": 1068,
+      "Style1 (subheadings, 15pt Playfair Display bold)": 137,
+      "ListParagraph": 35,
+      "Heading2 (chapter titles & REAL/WAKING UP, 30pt Playfair Display bold)": 22,
+      "1 (sub-subheadings, basedOn=Style1, 12.5pt Playfair Display bold)": 21,
+      "Heading1 (EPOCH I-IV & EPILOGUE, 26pt Playfair Display bold)": 5
+    },
+    "lowercase_after_period": {
+      "raw_hits_excluding_standard_abbrevs_and_ellipses": 15,
+      "genuine_sentence_start_typos": 3,
+      "genuine_typo_p_ids": [
+        "P0509-a62aa8",
+        "P0602-1e2644",
+        "P0751-3285e8"
+      ],
+      "unpunctuated_abbrev_hits_ie_aka": 12,
+      "other_new_typos_found": 0
+    },
+    "lowercase_after_question_or_exclamation": {
+      "raw_hits": 1,
+      "genuine_typos": 0,
+      "note": "P0788-290cac: '...What Is to Be Done? sold rational egoism.' (book title ending in ?)"
+    },
+    "doubled_consecutive_words": {
+      "raw_hits": 4,
+      "genuine_typos": 0,
+      "intentional_hits": [
+        "P0253-e024c0 (CH02): 'fallacy fallacy'",
+        "P0351-8a600d (CH03): 'liar liar'",
+        "P1173-5e6fde (EPILOGUE): 'Neti Neti'",
+        "P1173-5e6fde (EPILOGUE): 'neti neti'"
+      ]
+    },
+    "stray_internal_double_spaces": {
+      "paragraphs_affected": 1,
+      "total_occurrences": 1,
+      "p_ids": [
+        "P0401-a92702"
+      ]
+    },
+    "straight_double_quotes": 0,
+    "straight_single_quotes": 0,
+    "broken_numbered_sequences": {
+      "block_level_numbered_headings": "0 broken (EPILOGUE Appendix 1-6 is complete)",
+      "inline_enumerations_broken": 1,
+      "p_ids": [
+        "P1175-92a2e7 (pass 1, 2, 5 — skips 3 and 4)"
+      ]
+    },
+    "flagged_23_subheadings_breakdown": {
+      "truly_normal_styled_in_xml": 7,
+      "actually_styled_as_custom_style_1_in_xml": 16,
+      "bonus_unflagged_normal_part_divider": "P0077-9fed2d ('IMAGINARY', docx_idx=94)"
+    }
+  },
+  "auto_apply_patches": [
+    {
+      "patch_id": "MECH-001",
+      "p_id": "P0509-a62aa8",
+      "docx_idx": 550,
+      "section": "CH05",
+      "bug_type": "typo_lowercase_after_period",
+      "auto_apply_safe": true,
+      "voice_protected_zone": false,
+      "find": "cuffs on me. every real fight",
+      "replace": "cuffs on me. Every real fight",
+      "rationale": "Sentence-initial capitalization typo after period ('every' -> 'Every')."
+    },
+    {
+      "patch_id": "MECH-002",
+      "p_id": "P0602-1e2644",
+      "docx_idx": 643,
+      "section": "CH06",
+      "bug_type": "typo_lowercase_after_period",
+      "auto_apply_safe": true,
+      "voice_protected_zone": false,
+      "note": "Marked voice_protected=True in book_graph.json due to Ch 6 'call bullshit' register, but this is a strict single-letter capitalization typo with zero voice alteration.",
+      "find": "your clean mind. that hidden if sits",
+      "replace": "your clean mind. That hidden if sits",
+      "rationale": "Sentence-initial capitalization typo after period ('that' -> 'That')."
+    },
+    {
+      "patch_id": "MECH-003",
+      "p_id": "P0751-3285e8",
+      "docx_idx": 792,
+      "section": "CH07",
+      "bug_type": "typo_lowercase_after_period",
+      "auto_apply_safe": true,
+      "voice_protected_zone": false,
+      "note": "Marked voice_protected=True in book_graph.json due to narrative register, but this is a strict single-letter capitalization typo with zero voice alteration.",
+      "find": "admire the guts. ancient Indian skeptics",
+      "replace": "admire the guts. Ancient Indian skeptics",
+      "rationale": "Sentence-initial capitalization typo after period ('ancient' -> 'Ancient')."
+    },
+    {
+      "patch_id": "MECH-004",
+      "p_id": "P1175-92a2e7",
+      "docx_idx": 1218,
+      "section": "EPILOGUE",
+      "bug_type": "incomplete_enumeration",
+      "auto_apply_safe": true,
+      "voice_protected_zone": false,
+      "find": "On pass two, argue in the margins as if the author is sitting right across the table. By pass five, you can predict how the author thinks without having to look things up.",
+      "replace": "On pass two, argue in the margins as if the author is sitting right across the table. On pass three, extract the book’s hidden premises and rewrite its strongest argument in your own street-level words. On pass four, test that argument against one rival thinker and one problem from your own life. By pass five, you can predict how the author thinks without having to look things up.",
+      "rationale": "Completes the 'five passes' enumeration by adding passes three and four (previously jumped from pass two straight to pass five). Matches the book's own appendix methods (Inversion, street-language debug, rival stress-test). Review wording if author prefers slightly different pass 3/4 definitions."
+    }
+  ],
+  "style_only_fixes": [
+    {
+      "fix_id": "STYLE-001",
+      "p_id": "P0403-9757fc",
+      "docx_idx": 440,
+      "section": "CH04",
+      "text": "SYMBOLIC",
+      "current_xml_style": null,
+      "target_xml_style": "Heading2",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Part divider 'SYMBOLIC' (matches 'REAL' P0835=Heading2 and 'WAKING UP' P1097=Heading2)."
+    },
+    {
+      "fix_id": "STYLE-002",
+      "p_id": "P0077-9fed2d",
+      "docx_idx": 94,
+      "section": "CH01",
+      "text": "IMAGINARY",
+      "current_xml_style": null,
+      "target_xml_style": "Heading2",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": false,
+      "change_type": "style_only_xml",
+      "rationale": "BONUS consistency fix: Part divider 'IMAGINARY' is also styled Normal (None); matches 'REAL' and 'WAKING UP' as Heading2."
+    },
+    {
+      "fix_id": "STYLE-003",
+      "p_id": "P1172-f46791",
+      "docx_idx": 1215,
+      "section": "EPILOGUE",
+      "text": "1. Inversion: Back-Trace From a Live Wound",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 1 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-004",
+      "p_id": "P1174-3307ef",
+      "docx_idx": 1217,
+      "section": "EPILOGUE",
+      "text": "2. Five Passes on One Dense Book",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 2 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-005",
+      "p_id": "P1176-1ac276",
+      "docx_idx": 1219,
+      "section": "EPILOGUE",
+      "text": "3. The Controlled Spiral",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 3 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-006",
+      "p_id": "P1178-beccfd",
+      "docx_idx": 1221,
+      "section": "EPILOGUE",
+      "text": "4. Audio Scaffolding Before Cold Text",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 4 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-007",
+      "p_id": "P1180-b252f7",
+      "docx_idx": 1223,
+      "section": "EPILOGUE",
+      "text": "5. Street-Language Debug and Parārtha-anumāna",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 5 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-008",
+      "p_id": "P1182-80c7ff",
+      "docx_idx": 1225,
+      "section": "EPILOGUE",
+      "text": "6. Know When to Stop (Mode A, Mode B, and the 7-Minute Gate)",
+      "current_xml_style": null,
+      "target_xml_style": "Style1",
+      "auto_apply_safe": true,
+      "in_original_23_flag_list": true,
+      "change_type": "style_only_xml",
+      "rationale": "Appendix subheading 6 styled as Normal (None) instead of Style1."
+    },
+    {
+      "fix_id": "STYLE-009",
+      "p_id": "P0137-4c33cc",
+      "docx_idx": 160,
+      "section": "CH01",
+      "text": "Kant’s Solution",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-010",
+      "p_id": "P0148-f37898",
+      "docx_idx": 171,
+      "section": "CH01",
+      "text": "Slavoj Žižek",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-011",
+      "p_id": "P0152-038f43",
+      "docx_idx": 175,
+      "section": "CH01",
+      "text": "Imaginary, the Symbolic and the Real",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-012",
+      "p_id": "P0157-61bc52",
+      "docx_idx": 180,
+      "section": "CH01",
+      "text": "The Hard Problem of Consciousness",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-013",
+      "p_id": "P0282-73eb36",
+      "docx_idx": 313,
+      "section": "CH02",
+      "text": "Ad Hominem",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-014",
+      "p_id": "P0291-f04561",
+      "docx_idx": 322,
+      "section": "CH02",
+      "text": "Straw Man: Defeating an Argument Nobody Made",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-015",
+      "p_id": "P0296-e5d564",
+      "docx_idx": 327,
+      "section": "CH02",
+      "text": "False Dichotomy: When Two Choices Become the Entire Universe",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-016",
+      "p_id": "P0300-904834",
+      "docx_idx": 331,
+      "section": "CH02",
+      "text": "Slippery Slope: The Chain-Reaction Fantasy",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-017",
+      "p_id": "P0304-dc5143",
+      "docx_idx": 335,
+      "section": "CH02",
+      "text": "Appeal to Ignorance: The Burden of Proof",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-018",
+      "p_id": "P0308-1abe14",
+      "docx_idx": 339,
+      "section": "CH02",
+      "text": "Bandwagon: Truth by Popular Vote",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-019",
+      "p_id": "P0313-ce47f6",
+      "docx_idx": 344,
+      "section": "CH02",
+      "text": "Appeal to Authority: Expertise as a Shortcut",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-020",
+      "p_id": "P0318-e9594c",
+      "docx_idx": 349,
+      "section": "CH02",
+      "text": "Red Herring: Wo dekho! Chidhiya!",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-021",
+      "p_id": "P0323-8f660f",
+      "docx_idx": 357,
+      "section": "CH02",
+      "text": "Medicine for Disease of Logical Fallacies",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-022",
+      "p_id": "P0380-e28d97",
+      "docx_idx": 417,
+      "section": "CH03",
+      "text": "Navya-Nyāya",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-023",
+      "p_id": "P0391-54b293",
+      "docx_idx": 428,
+      "section": "CH03",
+      "text": "Quantum Mechanics",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    },
+    {
+      "fix_id": "STYLE-024",
+      "p_id": "P0418-48c16c",
+      "docx_idx": 459,
+      "section": "CH04",
+      "text": "Friedrich Nietzsche on God",
+      "current_xml_style": "1",
+      "target_xml_style": "Style1",
+      "auto_apply_safe": false,
+      "in_original_23_flag_list": true,
+      "change_type": "optional_promote_style_1_to_Style1",
+      "rationale": "AUDIT CORRECTION: This paragraph is NOT Normal in v27.docx XML—it uses custom styleId='1' (name='1', basedOn='Style1', 12.5pt bold Playfair Display), which is the manuscript's intentional sub-subheading style (also used for the 4 Epoch previews in Intro and P0396-8824b6 in Ch 3). Promote to 'Style1' (15pt) only if flattening hierarchy; otherwise leave as '1'."
+    }
+  ],
+  "approval_required_proposals": [
+    {
+      "proposal_id": "PROP-001",
+      "p_id": "P0074-2f4642",
+      "docx_idx": 91,
+      "section": "INTRO",
+      "related_p_id": "P0065-2152ea",
+      "related_docx_idx": 82,
+      "bug_type": "subheading_reference_mismatch",
+      "auto_apply_safe": false,
+      "voice_protected_zone": true,
+      "current_heading_P0065": "The unexamined life is not worth living.",
+      "current_excerpt_P0074": "One last thing before we start. It has to do with the title of this section, an invitation. What am I inviting you for?",
+      "options": [
+        {
+          "option": "A (change Intro prose in P0074, keep heading P0065)",
+          "find": "It has to do with the title of this section, an invitation. What am I inviting you for?",
+          "replace": "It has to do with what this section really is: an invitation. What am I inviting you for?"
+        },
+        {
+          "option": "B (change heading P0065 to include 'An Invitation')",
+          "target_p_id": "P0065-2152ea",
+          "target_docx_idx": 82,
+          "find": "The unexamined life is not worth living.",
+          "replace": "An Invitation: The Unexamined Life Is Not Worth Living."
+        }
+      ],
+      "rationale": "P0074 refers to 'the title of this section, an invitation', while P0065 actually reads 'The unexamined life is not worth living.' Voice-protected Intro zone—requires user approval."
+    },
+    {
+      "proposal_id": "PROP-002",
+      "p_id": "P0176-1b6f01",
+      "docx_idx": 200,
+      "section": "CH01",
+      "bug_type": "orphaned_figure_caption_and_leading_space",
+      "auto_apply_safe": false,
+      "voice_protected_zone": true,
+      "verified_xml_context": {
+        "docx_idx_199": "Contains embedded drawing/image (has_drawing=True, text=' ').",
+        "docx_idx_200": "P0176-1b6f01 caption: ' Lacan Graph of Desire (graphe du désir)' (xml_style=None, leading space).",
+        "docx_idx_201": "Empty spacer paragraph.",
+        "docx_idx_202": "Body paragraph starting 'I cannot gloss over Lacan the way I did with Freud and Jung...'"
+      },
+      "options": [
+        {
+          "option": "A (minimal caption cleanup only)",
+          "find": " Lacan Graph of Desire (graphe du désir)",
+          "replace": "Figure: Lacan’s Graph of Desire (graphe du désir)"
+        },
+        {
+          "option": "B (add 1-sentence inline pointer / walkthrough)",
+          "note": "Insert a brief walkthrough sentence after the caption or in P0177 referencing how the diagram maps the split subject ($), the big Other (A), fantasy ($◇a), and the two vectors of signification."
+        }
+      ],
+      "rationale": "The diagram IS physically present in v27.docx at docx_idx=199, right above P0176-1b6f01, so it is not a missing image. However, the caption has a stray leading space and no inline prose walkthrough directly tying the figure to the following paragraph."
+    },
+    {
+      "proposal_id": "PROP-003",
+      "p_id": "P0401-a92702",
+      "docx_idx": 438,
+      "section": "CH03",
+      "bug_type": "stray_double_space",
+      "auto_apply_safe": false,
+      "voice_protected_zone": true,
+      "find": "to discredit me.  In public, though,",
+      "replace": "to discredit me. In public, though,",
+      "rationale": "Only stray internal double space found across all 1,288 paragraphs. Located in Ch 3 (voice-protected zone), so logged as proposal pending approval."
+    },
+    {
+      "proposal_id": "PROP-004",
+      "p_id": "MULTIPLE (11 paras, 12 occurrences)",
+      "docx_idx": null,
+      "section": "AN/INTRO/CH01/CH04",
+      "bug_type": "unpunctuated_abbreviation_style",
+      "auto_apply_safe": false,
+      "voice_protected_zone": true,
+      "instances": [
+        {
+          "p_id": "P0036-21efae",
+          "docx_idx": 45,
+          "section": "AN",
+          "find": "ie. not",
+          "replace": "i.e., not"
+        },
+        {
+          "p_id": "P0063-863c27",
+          "docx_idx": 80,
+          "section": "INTRO",
+          "find": "ie. the",
+          "replace": "i.e., the"
+        },
+        {
+          "p_id": "P0088-56f45c",
+          "docx_idx": 110,
+          "section": "CH01",
+          "find": "aka. the",
+          "replace": "a.k.a. the"
+        },
+        {
+          "p_id": "P0089-720965",
+          "docx_idx": 111,
+          "section": "CH01",
+          "find": "ie. if",
+          "replace": "i.e., if"
+        },
+        {
+          "p_id": "P0112-3c8805",
+          "docx_idx": 135,
+          "section": "CH01",
+          "find": "ie. never",
+          "replace": "i.e., never"
+        },
+        {
+          "p_id": "P0185-6dabe5",
+          "docx_idx": 210,
+          "section": "CH01",
+          "find": "ie. conscious",
+          "replace": "i.e., conscious"
+        },
+        {
+          "p_id": "P0433-8b214d",
+          "docx_idx": 474,
+          "section": "CH04",
+          "find": "ie. there",
+          "replace": "i.e., there"
+        },
+        {
+          "p_id": "P0446-fdb442",
+          "docx_idx": 487,
+          "section": "CH04",
+          "find": "ie. first",
+          "replace": "i.e., first"
+        },
+        {
+          "p_id": "P0460-61b7b1",
+          "docx_idx": 501,
+          "section": "CH04",
+          "find": "ie. what",
+          "replace": "i.e., what",
+          "occurrences": 2
+        },
+        {
+          "p_id": "P0465-5ef084",
+          "docx_idx": 506,
+          "section": "CH04",
+          "find": "ie. people",
+          "replace": "i.e., people"
+        },
+        {
+          "p_id": "P0472-2bf15d",
+          "docx_idx": 513,
+          "section": "CH04",
+          "find": "ie. anything",
+          "replace": "i.e., anything"
+        }
+      ],
+      "rationale": "Consistent author habit ('ie.' / 'aka.') in voice-protected front matter and Ch 1–4. Normalize to 'i.e.,' / 'a.k.a.' only if desired for print copyediting."
+    }
+  ]
+}

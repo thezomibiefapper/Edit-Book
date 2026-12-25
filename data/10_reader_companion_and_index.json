@@ -1,0 +1,3243 @@
+{
+  "metadata": {
+    "manuscript": "ANTI-PHILOSOPHY_Full_Manuscript_v27.docx",
+    "generated_from": {
+      "book_graph": "/working_dir/c_926c73ff158aedb3/artifacts/file_generation/ttl=63d/intermediate/book_graph/wave2/book_graph.json",
+      "master_lexicon": "/working_dir/c_926c73ff158aedb3/artifacts/file_generation/ttl=63d/intermediate/book_graph/wave2/master_lexicon_curated.json"
+    },
+    "total_paragraphs_scanned": 1288,
+    "total_edges_available": 1458,
+    "total_pillar_concepts": 108
+  },
+  "thinker_index_summary": {
+    "total_unique_thinkers": 122,
+    "in_master_lexicon_count": 35,
+    "newly_extracted_outside_lexicon_count": 87,
+    "stance_counts": {
+      "Synthesized": 29,
+      "Adopted": 29,
+      "Critiqued": 23,
+      "Referenced": 41
+    }
+  },
+  "thinker_index": [
+    {
+      "name": "Friedrich Nietzsche",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 74,
+      "paragraph_count": 57,
+      "chapter_appearances": [
+        "AN",
+        "INTRO",
+        "CH01",
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH09",
+        "CH10",
+        "CH12",
+        "CH13",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0020-c890c0",
+        "P0025-a18ac1",
+        "P0047-2b25a3",
+        "P0133-a71b45",
+        "P0417-ec02b6",
+        "P0418-48c16c",
+        "P0420-2d30e5",
+        "P0421-f7594a",
+        "P0422-76eafc",
+        "P0423-d10918",
+        "P0424-d0b207",
+        "P0425-e02a94",
+        "P0429-9cc9a1",
+        "P0539-ce282d",
+        "P0546-6f22aa",
+        "P0656-9ed71e",
+        "P0657-832e07",
+        "P0658-cf5be2",
+        "P0660-8a5339",
+        "P0697-9601af",
+        "P0699-5e3367",
+        "P0700-d2e724",
+        "P0701-dcb52a",
+        "P0703-5a2eac",
+        "P0705-f1ea91",
+        "P0707-a9a105",
+        "P0718-ec16ce",
+        "P0752-14cee6",
+        "P0758-6f12c5",
+        "P0822-de5e90",
+        "P0848-28a3a9",
+        "P0851-11d866",
+        "P0855-e8352c",
+        "P0856-a6bb2b",
+        "P0857-3340e2",
+        "P0858-9fef1e",
+        "P0859-9736c4",
+        "P0860-38e2c7",
+        "P0861-beee92",
+        "P0863-93688a",
+        "P0865-7553f1",
+        "P0868-9ff368",
+        "P0870-424d77",
+        "P0882-b059e4",
+        "P0889-5c6416",
+        "P0891-65cab4",
+        "P0893-2484a9",
+        "P0896-0a0409",
+        "P0898-a48145",
+        "P0910-b00458",
+        "P0912-7f972e",
+        "P1023-3ba70b",
+        "P1072-51b812",
+        "P1095-8aa9cf",
+        "P1175-92a2e7",
+        "P1245-ce0eec",
+        "P1267-37f058"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0417-ec02b6"
+    },
+    {
+      "name": "Jacques Lacan",
+      "discipline": "psychoanalyst",
+      "stance": "Synthesized",
+      "mention_count": 49,
+      "paragraph_count": 41,
+      "chapter_appearances": [
+        "CH01",
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH08",
+        "CH09",
+        "CH10",
+        "CH11",
+        "CH13",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0150-884418",
+        "P0175-f6cd7b",
+        "P0176-1b6f01",
+        "P0177-8da552",
+        "P0179-86d43f",
+        "P0180-999268",
+        "P0181-7870d2",
+        "P0188-56a318",
+        "P0227-63b74f",
+        "P0448-a71d4b",
+        "P0570-940bfe",
+        "P0669-9d9971",
+        "P0785-dd4c0b",
+        "P0790-67758c",
+        "P0876-4947f8",
+        "P0899-87e9d1",
+        "P0914-9c66b2",
+        "P0916-13bab6",
+        "P0963-76f212",
+        "P0981-c56b52",
+        "P0982-56ecdd",
+        "P1053-a1493b",
+        "P1061-f0b59e",
+        "P1063-48786e",
+        "P1076-fd340c",
+        "P1095-8aa9cf",
+        "P1126-2250f2",
+        "P1135-b7eaa7",
+        "P1137-59e940",
+        "P1138-f15fd1",
+        "P1201-5af772",
+        "P1207-bcf112",
+        "P1218-b5ee72",
+        "P1227-704b86",
+        "P1235-69c2ac",
+        "P1237-9f9f5a",
+        "P1239-10d16e",
+        "P1241-17788b",
+        "P1242-0d370a",
+        "P1247-4f5a1b",
+        "P1270-a5acc6"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0175-f6cd7b"
+    },
+    {
+      "name": "David Hume",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 39,
+      "paragraph_count": 29,
+      "chapter_appearances": [
+        "CH01",
+        "CH03",
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH09",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0130-00e332",
+        "P0134-37c8a4",
+        "P0135-cb6a6a",
+        "P0136-7725cd",
+        "P0197-99e492",
+        "P0369-d3a872",
+        "P0475-184feb",
+        "P0478-aed0f5",
+        "P0560-457f52",
+        "P0579-96025c",
+        "P0616-d9312a",
+        "P0620-1b79b2",
+        "P0621-c29aa7",
+        "P0622-fe565f",
+        "P0623-5ddb33",
+        "P0624-8deed4",
+        "P0625-a1f567",
+        "P0627-656687",
+        "P0628-3612c3",
+        "P0630-842ede",
+        "P0632-924dc8",
+        "P0664-938939",
+        "P0675-1c36cf",
+        "P0704-0af6af",
+        "P0726-cb8f33",
+        "P0820-77af6f",
+        "P0867-7b0e01",
+        "P1149-a76944",
+        "P1234-099c85"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0130-00e332"
+    },
+    {
+      "name": "Sigmund Freud",
+      "discipline": "psychoanalyst",
+      "stance": "Synthesized",
+      "mention_count": 37,
+      "paragraph_count": 30,
+      "chapter_appearances": [
+        "CH01",
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH10",
+        "CH11",
+        "CH12",
+        "CH13",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0150-884418",
+        "P0167-390364",
+        "P0172-871f7d",
+        "P0173-cc83d8",
+        "P0175-f6cd7b",
+        "P0177-8da552",
+        "P0188-56a318",
+        "P0656-9ed71e",
+        "P0711-851d45",
+        "P0744-2660c5",
+        "P0790-67758c",
+        "P0825-f90864",
+        "P0898-a48145",
+        "P0959-445f6c",
+        "P0976-1d81c4",
+        "P0978-1dd5eb",
+        "P1000-88ae8c",
+        "P1005-8b551b",
+        "P1053-a1493b",
+        "P1061-f0b59e",
+        "P1074-ba9dd6",
+        "P1212-11e17b",
+        "P1220-3d5ab9",
+        "P1224-219cfa",
+        "P1244-3a9b0a",
+        "P1263-217421",
+        "P1266-08406f",
+        "P1268-dd7ee6",
+        "P1273-f0322b",
+        "P1281-d3b559"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0167-390364"
+    },
+    {
+      "name": "Arthur Schopenhauer",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 36,
+      "paragraph_count": 26,
+      "chapter_appearances": [
+        "CH01",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH10"
+      ],
+      "p_ids": [
+        "P0133-a71b45",
+        "P0495-39b28c",
+        "P0497-811fa5",
+        "P0561-7c6095",
+        "P0661-b76ca4",
+        "P0662-cdce2b",
+        "P0663-dbfc18",
+        "P0664-938939",
+        "P0674-e366c8",
+        "P0706-c9c894",
+        "P0707-a9a105",
+        "P0708-5b34a1",
+        "P0709-d65af8",
+        "P0710-7f71b0",
+        "P0711-851d45",
+        "P0712-f63039",
+        "P0713-f92138",
+        "P0714-47509e",
+        "P0715-016b3e",
+        "P0716-169e87",
+        "P0718-ec16ce",
+        "P0719-c18735",
+        "P0721-f66d9b",
+        "P0752-14cee6",
+        "P0758-6f12c5",
+        "P0898-a48145"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0495-39b28c"
+    },
+    {
+      "name": "Immanuel Kant",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 33,
+      "paragraph_count": 23,
+      "chapter_appearances": [
+        "CH01",
+        "CH04",
+        "CH06",
+        "CH07",
+        "CH13",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0132-ac34f6",
+        "P0133-a71b45",
+        "P0134-37c8a4",
+        "P0137-4c33cc",
+        "P0138-04b898",
+        "P0139-9edd2e",
+        "P0142-229981",
+        "P0143-5fa00a",
+        "P0149-00f338",
+        "P0156-c87e1f",
+        "P0158-9e7e87",
+        "P0481-7adbd0",
+        "P0589-1721e9",
+        "P0592-382ab5",
+        "P0601-e61c04",
+        "P0602-1e2644",
+        "P0603-083bad",
+        "P0651-f5972a",
+        "P0663-dbfc18",
+        "P0708-5b34a1",
+        "P0709-d65af8",
+        "P1063-48786e",
+        "P1173-5e6fde"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0139-9edd2e"
+    },
+    {
+      "name": "Slavoj Žižek",
+      "discipline": "philosopher_psychoanalyst",
+      "stance": "Synthesized",
+      "mention_count": 27,
+      "paragraph_count": 22,
+      "chapter_appearances": [
+        "INTRO",
+        "CH01",
+        "CH03",
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH12",
+        "CH13",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0045-4fa43c",
+        "P0148-f37898",
+        "P0149-00f338",
+        "P0150-884418",
+        "P0158-9e7e87",
+        "P0163-98a6de",
+        "P0177-8da552",
+        "P0352-68d302",
+        "P0394-2c948b",
+        "P0428-d332ef",
+        "P0571-db9227",
+        "P0658-cf5be2",
+        "P0744-2660c5",
+        "P0790-67758c",
+        "P1031-76bcd4",
+        "P1061-f0b59e",
+        "P1063-48786e",
+        "P1124-c68479",
+        "P1125-4a0bd8",
+        "P1126-2250f2",
+        "P1224-219cfa",
+        "P1251-133c59"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0149-00f338"
+    },
+    {
+      "name": "Aristotle",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 20,
+      "paragraph_count": 14,
+      "chapter_appearances": [
+        "CH03",
+        "CH05",
+        "CH06",
+        "CH08",
+        "CH12",
+        "CH14",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0340-37e6eb",
+        "P0345-733d44",
+        "P0507-3f83a9",
+        "P0603-083bad",
+        "P0604-b1b61a",
+        "P0605-0267df",
+        "P0773-6d9cec",
+        "P1015-fe0f66",
+        "P1026-28d749",
+        "P1102-c8fff0",
+        "P1110-0e8921",
+        "P1173-5e6fde",
+        "P1197-4e7e36",
+        "P1223-d7a319"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Emil Cioran",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 20,
+      "paragraph_count": 14,
+      "chapter_appearances": [
+        "CH07",
+        "CH09",
+        "CH10",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0727-47ecc7",
+        "P0729-dd8a7c",
+        "P0730-2391bb",
+        "P0731-956c73",
+        "P0732-f15f48",
+        "P0733-523505",
+        "P0752-14cee6",
+        "P0758-6f12c5",
+        "P0850-f2c806",
+        "P0852-5a1e77",
+        "P0854-35255a",
+        "P0899-87e9d1",
+        "P0916-13bab6",
+        "P1163-e2e81a"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0729-dd8a7c"
+    },
+    {
+      "name": "Philipp Mainländer",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 20,
+      "paragraph_count": 18,
+      "chapter_appearances": [
+        "CH07",
+        "CH10",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0717-28ed77",
+        "P0718-ec16ce",
+        "P0719-c18735",
+        "P0720-1f34f5",
+        "P0721-f66d9b",
+        "P0722-3d3850",
+        "P0723-393994",
+        "P0724-1ffd5c",
+        "P0725-f445d8",
+        "P0726-cb8f33",
+        "P0728-499369",
+        "P0899-87e9d1",
+        "P0914-9c66b2",
+        "P1141-0f5718",
+        "P1147-263faa",
+        "P1149-a76944",
+        "P1232-963416",
+        "P1288-5db383"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0718-ec16ce"
+    },
+    {
+      "name": "Derek Parfit",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 14,
+      "paragraph_count": 11,
+      "chapter_appearances": [
+        "CH06",
+        "CH13",
+        "CH14",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0640-652001",
+        "P0675-1c36cf",
+        "P1064-cc7daa",
+        "P1065-e38733",
+        "P1066-86055b",
+        "P1091-f1586c",
+        "P1139-f0b179",
+        "P1140-b2ecd3",
+        "P1163-e2e81a",
+        "P1175-92a2e7",
+        "P1264-729ddc"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P1065-e38733"
+    },
+    {
+      "name": "Jordan Peterson",
+      "discipline": "psychologist_commentator",
+      "stance": "Critiqued",
+      "mention_count": 14,
+      "paragraph_count": 9,
+      "chapter_appearances": [
+        "CH01",
+        "CH04"
+      ],
+      "p_ids": [
+        "P0172-871f7d",
+        "P0409-81019f",
+        "P0410-b7c21e",
+        "P0411-ad2bb9",
+        "P0437-adecc4",
+        "P0441-196d53",
+        "P0444-4d2f94",
+        "P0445-639234",
+        "P0446-fdb442"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0411-ad2bb9"
+    },
+    {
+      "name": "Jean-Paul Sartre",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 13,
+      "paragraph_count": 7,
+      "chapter_appearances": [
+        "CH08",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0792-d90e16",
+        "P0794-f0cc38",
+        "P0795-d14cdf",
+        "P0796-7d9896",
+        "P0797-f6a5d3",
+        "P0799-769678",
+        "P1200-6b0531"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Karl Friston",
+      "discipline": "neuroscientist",
+      "stance": "Adopted",
+      "mention_count": 13,
+      "paragraph_count": 12,
+      "chapter_appearances": [
+        "CH14",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P1110-0e8921",
+        "P1131-3fd1ac",
+        "P1132-1f5f73",
+        "P1133-6dc362",
+        "P1134-21c975",
+        "P1135-b7eaa7",
+        "P1138-f15fd1",
+        "P1146-3555e1",
+        "P1149-a76944",
+        "P1170-dbce01",
+        "P1181-962ff3",
+        "P1225-5bc3d8"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P1132-1f5f73"
+    },
+    {
+      "name": "Nāgārjuna",
+      "discipline": "indian_philosopher",
+      "stance": "Synthesized",
+      "mention_count": 13,
+      "paragraph_count": 11,
+      "chapter_appearances": [
+        "CH05",
+        "CH07",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0552-35e4db",
+        "P0755-a8f767",
+        "P0756-6e475c",
+        "P0758-6f12c5",
+        "P1110-0e8921",
+        "P1124-c68479",
+        "P1127-a6b53c",
+        "P1128-cf6f79",
+        "P1204-750870",
+        "P1274-913f37",
+        "P1282-5060f8"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0755-a8f767"
+    },
+    {
+      "name": "Albert Camus",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 12,
+      "paragraph_count": 8,
+      "chapter_appearances": [
+        "CH08",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0807-fa1730",
+        "P0808-2164d7",
+        "P0809-005342",
+        "P0810-9041e3",
+        "P0811-c4b017",
+        "P0817-5e2a72",
+        "P1163-e2e81a",
+        "P1191-d87aef"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Epictetus",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 11,
+      "paragraph_count": 8,
+      "chapter_appearances": [
+        "CH09",
+        "CH10",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0845-6b9315",
+        "P0888-4e10f2",
+        "P0889-5c6416",
+        "P0891-65cab4",
+        "P0893-2484a9",
+        "P0896-0a0409",
+        "P0897-b2b24d",
+        "P1164-4d4219"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Viktor Frankl",
+      "discipline": "psychiatrist",
+      "stance": "Synthesized",
+      "mention_count": 11,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH08",
+        "CH12",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0817-5e2a72",
+        "P0825-f90864",
+        "P0826-267cd6",
+        "P1034-9edb67",
+        "P1040-e2a765",
+        "P1163-e2e81a"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Bertrand Russell",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 10,
+      "paragraph_count": 9,
+      "chapter_appearances": [
+        "INTRO",
+        "CH01",
+        "CH04",
+        "CH05",
+        "CH06"
+      ],
+      "p_ids": [
+        "P0047-2b25a3",
+        "P0123-3ad849",
+        "P0131-12f5dc",
+        "P0439-39c29a",
+        "P0476-f97df8",
+        "P0477-4023a9",
+        "P0484-58d75d",
+        "P0526-d208b5",
+        "P0642-b1fd14"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0123-3ad849"
+    },
+    {
+      "name": "Carl Jung",
+      "discipline": "psychologist",
+      "stance": "Synthesized",
+      "mention_count": 10,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH01",
+        "CH04",
+        "CH11"
+      ],
+      "p_ids": [
+        "P0172-871f7d",
+        "P0173-cc83d8",
+        "P0175-f6cd7b",
+        "P0177-8da552",
+        "P0410-b7c21e",
+        "P0976-1d81c4"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0172-871f7d"
+    },
+    {
+      "name": "Georg Wilhelm Friedrich Hegel",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 10,
+      "paragraph_count": 8,
+      "chapter_appearances": [
+        "AN",
+        "CH01",
+        "CH06",
+        "CH14",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0027-5ca982",
+        "P0133-a71b45",
+        "P0150-884418",
+        "P0662-cdce2b",
+        "P1125-4a0bd8",
+        "P1126-2250f2",
+        "P1128-cf6f79",
+        "P1181-962ff3"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Thomas Nagel",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 9,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH01",
+        "CH05",
+        "CH06",
+        "CH08"
+      ],
+      "p_ids": [
+        "P0159-d55d98",
+        "P0571-db9227",
+        "P0640-652001",
+        "P0675-1c36cf",
+        "P0811-c4b017",
+        "P0812-292080"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0159-d55d98"
+    },
+    {
+      "name": "Peter Wessel Zapffe",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 8,
+      "paragraph_count": 7,
+      "chapter_appearances": [
+        "CH07"
+      ],
+      "p_ids": [
+        "P0737-8e9e64",
+        "P0739-66fe46",
+        "P0740-e424b4",
+        "P0742-406628",
+        "P0744-2660c5",
+        "P0745-fc3962",
+        "P0758-6f12c5"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0739-66fe46"
+    },
+    {
+      "name": "René Descartes",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 8,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH01",
+        "CH13",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0127-4f02ae",
+        "P0129-468fd2",
+        "P1065-e38733",
+        "P1110-0e8921",
+        "P1111-d05eb5",
+        "P1216-3f428d"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0127-4f02ae"
+    },
+    {
+      "name": "Richard Joyce",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 8,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "CH06",
+        "CH11"
+      ],
+      "p_ids": [
+        "P0670-db3751",
+        "P0671-0895c5",
+        "P0674-e366c8",
+        "P0981-c56b52"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Robert Sapolsky",
+      "discipline": "neurobiologist",
+      "stance": "Synthesized",
+      "mention_count": 8,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH05",
+        "CH13",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0527-3ff99d",
+        "P0528-dce414",
+        "P0529-fb14d7",
+        "P1094-745af2",
+        "P1163-e2e81a"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0527-3ff99d"
+    },
+    {
+      "name": "Sam Harris",
+      "discipline": "philosopher_neuroscientist",
+      "stance": "Critiqued",
+      "mention_count": 8,
+      "paragraph_count": 8,
+      "chapter_appearances": [
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH11",
+        "CH13"
+      ],
+      "p_ids": [
+        "P0409-81019f",
+        "P0501-bdbb2b",
+        "P0630-842ede",
+        "P0640-652001",
+        "P0972-ac8f5b",
+        "P1052-278fd0",
+        "P1089-24e318",
+        "P1094-745af2"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0630-842ede"
+    },
+    {
+      "name": "Siddhartha Gautama (Buddha)",
+      "discipline": "indian_philosopher",
+      "stance": "Synthesized",
+      "mention_count": 8,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH09"
+      ],
+      "p_ids": [
+        "P0451-c383cf",
+        "P0549-e6c4d1",
+        "P0552-35e4db",
+        "P0619-1ce94e",
+        "P0750-8a11e7",
+        "P0879-eae2c8"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Charles Darwin",
+      "discipline": "scientist",
+      "stance": "Adopted",
+      "mention_count": 7,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH01",
+        "CH04",
+        "CH06",
+        "CH07",
+        "CH08"
+      ],
+      "p_ids": [
+        "P0107-77f6a3",
+        "P0478-aed0f5",
+        "P0653-deaa3f",
+        "P0703-5a2eac",
+        "P0749-361a7a",
+        "P0774-6f8f66"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "J. L. Mackie",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 7,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH04",
+        "CH06",
+        "EPILOGUE",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0482-5b3b54",
+        "P0641-74148a",
+        "P0643-913468",
+        "P0673-60db03",
+        "P1164-4d4219",
+        "P1221-090349"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0641-74148a"
+    },
+    {
+      "name": "Kurt Gödel",
+      "discipline": "logician",
+      "stance": "Adopted",
+      "mention_count": 7,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH03",
+        "CH13"
+      ],
+      "p_ids": [
+        "P0387-407cfe",
+        "P0388-30d437",
+        "P0389-111e2e",
+        "P0390-e47179",
+        "P1095-8aa9cf"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Socrates",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 7,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "AN",
+        "INTRO",
+        "CH03",
+        "CH04",
+        "CH06"
+      ],
+      "p_ids": [
+        "P0028-e50407",
+        "P0073-0a830d",
+        "P0339-4a9225",
+        "P0439-39c29a",
+        "P0614-69c02b"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Blaise Pascal",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 6,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0453-a19007",
+        "P0454-4b8bc6",
+        "P0456-38af26"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "David Chalmers",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 6,
+      "paragraph_count": 6,
+      "chapter_appearances": [
+        "CH01",
+        "CH05",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0160-2e7c2b",
+        "P0516-8d8666",
+        "P1107-352db3",
+        "P1111-d05eb5",
+        "P1135-b7eaa7",
+        "P1228-03aa7e"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0160-2e7c2b"
+    },
+    {
+      "name": "Plato",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 6,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "INTRO",
+        "CH01",
+        "CH02",
+        "CH06",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0047-2b25a3",
+        "P0122-4ecfef",
+        "P0272-093ea7",
+        "P0614-69c02b",
+        "P1173-5e6fde"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Thomas Aquinas",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 6,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04",
+        "CH06"
+      ],
+      "p_ids": [
+        "P0472-2bf15d",
+        "P0474-592dea",
+        "P0616-d9312a"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Adi Śaṅkara (Shankara)",
+      "discipline": "indian_philosopher",
+      "stance": "Synthesized",
+      "mention_count": 5,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH04",
+        "CH05",
+        "CH09",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0483-5f3a57",
+        "P0552-35e4db",
+        "P0874-b3106d",
+        "P1121-298422",
+        "P1192-f36f39"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Asmund Havsteen-Mikkelsen",
+      "discipline": "artist_philosopher",
+      "stance": "Adopted",
+      "mention_count": 5,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH11",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0982-56ecdd",
+        "P1138-f15fd1",
+        "P1141-0f5718",
+        "P1149-a76944",
+        "P1218-b5ee72"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Daniel Dennett",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 5,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH04",
+        "CH05",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0409-81019f",
+        "P0560-457f52",
+        "P0562-14b340",
+        "P1111-d05eb5",
+        "P1231-828af0"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Derk Pereboom",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 5,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0513-d23358",
+        "P0520-f355c7",
+        "P0566-87f97b"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0513-d23358"
+    },
+    {
+      "name": "Epicurus",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 5,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04",
+        "CH12"
+      ],
+      "p_ids": [
+        "P0482-5b3b54",
+        "P1004-c5c188",
+        "P1040-e2a765"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Franz Kafka",
+      "discipline": "writer",
+      "stance": "Referenced",
+      "mention_count": 5,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0801-9c567d",
+        "P0802-1f166f",
+        "P0803-5100e9",
+        "P0804-8ac455"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Jeremy Bentham",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 5,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH06",
+        "CH12"
+      ],
+      "p_ids": [
+        "P0599-64d0d6",
+        "P0600-748a49",
+        "P1000-88ae8c"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Marcus Aurelius",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 5,
+      "paragraph_count": 5,
+      "chapter_appearances": [
+        "CH09",
+        "CH10"
+      ],
+      "p_ids": [
+        "P0845-6b9315",
+        "P0852-5a1e77",
+        "P0889-5c6416",
+        "P0906-76e959",
+        "P0926-396c3a"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Søren Kierkegaard",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 5,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0771-2df341",
+        "P0792-d90e16",
+        "P0793-959b56",
+        "P0808-2164d7"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Albert Einstein",
+      "discipline": "physicist",
+      "stance": "Referenced",
+      "mention_count": 4,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "CH01",
+        "CH04",
+        "CH05"
+      ],
+      "p_ids": [
+        "P0175-f6cd7b",
+        "P0447-64aa8f",
+        "P0475-184feb",
+        "P0497-811fa5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "David Benatar",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 4,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH07"
+      ],
+      "p_ids": [
+        "P0733-523505",
+        "P0734-59a356",
+        "P0735-a73382"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Eric Olson",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 4,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "CH13",
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P1091-f1586c",
+        "P1141-0f5718",
+        "P1149-a76944",
+        "P1194-f0dd74"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P1091-f1586c"
+    },
+    {
+      "name": "Gautama (Nyāya Sūtras)",
+      "discipline": "indian_philosopher",
+      "stance": "Adopted",
+      "mention_count": 4,
+      "paragraph_count": 4,
+      "chapter_appearances": [
+        "INTRO",
+        "CH03",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0047-2b25a3",
+        "P0361-5285f5",
+        "P1164-4d4219",
+        "P1175-92a2e7"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0361-5285f5"
+    },
+    {
+      "name": "Harry Frankfurt",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 4,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0560-457f52",
+        "P0561-7c6095"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0560-457f52"
+    },
+    {
+      "name": "Kabir",
+      "discipline": "indian_poet_philosopher",
+      "stance": "Referenced",
+      "mention_count": 4,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0627-656687",
+        "P0628-3612c3"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Pierre Hadot",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 4,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH09",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0839-d0d1e4",
+        "P0841-0f757d",
+        "P1164-4d4219"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0841-0f757d"
+    },
+    {
+      "name": "Sophists",
+      "discipline": "philosophical_school",
+      "stance": "Critiqued",
+      "mention_count": 4,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH02",
+        "CH04"
+      ],
+      "p_ids": [
+        "P0270-b2ff64",
+        "P0272-093ea7",
+        "P0409-81019f"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0272-093ea7"
+    },
+    {
+      "name": "Baruch Spinoza",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH04",
+        "CH14"
+      ],
+      "p_ids": [
+        "P0447-64aa8f",
+        "P1111-d05eb5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Benjamin Libet",
+      "discipline": "neuroscientist",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0537-c36d69"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Bernard Williams",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH13",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P1083-c884b0",
+        "P1091-f1586c",
+        "P1164-4d4219"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Chrysippus",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH05",
+        "CH09"
+      ],
+      "p_ids": [
+        "P0557-4a8f44",
+        "P0847-995116"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Fyodor Dostoevsky",
+      "discipline": "writer",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0788-290cac"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "George Ainslie",
+      "discipline": "psychiatrist_behavioral_economist",
+      "stance": "Adopted",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH13",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P1068-773033",
+        "P1069-a9837c",
+        "P1233-2f0a78"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Gottfried Wilhelm Leibniz",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04",
+        "CH14"
+      ],
+      "p_ids": [
+        "P0475-184feb",
+        "P1108-c95e9e",
+        "P1135-b7eaa7"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Isaac Newton",
+      "discipline": "physicist",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH01",
+        "CH04"
+      ],
+      "p_ids": [
+        "P0175-f6cd7b",
+        "P0408-82a70d"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "John Rawls",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0646-be9ed8",
+        "P0647-bcde06"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "John Searle",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0627-656687",
+        "P0628-3612c3"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "John Stuart Mill",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0599-64d0d6",
+        "P0600-748a49"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "John Vervaeke",
+      "discipline": "philosopher_cognitive_scientist",
+      "stance": "Synthesized",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH08",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0824-9914cd",
+        "P1245-ce0eec",
+        "P1265-a6f21b"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0824-9914cd"
+    },
+    {
+      "name": "Melanie Klein",
+      "discipline": "psychoanalyst",
+      "stance": "Adopted",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH11",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P0944-ef19d6",
+        "P1259-a0907a",
+        "P1272-ced334"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Osho",
+      "discipline": "indian_spiritual_teacher",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH04",
+        "CH09"
+      ],
+      "p_ids": [
+        "P0409-81019f",
+        "P0879-eae2c8"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Richard Dawkins",
+      "discipline": "biologist",
+      "stance": "Referenced",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0409-81019f",
+        "P0413-cc4f19",
+        "P0416-f33de6"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Seneca",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 3,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH10",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0908-4a7343",
+        "P1164-4d4219"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "William James",
+      "discipline": "psychologist_philosopher",
+      "stance": "Synthesized",
+      "mention_count": 3,
+      "paragraph_count": 3,
+      "chapter_appearances": [
+        "CH04",
+        "CH05"
+      ],
+      "p_ids": [
+        "P0457-5b0c36",
+        "P0463-e9f4e4",
+        "P0526-d208b5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "A. J. Ayer",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0644-665d9f",
+        "P0673-60db03"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0644-665d9f"
+    },
+    {
+      "name": "Alfred Korzybski",
+      "discipline": "general_semanticist",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH01"
+      ],
+      "p_ids": [
+        "P0082-f55258",
+        "P0181-7870d2"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0082-f55258"
+    },
+    {
+      "name": "Alvin Plantinga",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0463-e9f4e4",
+        "P0464-6fdb6d"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Anselm of Canterbury",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0480-88caa5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Bruce Lee",
+      "discipline": "martial_artist_philosopher",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "AN",
+        "CH10"
+      ],
+      "p_ids": [
+        "P0026-6915ff",
+        "P0896-0a0409"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Cārvāka (tradition)",
+      "discipline": "indian_philosophical_school",
+      "stance": "Referenced",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH05",
+        "CH07"
+      ],
+      "p_ids": [
+        "P0549-e6c4d1",
+        "P0754-1a76d5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Eckhart Tolle",
+      "discipline": "spiritual_author",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH01"
+      ],
+      "p_ids": [
+        "P0188-56a318"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0188-56a318"
+    },
+    {
+      "name": "Galen Strawson",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0520-f355c7",
+        "P0522-05c5b7"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0522-05c5b7"
+    },
+    {
+      "name": "Graham Harman",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH14",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P1110-0e8921",
+        "P1246-7f1d35"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Heraclitus",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH13",
+        "CH14"
+      ],
+      "p_ids": [
+        "P1066-86055b",
+        "P1110-0e8921"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "John Locke",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH01"
+      ],
+      "p_ids": [
+        "P0104-caf3c4",
+        "P0105-e9a36e"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Jonardon Ganeri",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH05",
+        "EPILOGUE"
+      ],
+      "p_ids": [
+        "P0552-35e4db",
+        "P1164-4d4219"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Martin Heidegger",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0794-f0cc38"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Michael Gazzaniga",
+      "discipline": "neuroscientist",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0538-0f046c"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Niklas Luhmann",
+      "discipline": "sociologist_systems_theorist",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH01",
+        "CH14"
+      ],
+      "p_ids": [
+        "P0189-f42b14",
+        "P1133-6dc362"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Philippa Foot",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0596-891ba7",
+        "P0599-64d0d6"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0596-891ba7"
+    },
+    {
+      "name": "Simone de Beauvoir",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0799-769678"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "T. M. Scanlon",
+      "discipline": "philosopher",
+      "stance": "Synthesized",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0646-be9ed8",
+        "P0647-bcde06"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Thomas Schelling",
+      "discipline": "economist_game_theorist",
+      "stance": "Adopted",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH13",
+        "CHEAT"
+      ],
+      "p_ids": [
+        "P1069-a9837c",
+        "P1233-2f0a78"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Udayana",
+      "discipline": "indian_philosopher",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0485-f95f72"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "William Lane Craig",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0609-5f6305",
+        "P0610-2357bc"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Zeno of Citium",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 2,
+      "paragraph_count": 2,
+      "chapter_appearances": [
+        "CH09"
+      ],
+      "p_ids": [
+        "P0845-6b9315",
+        "P0847-995116"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Al-Ghazali",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0472-2bf15d"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Alfred Adler",
+      "discipline": "psychologist",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0825-f90864"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "B. R. Ambedkar",
+      "discipline": "indian_thinker_jurist",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0416-f33de6"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Bhagat Singh",
+      "discipline": "indian_revolutionary_thinker",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0416-f33de6"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Christopher Hitchens",
+      "discipline": "author_critic",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0409-81019f"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Cicero",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0557-4a8f44"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "David Lewis",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0519-3d01f6"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Dharmakīrti",
+      "discipline": "indian_philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0485-f95f72"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Edmund Husserl",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH08"
+      ],
+      "p_ids": [
+        "P0808-2164d7"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Elon Musk",
+      "discipline": "public_figure",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0514-78ddd8"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Euclid",
+      "discipline": "mathematician",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0623-5ddb33"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Francisco Varela",
+      "discipline": "biologist_cognitive_scientist",
+      "stance": "Adopted",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH14"
+      ],
+      "p_ids": [
+        "P1133-6dc362"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Frank Jackson",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH01"
+      ],
+      "p_ids": [
+        "P0103-ebfefc"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Gottlob Frege",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0645-a12b90"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Humberto Maturana",
+      "discipline": "biologist_systems_theorist",
+      "stance": "Adopted",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH14"
+      ],
+      "p_ids": [
+        "P1133-6dc362"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Ivan Turgenev",
+      "discipline": "writer",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH07"
+      ],
+      "p_ids": [
+        "P0696-2b9f0d"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Johann Gottlieb Fichte",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0662-cdce2b"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Karl Popper",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH02"
+      ],
+      "p_ids": [
+        "P0307-915382"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Mahatma Gandhi",
+      "discipline": "indian_thinker",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0420-2d30e5"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Max Tegmark",
+      "discipline": "physicist",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0543-68b831"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Michel Foucault",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0565-3052c1"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Neil deGrasse Tyson",
+      "discipline": "astrophysicist",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0416-f33de6"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Nikola Tesla",
+      "discipline": "inventor_engineer",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH01"
+      ],
+      "p_ids": [
+        "P0175-f6cd7b"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "P. F. Strawson",
+      "discipline": "philosopher",
+      "stance": "Critiqued",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0560-457f52"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Pythagoras",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "INTRO"
+      ],
+      "p_ids": [
+        "P0062-9256ee"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Sharon Street",
+      "discipline": "philosopher",
+      "stance": "Adopted",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH06"
+      ],
+      "p_ids": [
+        "P0653-deaa3f"
+      ],
+      "in_master_lexicon": true,
+      "lexicon_defining_p_id": "P0653-deaa3f"
+    },
+    {
+      "name": "Stephen Hawking",
+      "discipline": "physicist",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0475-184feb"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Thomas Hobbes",
+      "discipline": "philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH05"
+      ],
+      "p_ids": [
+        "P0560-457f52"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Thomas Ligotti",
+      "discipline": "writer_philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH07"
+      ],
+      "p_ids": [
+        "P0746-577ce2"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    },
+    {
+      "name": "Śāntarakṣita",
+      "discipline": "indian_philosopher",
+      "stance": "Referenced",
+      "mention_count": 1,
+      "paragraph_count": 1,
+      "chapter_appearances": [
+        "CH04"
+      ],
+      "p_ids": [
+        "P0485-f95f72"
+      ],
+      "in_master_lexicon": false,
+      "lexicon_defining_p_id": null
+    }
+  ],
+  "reading_tracks": [
+    {
+      "track_id": "track_1_fast_mmp",
+      "title": "The Fast Philosophy 2.0 & MMP Track",
+      "subtitle": "Shortest high-yield path from mental-model hygiene to Mixed Martial Philosophy in daily action.",
+      "intended_audience": "Time-pressed readers, founders, engineers, and practitioners wanting immediate operating tools.",
+      "stop_count": 12,
+      "internal_dependency_edges": 2,
+      "chapters_covered": [
+        "AN",
+        "INTRO",
+        "CH01",
+        "CH02",
+        "CH03",
+        "CH09",
+        "CH10",
+        "CH11",
+        "CH12",
+        "CH13",
+        "EPILOGUE"
+      ],
+      "stops": [
+        {
+          "step": 1,
+          "p_id": "P0037-992ea5",
+          "section": "AN",
+          "section_title": "Front Matter & Author's Note",
+          "role": "framing",
+          "load_bearing_rank": 8,
+          "in_degree": 34,
+          "why_stop_here": "Author's Note preview of the four original frameworks (MMP, Crooked Compass, Productive Suffering, Ethical Retronomy).",
+          "summary": "Previews four original frameworks built after discarding two 60k-word drafts in eight years.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 2,
+          "p_id": "P0071-623654",
+          "section": "INTRO",
+          "section_title": "Introduction",
+          "role": "rebuttal",
+          "load_bearing_rank": 9,
+          "in_degree": 0,
+          "why_stop_here": "Introduction: framing philosophy as an applied toolkit rather than academic ornament.",
+          "summary": "Argues philosophy preemptively induces and heals existential crises, inoculating against late-life gurus.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 3,
+          "p_id": "P0082-f55258",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "evidence",
+          "load_bearing_rank": 6,
+          "in_degree": 0,
+          "why_stop_here": "Korzybski's map-territory distinction—the foundational mental-model warning for all later gears.",
+          "summary": "Explains Korzybski's WWI origins and why representations must be smaller than reality.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 4,
+          "p_id": "P0278-347d4e",
+          "section": "CH02",
+          "section_title": "Chapter 2: The Errors That Feel Like Thinking",
+          "role": "callback",
+          "load_bearing_rank": 8,
+          "in_degree": 2,
+          "why_stop_here": "Chapter 2: recognizing cognitive errors that feel like rigorous thinking.",
+          "summary": "Calls back to the Author's Note bicycle fall to link illusory pattern perception, evolutionary tiger-in-grass survival, and confirmation bias.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 5,
+          "p_id": "P0361-5285f5",
+          "section": "CH03",
+          "section_title": "Chapter 3: Logic and Its Borders",
+          "role": "definition",
+          "load_bearing_rank": 7,
+          "in_degree": 0,
+          "why_stop_here": "Chapter 3: the formal limits of logic before deploying it in the wild.",
+          "summary": "Introduces Nyāya, its founding text the Nyāya Sūtras, and Gautama as integrating epistemology with logic.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 6,
+          "p_id": "P0841-0f757d",
+          "section": "CH09",
+          "section_title": "Chapter 9: Philosophy as a Way of Life",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 0,
+          "why_stop_here": "Pierre Hadot's shift from abstract theory back to philosophy as a lived discipline.",
+          "summary": "Hadot shows ancient philosophy was daily bios and spiritual exercises, not academic desk work.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 7,
+          "p_id": "P0845-6b9315",
+          "section": "CH09",
+          "section_title": "Chapter 9: Philosophy as a Way of Life",
+          "role": "argument",
+          "load_bearing_rank": 8,
+          "in_degree": 14,
+          "why_stop_here": "Critique of performative Stoicism vs Epictetus's real prohairesis / control dichotomy.",
+          "summary": "Contrasts performative internet Stoicism with Epictetus's control dichotomy and prohairesis.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 8,
+          "p_id": "P0896-0a0409",
+          "section": "CH10",
+          "section_title": "Chapter 10: MMP: Mixed Martial Philosophy",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 56,
+          "why_stop_here": "Core hub (in-degree 56): Bruce Lee's filter + MMP's three gears (Mode S, Mode N, Mode R).",
+          "summary": "Applies Bruce Lee's filter to philosophy and unveils MMP's three gears: Mode S, N, and R.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0896-0a0409",
+              "to": "P0845-6b9315",
+              "concept": "Epictetus",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "p_id": "P0940-3a1b63",
+          "section": "CH11",
+          "section_title": "Chapter 11: The Cost of a Crooked Compass",
+          "role": "heading",
+          "load_bearing_rank": 2,
+          "in_degree": 5,
+          "why_stop_here": "Chapter 11: what happens when your internal compass optimizes the wrong target.",
+          "summary": "Chapter 11 heading introducing the Crooked Compass theme.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 10,
+          "p_id": "P1010-f8f984",
+          "section": "CH12",
+          "section_title": "Chapter 12: Productive Suffering",
+          "role": "definition",
+          "load_bearing_rank": 10,
+          "in_degree": 0,
+          "why_stop_here": "Chapter 12: Productive Suffering—distinguishing signal pain from useless rumination.",
+          "summary": "Defines the Dopameter's -Z to +Z sliding frame: comfort pushes to +Z (stuck in lack), productive suffering pulls to -Z without repression.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P1010-f8f984",
+              "to": "P0037-992ea5",
+              "concept": "Productive Suffering",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 11,
+          "p_id": "P1057-1228de",
+          "section": "CH13",
+          "section_title": "Chapter 13: Ethical Retronomy",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 14,
+          "why_stop_here": "Chapter 13: Temporal Exploitation, Temporal Debt, and Temporal Inheritance.",
+          "summary": "Defines three core terms: Temporal Exploitation, Temporal Debt, and Temporal Inheritance.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 12,
+          "p_id": "P1166-9c75de",
+          "section": "EPILOGUE",
+          "section_title": "Epilogue & Appendix",
+          "role": "synthesis",
+          "load_bearing_rank": 9,
+          "in_degree": 0,
+          "why_stop_here": "Epilogue: operationalizing MMP after closing the book.",
+          "summary": "Closes the Epilogue by rejecting algorithm-fed opinions and urging readers to discard ideas that break.",
+          "graph_edges_to_prior_stops": []
+        }
+      ]
+    },
+    {
+      "track_id": "track_2_free_will_morality_meaning",
+      "title": "The Free Will, Morality & Meaning Track",
+      "subtitle": "Traces the book's central deconstructive-to-constructive arc from causality and Hume's Guillotine to Ethical Retronomy.",
+      "intended_audience": "Readers grappling with determinism, moral realism, nihilism, and post-theistic meaning.",
+      "stop_count": 16,
+      "internal_dependency_edges": 6,
+      "chapters_covered": [
+        "CH01",
+        "CH04",
+        "CH05",
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH13"
+      ],
+      "stops": [
+        {
+          "step": 1,
+          "p_id": "P0130-00e332",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "objection",
+          "load_bearing_rank": 8,
+          "in_degree": 18,
+          "why_stop_here": "Hume's problem of induction—undermining naive certainty before ethics and agency.",
+          "summary": "Exposes Hume's problem of induction and contrasts induction with rationalist deduction.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 2,
+          "p_id": "P0417-ec02b6",
+          "section": "CH04",
+          "section_title": "Chapter 4: God: The Ultimate Mental Model",
+          "role": "rebuttal",
+          "load_bearing_rank": 6,
+          "in_degree": 43,
+          "why_stop_here": "Nietzsche's diagnosis of the collapse of cosmic guarantees in Chapter 4.",
+          "summary": "Reverses the author's own unfairness-breeds-atheism hypothesis by introducing Friedrich Nietzsche.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 3,
+          "p_id": "P0495-39b28c",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "framing",
+          "load_bearing_rank": 2,
+          "in_degree": 12,
+          "why_stop_here": "Schopenhauer on the will and why naive libertarian freedom feels intuitive but breaks.",
+          "summary": "Attribution line for Schopenhauer's On the Freedom of the Will.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 4,
+          "p_id": "P0508-f95874",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "definition",
+          "load_bearing_rank": 10,
+          "in_degree": 16,
+          "why_stop_here": "Top spine hub: four distinct senses of Free Will (Freedom of Action, Leeway Freedom, Ultimate Origination, Basic Desert).",
+          "summary": "Defines four distinct senses: Freedom of Action, Leeway Freedom, Ultimate Origination, and Basic Desert.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 5,
+          "p_id": "P0513-d23358",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 6,
+          "why_stop_here": "Derk Pereboom's hard incompatibilism and rejection of basic desert.",
+          "summary": "Compares Hard Determinism with Pereboom's Hard Incompatibilism, endorsing the latter against clockwork and randomness.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0513-d23358",
+              "to": "P0508-f95874",
+              "concept": "Basic Desert",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "p_id": "P0522-05c5b7",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "framing",
+          "load_bearing_rank": 6,
+          "in_degree": 5,
+          "why_stop_here": "Galen Strawson's Basic Argument against ultimate moral responsibility.",
+          "summary": "Introduces Galen Strawson's Basic Argument as physics-independent, trapping even immortal souls.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 7,
+          "p_id": "P0552-35e4db",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "synthesis",
+          "load_bearing_rank": 9,
+          "in_degree": 13,
+          "why_stop_here": "Indian synthesis: Buddhism (pratītyasamutpāda/cetanā/Nāgārjuna), Advaita avidyā, and Navya-Nyāya causality.",
+          "summary": "Synthesizes Buddhism (pratityasamutpada/cetana/Nāgārjuna), Advaita (avidya/'necessary illusion'), and Navya-Nyāya potter causality.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 8,
+          "p_id": "P0560-457f52",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "objection",
+          "load_bearing_rank": 8,
+          "in_degree": 6,
+          "why_stop_here": "Frankfurt vs P. F. Strawson on moral accountability without ultimate origination.",
+          "summary": "Steelmans Hobbes/Hume, Frankfurt's hierarchy and Black-Jones chip, Fischer's guidance control, P. F. Strawson, and Dennett.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 9,
+          "p_id": "P0597-80b75c",
+          "section": "CH06",
+          "section_title": "Chapter 6: Morality",
+          "role": "definition",
+          "load_bearing_rank": 10,
+          "in_degree": 10,
+          "why_stop_here": "Chapter 6 core hub: the Missing If behind every unconditional 'ought'.",
+          "summary": "Names the core gap in unconditional oughts the Missing If.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 10,
+          "p_id": "P0622-fe565f",
+          "section": "CH06",
+          "section_title": "Chapter 6: Morality",
+          "role": "definition",
+          "load_bearing_rank": 10,
+          "in_degree": 12,
+          "why_stop_here": "Top spine hub: Hume's Guillotine (Is-Ought Gap) with concrete tests.",
+          "summary": "Defines Hume's Guillotine (Is-Ought Gap) with phone-charger example and microscope murder test.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0622-fe565f",
+              "to": "P0130-00e332",
+              "concept": "David Hume",
+              "type": "depends_on"
+            },
+            {
+              "from": "P0622-fe565f",
+              "to": "P0597-80b75c",
+              "concept": "The Missing If",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 11,
+          "p_id": "P0641-74148a",
+          "section": "CH06",
+          "section_title": "Chapter 6: Morality",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 7,
+          "why_stop_here": "J. L. Mackie's Error Theory vs Sam Harris / moral realism attempts.",
+          "summary": "Defines J. L. Mackie's Moral Error Theory: moral claims aim at facts and fail.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 12,
+          "p_id": "P0670-db3751",
+          "section": "CH06",
+          "section_title": "Chapter 6: Morality",
+          "role": "rebuttal",
+          "load_bearing_rank": 8,
+          "in_degree": 7,
+          "why_stop_here": "Richard Joyce's Moral Fictionalism—keeping useful guardrails without fake metaphysics.",
+          "summary": "Fourth answer: defines goal-relative moral progress and compares Garner's Abolitionism vs Joyce's Fictionalism.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0670-db3751",
+              "to": "P0641-74148a",
+              "concept": "Moral Error Theory",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "p_id": "P0718-ec16ce",
+          "section": "CH07",
+          "section_title": "Chapter 7: After the Death of God",
+          "role": "framing",
+          "load_bearing_rank": 6,
+          "in_degree": 17,
+          "why_stop_here": "Philipp Mainländer's post-theistic decay and the void after God.",
+          "summary": "Introduces Mainländer's 1876 The Philosophy of Redemption predating Nietzsche's Madman.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0718-ec16ce",
+              "to": "P0417-ec02b6",
+              "concept": "Friedrich Nietzsche",
+              "type": "depends_on"
+            },
+            {
+              "from": "P0718-ec16ce",
+              "to": "P0495-39b28c",
+              "concept": "Arthur Schopenhauer",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 14,
+          "p_id": "P0755-a8f767",
+          "section": "CH07",
+          "section_title": "Chapter 7: After the Death of God",
+          "role": "framing",
+          "load_bearing_rank": 8,
+          "in_degree": 0,
+          "why_stop_here": "Nāgārjuna's emptiness (śūnyatā) preventing pessimism from hardening into dogma.",
+          "summary": "Introduces Nāgārjuna's Madhyamaka Buddhism and Middle Way rejecting both eternalism and nihilism.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 15,
+          "p_id": "P0824-9914cd",
+          "section": "CH08",
+          "section_title": "Chapter 8: The Meaning of Life",
+          "role": "definition",
+          "load_bearing_rank": 10,
+          "in_degree": 3,
+          "why_stop_here": "John Vervaeke's meaning crisis framing as bridge from despair to constructed meaning.",
+          "summary": "Integrates John Vervaeke's AI frame problem, relevance realization, and agent-arena fit explaining nihilism.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 16,
+          "p_id": "P1057-1228de",
+          "section": "CH13",
+          "section_title": "Chapter 13: Ethical Retronomy",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 14,
+          "why_stop_here": "Ethical Retronomy: grounding practical duty across time without cosmic referees.",
+          "summary": "Defines three core terms: Temporal Exploitation, Temporal Debt, and Temporal Inheritance.",
+          "graph_edges_to_prior_stops": []
+        }
+      ]
+    },
+    {
+      "track_id": "track_3_self_identity_consciousness",
+      "title": "The Self, Identity & Consciousness Track",
+      "subtitle": "From Descartes and Kant through Freud/Lacan, anattā, Parfit, Olson/Williams, and Friston to the Empty Center.",
+      "intended_audience": "Readers interested in philosophy of mind, psychoanalysis, personal identity, and cognitive science.",
+      "stop_count": 16,
+      "internal_dependency_edges": 7,
+      "chapters_covered": [
+        "CH01",
+        "CH05",
+        "CH13",
+        "CH14"
+      ],
+      "stops": [
+        {
+          "step": 1,
+          "p_id": "P0127-4f02ae",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 7,
+          "why_stop_here": "Descartes's Cogito—where the modern illusion of a locked-in inner owner starts.",
+          "summary": "Defines Rationalism via Descartes's evil-demon doubt and rephrases Cogito ergo sum.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 2,
+          "p_id": "P0139-9edd2e",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "synthesis",
+          "load_bearing_rank": 10,
+          "in_degree": 11,
+          "why_stop_here": "Kant's synthesis of rationalism/empiricism and phenomena vs noumena.",
+          "summary": "Synthesizes Rationalism and Empiricism via a priori/a posteriori and introduces Kant's phenomena vs noumena.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0139-9edd2e",
+              "to": "P0127-4f02ae",
+              "concept": "Rationalism",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "p_id": "P0159-d55d98",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 2,
+          "why_stop_here": "Thomas Nagel on subjective experience ('What Is It Like to Be a Bat?').",
+          "summary": "Defines consciousness via Thomas Nagel's 'what it is like' and the lights-being-on metaphor.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 4,
+          "p_id": "P0160-2e7c2b",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "definition",
+          "load_bearing_rank": 7,
+          "in_degree": 4,
+          "why_stop_here": "David Chalmers and the Hard Problem of Consciousness.",
+          "summary": "Introduces David Chalmers's easy problem (neural signaling and mapping) versus the Hard Problem.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 5,
+          "p_id": "P0167-390364",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "premise",
+          "load_bearing_rank": 8,
+          "in_degree": 38,
+          "why_stop_here": "Psychoanalytic shift: post-hoc beliefs and Freud's tripartite mind.",
+          "summary": "Claims beliefs usually follow actions post-hoc, then introduces psychoanalysis and Freud's tripartite mind.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 6,
+          "p_id": "P0172-871f7d",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "definition",
+          "load_bearing_rank": 6,
+          "in_degree": 10,
+          "why_stop_here": "Carl Jung's shadow/archetype layer as structural psychic material.",
+          "summary": "Introduces Carl Jung's break from Freud and defines anima, animus, and the shadow (noting Jordan Peterson).",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0172-871f7d",
+              "to": "P0167-390364",
+              "concept": "Sigmund Freud",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 7,
+          "p_id": "P0175-f6cd7b",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "transition",
+          "load_bearing_rank": 5,
+          "in_degree": 31,
+          "why_stop_here": "Jacques Lacan's split subject and the Mirror Stage.",
+          "summary": "Introduces Jacques Lacan as the Einstein of psychoanalysis, deferring most theory to focus on one key piece.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P0175-f6cd7b",
+              "to": "P0167-390364",
+              "concept": "Sigmund Freud",
+              "type": "depends_on"
+            },
+            {
+              "from": "P0175-f6cd7b",
+              "to": "P0172-871f7d",
+              "concept": "Carl Jung",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "p_id": "P0194-fd7f31",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "argument",
+          "load_bearing_rank": 8,
+          "in_degree": 13,
+          "why_stop_here": "Reframing 'what is the self?' into 'fixed vs changing across time.'",
+          "summary": "Reframes the self question as fixed-vs-changing, raising promise-keeping and genetic/environmental determinism against self-help slogans.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 9,
+          "p_id": "P0197-99e492",
+          "section": "CH01",
+          "section_title": "Chapter 1: What You Think With",
+          "role": "evidence",
+          "load_bearing_rank": 8,
+          "in_degree": 14,
+          "why_stop_here": "Cross-tradition case against a permanent self: Buddhist anattā + Hume's bundle + neuroscience + DID.",
+          "summary": "Pairs Buddhist anattā with Hume's bundle observation, neuroscience, cell/memory turnover, and DID against a single permanent self.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 10,
+          "p_id": "P0537-c36d69",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "evidence",
+          "load_bearing_rank": 7,
+          "in_degree": 0,
+          "why_stop_here": "Benjamin Libet's readiness-potential experiments challenging conscious initiation.",
+          "summary": "Reviews Libet, Haynes, and epiphenomenalism, then honestly flags Mele, 'free won't', 60% accuracy, and Schurger's critique.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 11,
+          "p_id": "P0538-0f046c",
+          "section": "CH05",
+          "section_title": "Chapter 5: Free Will",
+          "role": "evidence",
+          "load_bearing_rank": 8,
+          "in_degree": 2,
+          "why_stop_here": "Michael Gazzaniga's split-brain interpreter—narrating choices after the fact.",
+          "summary": "Gazzaniga's split-brain 'WALK' test reveals left-hemisphere confabulation inventing reasons after the fact.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 12,
+          "p_id": "P1065-e38733",
+          "section": "CH13",
+          "section_title": "Chapter 13: Ethical Retronomy",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 5,
+          "why_stop_here": "Derek Parfit's psychological connectedness and Relation R across future selves.",
+          "summary": "Introduces Derek Parfit's Relation R (direct ties + continuity chain) to bind selves over time without Descartes's ego or a soul.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P1065-e38733",
+              "to": "P0127-4f02ae",
+              "concept": "René Descartes",
+              "type": "depends_on"
+            },
+            {
+              "from": "P1065-e38733",
+              "to": "P0197-99e492",
+              "concept": "anattā",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "p_id": "P1091-f1586c",
+          "section": "CH13",
+          "section_title": "Chapter 13: Ethical Retronomy",
+          "role": "objection",
+          "load_bearing_rank": 10,
+          "in_degree": 9,
+          "why_stop_here": "DID stress test breaks Parfitian memory-only duty -> pivot to Eric Olson's Animalism & Bernard Williams's Bodily Continuity.",
+          "summary": "DID breaks Parfitian memory-based duty; author pivots toward Eric Olson's Animalism and Bernard Williams's Bodily Continuity.",
+          "graph_edges_to_prior_stops": [
+            {
+              "from": "P1091-f1586c",
+              "to": "P1065-e38733",
+              "concept": "Relation R",
+              "type": "depends_on"
+            }
+          ]
+        },
+        {
+          "step": 14,
+          "p_id": "P1132-1f5f73",
+          "section": "CH14",
+          "section_title": "Chapter 14: What Is Actually There",
+          "role": "definition",
+          "load_bearing_rank": 8,
+          "in_degree": 3,
+          "why_stop_here": "Karl Friston's Free Energy Principle / active inference model of the living organism.",
+          "summary": "Explains Friston's Free Energy Principle and active inference: living systems minimize prediction error by updating maps or acting.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 15,
+          "p_id": "P1133-6dc362",
+          "section": "CH14",
+          "section_title": "Chapter 14: What Is Actually There",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 1,
+          "why_stop_here": "Autopoiesis (Maturana, Varela, Niklas Luhmann): self-producing biological/social systems.",
+          "summary": "Explains Friston's Markov Blanket (API-gateway firewall of sensory/active states) linked to autopoiesis and gut-lining renewal.",
+          "graph_edges_to_prior_stops": []
+        },
+        {
+          "step": 16,
+          "p_id": "P1138-f15fd1",
+          "section": "CH14",
+          "section_title": "Chapter 14: What Is Actually There",
+          "role": "definition",
+          "load_bearing_rank": 9,
+          "in_degree": 10,
+          "why_stop_here": "Climax hub: Asmund Havsteen-Mikkelsen's Empty Center—living animal and daily craft, no fixed owner behind the eyes.",
+          "summary": "Introduces Asmund Havsteen-Mikkelsen's Empty Center: living animal and daily craft exist, but no fixed owner sits behind the eyes.",
+          "graph_edges_to_prior_stops": []
+        }
+      ]
+    }
+  ],
+  "study_deck_generator": {
+    "verification": {
+      "script_path": "/working_dir/c_1e07292474477f34/export_study_deck.py",
+      "csv_output_path": "/working_dir/c_1e07292474477f34/anti_philosophy_108_pillars_anki.csv",
+      "markdown_output_path": "/working_dir/c_1e07292474477f34/anti_philosophy_108_pillars_study_guide.md",
+      "stdout": "Exported 108 cards to /working_dir/c_1e07292474477f34/anti_philosophy_108_pillars_anki.csv and 108 entries to /working_dir/c_1e07292474477f34/anti_philosophy_108_pillars_study_guide.md",
+      "csv_columns": [
+        "front",
+        "back",
+        "tags",
+        "origin_hash"
+      ],
+      "csv_row_count": 108,
+      "unique_origin_hashes": 108,
+      "markdown_concept_headings": 108,
+      "markdown_size_bytes": 63962,
+      "csv_size_bytes": 51212,
+      "sample_csv_row": {
+        "front": "Hard Problem of Consciousness [CH01]",
+        "back": "Definition: David Chalmers's question of why physical brain processes are accompanied by subjective felt experience at all, beyond functional signaling. | Shortcut: David Chalmers’s puzzle asking why physical brain activity produces subjective inner experience when pure information processing could run completely in the dark. | Role in book: Brings the reality-vs-description gap inside our own skull and sets up the final chapter. | Anchor: P0161-3018d9 (CH01) | Refs: 8",
+        "tags": "anti-philosophy cat::cognitive_science sec::CH01 tier::pillar in_cheat_sheet",
+        "origin_hash": "ad5d51751555"
+      },
+      "verification_status": "PASSED"
+    },
+    "script_source": "#!/usr/bin/env python3\n\"\"\"\nexport_study_deck.py — Study Deck Generator for ANTI-PHILOSOPHY (v27)\n\nConverts the 108 pillar concepts in `master_lexicon_curated.json` into:\n  1. An Anki/Quizlet-ready UTF-8 CSV (`front`, `back`, `tags`, `origin_hash`)\n  2. A clean Markdown Study Guide grouped by concept category\n\nUsage:\n  python3 export_study_deck.py \\\n      --input /path/to/master_lexicon_curated.json \\\n      --csv-out /path/to/anti_philosophy_108_pillars_anki.csv \\\n      --md-out /path/to/anti_philosophy_108_pillars_study_guide.md\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport csv\nimport hashlib\nimport json\nimport sys\nfrom collections import defaultdict\nfrom pathlib import Path\nfrom typing import Any, Dict, List\n\n\nCATEGORY_LABELS: Dict[str, str] = {\n    \"original_framework\": \"Original Frameworks (ANTI-PHILOSOPHY)\",\n    \"philosophical_concept\": \"Core Philosophical Concepts\",\n    \"indian_philosophy\": \"Indian Philosophy\",\n    \"psychoanalysis\": \"Psychoanalysis\",\n    \"cognitive_science\": \"Cognitive Science & Neuroscience\",\n    \"logic_rhetoric\": \"Logic & Rhetoric\",\n    \"thinker\": \"Key Thinkers\",\n}\n\n\ndef compute_origin_hash(entry: Dict[str, Any]) -> str:\n    \"\"\"Return a deterministic 12-char SHA-256 hash anchored to term + defining_p_id + defining_line_id.\"\"\"\n    payload = \"|\".join([\n        str(entry.get(\"term\", \"\")).strip(),\n        str(entry.get(\"defining_p_id\", \"\")).strip(),\n        str(entry.get(\"defining_line_id\", \"\")).strip(),\n    ])\n    return hashlib.sha256(payload.encode(\"utf-8\")).hexdigest()[:12]\n\n\ndef clean_text(value: Any) -> str:\n    \"\"\"Normalize whitespace for CSV and Markdown rendering.\"\"\"\n    if value is None:\n        return \"\"\n    return \" \".join(str(value).replace(\"\\r\", \" \").replace(\"\\n\", \" \").split())\n\n\ndef build_card_front(entry: Dict[str, Any]) -> str:\n    term = clean_text(entry.get(\"term\"))\n    aliases = [clean_text(a) for a in entry.get(\"aliases\", []) if clean_text(a)]\n    section = clean_text(entry.get(\"defining_section\"))\n    if aliases:\n        return f\"{term} (aka {', '.join(aliases)}) [{section}]\"\n    return f\"{term} [{section}]\"\n\n\ndef build_card_back(entry: Dict[str, Any]) -> str:\n    parts: List[str] = []\n    crisp = clean_text(entry.get(\"crisp_definition\"))\n    if crisp:\n        parts.append(f\"Definition: {crisp}\")\n    cheat = clean_text(entry.get(\"cheat_sheet_definition\"))\n    if cheat:\n        parts.append(f\"Shortcut: {cheat}\")\n    role = clean_text(entry.get(\"book_role\"))\n    if role:\n        parts.append(f\"Role in book: {role}\")\n    def_pid = clean_text(entry.get(\"defining_p_id\"))\n    def_sec = clean_text(entry.get(\"defining_section\"))\n    ref_cnt = entry.get(\"reference_count\", 0)\n    parts.append(f\"Anchor: {def_pid} ({def_sec}) | Refs: {ref_cnt}\")\n    return \" | \".join(parts)\n\n\ndef build_tags(entry: Dict[str, Any]) -> str:\n    category = clean_text(entry.get(\"category\")).replace(\" \", \"_\") or \"uncategorized\"\n    section = clean_text(entry.get(\"defining_section\")).replace(\" \", \"_\") or \"unknown\"\n    tier = clean_text(entry.get(\"spine_tier\")) or \"pillar\"\n    tags = [\"anti-philosophy\", f\"cat::{category}\", f\"sec::{section}\", f\"tier::{tier}\"]\n    if entry.get(\"cheat_sheet_p_id\"):\n        tags.append(\"in_cheat_sheet\")\n    return \" \".join(tags)\n\n\ndef load_pillars(input_path: Path) -> List[Dict[str, Any]]:\n    with input_path.open(\"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    entries = data.get(\"entries\", [])\n    pillars = [e for e in entries if e.get(\"spine_tier\") == \"pillar\"]\n    return sorted(\n        pillars,\n        key=lambda e: (\n            str(e.get(\"category\", \"\")),\n            -int(e.get(\"reference_count\", 0) or 0),\n            str(e.get(\"term\", \"\")).lower(),\n        ),\n    )\n\n\ndef write_anki_csv(pillars: List[Dict[str, Any]], csv_path: Path) -> int:\n    csv_path.parent.mkdir(parents=True, exist_ok=True)\n    with csv_path.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(\n            f,\n            fieldnames=[\"front\", \"back\", \"tags\", \"origin_hash\"],\n            quoting=csv.QUOTE_MINIMAL,\n        )\n        writer.writeheader()\n        for entry in pillars:\n            writer.writerow({\n                \"front\": build_card_front(entry),\n                \"back\": build_card_back(entry),\n                \"tags\": build_tags(entry),\n                \"origin_hash\": compute_origin_hash(entry),\n            })\n    return len(pillars)\n\n\ndef write_markdown_guide(pillars: List[Dict[str, Any]], md_path: Path) -> int:\n    md_path.parent.mkdir(parents=True, exist_ok=True)\n    grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)\n    for entry in pillars:\n        grouped[str(entry.get(\"category\", \"uncategorized\"))].append(entry)\n\n    ordered_cats = [c for c in CATEGORY_LABELS if c in grouped] + [\n        c for c in sorted(grouped) if c not in CATEGORY_LABELS\n    ]\n\n    lines: List[str] = [\n        \"# ANTI-PHILOSOPHY — 108 Pillar Concepts Study Guide\",\n        \"\",\n        f\"Total pillar concepts: **{len(pillars)}** | Generated from `master_lexicon_curated.json`\",\n        \"\",\n        \"## Category Overview\",\n        \"\",\n        \"| Category | Count |\",\n        \"| --- | ---: |\",\n    ]\n    for cat in ordered_cats:\n        label = CATEGORY_LABELS.get(cat, cat)\n        lines.append(f\"| {label} | {len(grouped[cat])} |\")\n    lines.append(\"\")\n\n    for cat in ordered_cats:\n        label = CATEGORY_LABELS.get(cat, cat)\n        lines.append(f\"## {label}\")\n        lines.append(\"\")\n        for entry in grouped[cat]:\n            term = clean_text(entry.get(\"term\"))\n            aliases = [clean_text(a) for a in entry.get(\"aliases\", []) if clean_text(a)]\n            heading = f\"### {term}\" + (f\" *(aka {', '.join(aliases)})*\" if aliases else \"\")\n            lines.append(heading)\n            lines.append(\"\")\n            lines.append(f\"- **Anchor:** `{clean_text(entry.get('defining_p_id'))}` ({clean_text(entry.get('defining_section'))}) | **Refs:** {entry.get('reference_count', 0)} | **Origin Hash:** `{compute_origin_hash(entry)}`\")\n            lines.append(f\"- **Definition:** {clean_text(entry.get('crisp_definition'))}\")\n            cheat = clean_text(entry.get(\"cheat_sheet_definition\"))\n            if cheat:\n                lines.append(f\"- **Cheat Sheet Shortcut:** {cheat}\")\n            role = clean_text(entry.get(\"book_role\"))\n            if role:\n                lines.append(f\"- **Role in Book:** {role}\")\n            def_line = clean_text(entry.get(\"defining_line_text\"))\n            if def_line:\n                lines.append(f\"- **Source Line:** \\\"{def_line}\\\"\")\n            lines.append(\"\")\n\n    md_path.write_text(\"\\n\".join(lines), encoding=\"utf-8\")\n    return len(pillars)\n\n\ndef parse_args(argv: List[str] | None = None) -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Export ANTI-PHILOSOPHY 108 pillar concepts to Anki CSV and Markdown Study Guide.\")\n    parser.add_argument(\"--input\", type=Path, required=True, help=\"Path to master_lexicon_curated.json\")\n    parser.add_argument(\"--csv-out\", type=Path, required=True, help=\"Output path for Anki UTF-8 CSV\")\n    parser.add_argument(\"--md-out\", type=Path, required=True, help=\"Output path for Markdown Study Guide\")\n    return parser.parse_args(argv)\n\n\ndef main(argv: List[str] | None = None) -> int:\n    args = parse_args(argv)\n    if not args.input.exists():\n        print(f\"Error: input file not found: {args.input}\", file=sys.stderr)\n        return 1\n    pillars = load_pillars(args.input)\n    if not pillars:\n        print(\"Error: no pillar concepts found (spine_tier == 'pillar').\", file=sys.stderr)\n        return 1\n    csv_count = write_anki_csv(pillars, args.csv_out)\n    md_count = write_markdown_guide(pillars, args.md_out)\n    print(f\"Exported {csv_count} cards to {args.csv_out} and {md_count} entries to {args.md_out}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+  }
+}

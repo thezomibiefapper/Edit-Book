@@ -1,0 +1,1521 @@
+/* ==========================================================================
+   ANTI-PHILOSOPHY — Atelier Lux Theme v3.1
+   Standalone drop-in design, typography, theme, contrast & z-index lock.
+   Loaded after the inline <style id="obsidian-editorial-atelier"> block.
+   Does NOT break any existing tab layout (#tab-graph, #tab-models, #tab-xray,
+   #tab-linelab, #tab-manuscript, #tab-atlas, #tab-dialectic).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS & 3 CURATED THEMES
+   -------------------------------------------------------------------------- */
+:root,
+html[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --reader-font-scale: 1;
+  --reader-measure: 68ch;
+  --reader-line-height: 1.78;
+
+  /* Obsidian Palette (default) */
+  --bg-canvas: #09090b;
+  --bg-panel: #111115;
+  --bg-panel-glass: rgba(20, 20, 25, 0.78);
+  --bg-panel-elevated: rgba(24, 24, 30, 0.88);
+  --bg-card: rgba(20, 20, 25, 0.82);
+  --bg-card-hover: rgba(28, 27, 34, 0.94);
+  --bg-card-active: rgba(34, 31, 38, 0.98);
+  --bg-input: rgba(12, 12, 15, 0.88);
+  --bg-tabs-track: rgba(9, 9, 11, 0.72);
+  --bg-backdrop: rgba(4, 4, 7, 0.76);
+  --bg-elev: var(--bg-panel-elevated);
+  --bg-void: var(--bg-input);
+
+  /* Specular Borders */
+  --border-hairline: rgba(212, 175, 106, 0.12);
+  --border-subtle: rgba(212, 175, 106, 0.16);
+  --border-strong: rgba(212, 175, 106, 0.34);
+  --border-specular: rgba(255, 248, 232, 0.12);
+
+  /* Ink Hierarchy */
+  --ink-primary: #f5f1e8;
+  --ink-prose: #e9e3d5;
+  --ink-secondary: #a8a29e;
+  --ink-muted: #706b65;
+  --ink-on-accent: #09090b;
+
+  /* Accents */
+  --accent-gold: #d4af6a;
+  --accent-gold-bright: #e8c987;
+  --accent-gold-dim: rgba(212, 175, 106, 0.14);
+  --accent-gold-glow: rgba(212, 175, 106, 0.28);
+  --accent-ember: #e07a5f;
+  --accent-ember-dim: rgba(224, 122, 95, 0.14);
+  --accent-cyan: #67c5e8;
+  --accent-cyan-dim: rgba(103, 197, 232, 0.13);
+  --accent-rose: #e07a5f;
+  --accent-rose-dim: rgba(224, 122, 95, 0.14);
+  --accent-mint: #52c79a;
+  --accent-mint-dim: rgba(82, 199, 154, 0.13);
+  --accent-violet: #b197fc;
+  --accent-violet-dim: rgba(177, 151, 252, 0.13);
+
+  /* Ambient Glows */
+  --glow-1: rgba(212, 175, 106, 0.085);
+  --glow-2: rgba(224, 122, 95, 0.05);
+  --glow-3: rgba(120, 100, 70, 0.04);
+
+  /* Elevation & Shadows */
+  --shadow-topbar: 0 10px 32px rgba(0, 0, 0, 0.44);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 248, 232, 0.04);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(212, 175, 106, 0.26), 0 0 28px rgba(212, 175, 106, 0.09);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 106, 0.22);
+  --shadow-dock: 0 18px 50px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 248, 232, 0.08);
+  --scrollbar-thumb: rgba(212, 175, 106, 0.22);
+  --scrollbar-thumb-hover: rgba(212, 175, 106, 0.42);
+
+  /* Module Token Sync (Para X-Ray & Line Lab) */
+  --pxr-bg: var(--bg-canvas);
+  --pxr-surface: var(--bg-panel);
+  --pxr-surface-2: var(--bg-card-hover);
+  --pxr-border: var(--border-subtle);
+  --pxr-text: var(--ink-primary);
+  --pxr-muted: var(--ink-secondary);
+  --pxr-gold: var(--accent-gold);
+  --pxr-accent: var(--accent-cyan);
+  --pxr-danger: var(--accent-rose);
+  --pxr-ok: var(--accent-mint);
+
+  --ll-bg: var(--bg-input);
+  --ll-surface: var(--bg-panel);
+  --ll-surface-2: var(--bg-card);
+  --ll-border: var(--border-subtle);
+  --ll-text: var(--ink-primary);
+  --ll-muted: var(--ink-secondary);
+  --ll-accent: var(--accent-gold);
+  --ll-danger: var(--accent-rose);
+  --ll-ok: var(--accent-mint);
+
+  /* Locked Z-Index Hierarchy */
+  --z-topbar: 100;
+  --z-progress: 150;
+  --z-selection-pill: 900;
+  --z-tts-dock: 950;
+  --z-popover: 980;
+  --z-zen-exit: 990;
+  --z-modal: 1100;
+  --z-toast: 1200;
+
+  /* Metrics & Motion */
+  --topbar-h: 58px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Parchment Theme — Warm Archival Book Paper */
+html[data-theme="parchment"] {
+  color-scheme: light;
+
+  --bg-canvas: #f6f1e7;
+  --bg-panel: #ede5d5;
+  --bg-panel-glass: rgba(246, 241, 231, 0.84);
+  --bg-panel-elevated: rgba(250, 246, 238, 0.94);
+  --bg-card: #ede5d5;
+  --bg-card-hover: #e6dcc8;
+  --bg-card-active: #dfd3bc;
+  --bg-input: #faf6ee;
+  --bg-tabs-track: rgba(226, 217, 199, 0.72);
+  --bg-backdrop: rgba(28, 25, 23, 0.46);
+
+  --border-hairline: rgba(154, 107, 47, 0.16);
+  --border-subtle: rgba(154, 107, 47, 0.24);
+  --border-strong: rgba(154, 107, 47, 0.45);
+  --border-specular: rgba(255, 255, 255, 0.65);
+
+  --ink-primary: #1c1917;
+  --ink-prose: #211d18;
+  --ink-secondary: #4a4239;
+  --ink-muted: #655c52;
+  --ink-on-accent: #faf6ee;
+
+  --accent-gold: #8a5c22;
+  --accent-gold-bright: #a8712b;
+  --accent-gold-dim: rgba(154, 107, 47, 0.12);
+  --accent-gold-glow: rgba(154, 107, 47, 0.24);
+  --accent-ember: #b4533c;
+  --accent-ember-dim: rgba(180, 83, 60, 0.11);
+  --accent-cyan: #1e6b8a;
+  --accent-cyan-dim: rgba(30, 107, 138, 0.11);
+  --accent-rose: #a8424d;
+  --accent-rose-dim: rgba(168, 66, 77, 0.11);
+  --accent-mint: #246e52;
+  --accent-mint-dim: rgba(36, 110, 82, 0.11);
+  --accent-violet: #5e4b8b;
+  --accent-violet-dim: rgba(94, 75, 139, 0.11);
+
+  --glow-1: rgba(154, 107, 47, 0.08);
+  --glow-2: rgba(180, 83, 60, 0.045);
+  --glow-3: rgba(255, 252, 244, 0.55);
+
+  --shadow-topbar: 0 6px 24px rgba(28, 25, 23, 0.08);
+  --shadow-card: 0 2px 12px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shadow-card-hover: 0 10px 26px rgba(28, 25, 23, 0.11), 0 0 0 1px rgba(154, 107, 47, 0.34);
+  --shadow-modal: 0 24px 64px rgba(28, 25, 23, 0.22), 0 0 0 1px rgba(154, 107, 47, 0.28);
+  --shadow-dock: 0 14px 42px rgba(28, 25, 23, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --scrollbar-thumb: rgba(154, 107, 47, 0.28);
+  --scrollbar-thumb-hover: rgba(154, 107, 47, 0.48);
+}
+
+/* Midnight Theme — Deep Indigo-Slate, Amber-Gold & Cyan */
+html[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --bg-canvas: #060b14;
+  --bg-panel: #0c1424;
+  --bg-panel-glass: rgba(12, 20, 36, 0.78);
+  --bg-panel-elevated: rgba(15, 24, 44, 0.90);
+  --bg-card: rgba(13, 21, 38, 0.84);
+  --bg-card-hover: rgba(19, 30, 52, 0.94);
+  --bg-card-active: rgba(24, 38, 64, 0.98);
+  --bg-input: rgba(7, 12, 22, 0.90);
+  --bg-tabs-track: rgba(6, 11, 20, 0.78);
+  --bg-backdrop: rgba(3, 6, 12, 0.78);
+
+  --border-hairline: rgba(56, 189, 248, 0.12);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(245, 158, 11, 0.36);
+  --border-specular: rgba(226, 232, 240, 0.12);
+
+  --ink-primary: #e2e8f0;
+  --ink-prose: #dbe4f0;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --ink-on-accent: #060b14;
+
+  --accent-gold: #f59e0b;
+  --accent-gold-bright: #fbbf24;
+  --accent-gold-dim: rgba(245, 158, 11, 0.14);
+  --accent-gold-glow: rgba(245, 158, 11, 0.30);
+  --accent-ember: #f97316;
+  --accent-ember-dim: rgba(249, 115, 22, 0.14);
+  --accent-cyan: #38bdf8;
+  --accent-cyan-dim: rgba(56, 189, 248, 0.14);
+  --accent-rose: #fb7185;
+  --accent-rose-dim: rgba(251, 113, 133, 0.14);
+  --accent-mint: #34d399;
+  --accent-mint-dim: rgba(52, 211, 153, 0.14);
+  --accent-violet: #a78bfa;
+  --accent-violet-dim: rgba(167, 139, 250, 0.14);
+
+  --glow-1: rgba(56, 189, 248, 0.085);
+  --glow-2: rgba(245, 158, 11, 0.06);
+  --glow-3: rgba(30, 58, 138, 0.09);
+
+  --shadow-topbar: 0 10px 32px rgba(2, 6, 14, 0.56);
+  --shadow-card: 0 4px 18px rgba(2, 6, 14, 0.36), inset 0 1px 0 rgba(226, 232, 240, 0.05);
+  --shadow-card-hover: 0 14px 36px rgba(2, 6, 14, 0.52), 0 0 0 1px rgba(56, 189, 248, 0.32), 0 0 28px rgba(56, 189, 248, 0.10);
+  --shadow-modal: 0 28px 80px rgba(2, 6, 14, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.24);
+  --shadow-dock: 0 18px 50px rgba(2, 6, 14, 0.68), inset 0 1px 0 rgba(226, 232, 240, 0.08);
+  --scrollbar-thumb: rgba(56, 189, 248, 0.26);
+  --scrollbar-thumb-hover: rgba(245, 158, 11, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE TYPOGRAPHY, AMBIENT GLOW & CUSTOM SCROLLBARS
+   -------------------------------------------------------------------------- */
+html {
+  background: var(--bg-canvas);
+  font-optical-sizing: auto;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.56;
+  background-image:
+    radial-gradient(1250px 580px at 12% -12%, var(--glow-1), transparent 62%),
+    radial-gradient(960px 500px at 88% -8%, var(--glow-2), transparent 58%),
+    radial-gradient(1100px 620px at 50% 108%, var(--glow-3), transparent 65%);
+  background-attachment: fixed;
+  transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out);
+}
+
+/* Subtle selection styling */
+::selection {
+  background: var(--accent-gold-dim);
+  color: var(--ink-primary);
+}
+
+/* Refined scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Display & Editorial Headings */
+h1, h2, .atelier-display-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Manuscript Reader Typography & Dynamic Scale */
+#tab-manuscript {
+  --ms-font-size: calc(18px * clamp(0.85, var(--reader-font-scale), 1.35));
+}
+
+#tab-manuscript .ms-prose,
+#tab-manuscript .ms-para-body,
+#tab-manuscript .manuscript-body,
+#tab-manuscript article p,
+#manuscript-host p {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: calc(1.08rem * var(--reader-font-scale));
+  line-height: var(--reader-line-height);
+  max-width: var(--reader-measure);
+  color: var(--ink-prose);
+  letter-spacing: 0.004em;
+  text-rendering: optimizeLegibility;
+}
+
+#tab-manuscript h1,
+#tab-manuscript h2,
+#tab-manuscript h3,
+#manuscript-host h1,
+#manuscript-host h2,
+#manuscript-host h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+/* Generous reading scale support for X-Ray & Line Lab excerpts */
+#tab-xray p,
+#tab-linelab blockquote,
+#tab-dialectic p {
+  font-family: var(--font-serif);
+  font-size: calc(1.01rem * clamp(0.88, var(--reader-font-scale), 1.25));
+  line-height: 1.72;
+}
+
+/* --------------------------------------------------------------------------
+   3. READING PROGRESS RAIL (2px Top Edge)
+   -------------------------------------------------------------------------- */
+#atelier-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 150 !important;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-ember) 0%, var(--accent-gold) 65%, var(--accent-gold-bright) 100%);
+  box-shadow: 0 0 10px var(--accent-gold-glow);
+  pointer-events: none;
+  transition: width 120ms linear, opacity 240ms var(--ease-out);
+  will-change: width;
+}
+
+/* --------------------------------------------------------------------------
+   4. FROSTED GLASS TOPBAR, TABS & SLIDING GOLD INDICATOR
+   -------------------------------------------------------------------------- */
+.atelier-topbar {
+  z-index: 100 !important;
+  height: var(--topbar-h);
+  max-width: 100vw;
+  overflow: hidden;
+  padding: 0 20px;
+  background: var(--bg-panel-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-topbar);
+  transition:
+    background-color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    opacity 280ms var(--ease-out);
+}
+
+.atelier-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--accent-gold-dim), var(--bg-panel));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 20px var(--accent-gold-dim), inset 0 1px 0 var(--border-specular);
+  transition: transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-out);
+}
+
+.atelier-brand:hover .atelier-brand-mark {
+  transform: rotate(6deg) scale(1.04);
+  box-shadow: 0 0 26px var(--accent-gold-glow);
+}
+
+.atelier-brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.atelier-brand-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  border: 1px solid var(--border-strong);
+}
+
+.atelier-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: fit-content;
+  gap: 2px;
+  padding: 3px 10px;
+  border-radius: 11px;
+  background: var(--bg-tabs-track);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+.atelier-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.atelier-tab-btn {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.atelier-tab-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(212, 175, 106, 0.06);
+}
+
+.atelier-tab-btn.is-active {
+  color: var(--ink-primary);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--border-specular);
+}
+
+.atelier-tab-btn.is-active .tab-idx {
+  color: var(--accent-gold);
+}
+
+/* Sliding Gold Indicator under active tab (positioned via JS) */
+.atelier-tab-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  z-index: 3;
+  height: 2px;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent 0%, var(--accent-gold) 20%, var(--accent-gold-bright) 50%, var(--accent-gold) 80%, transparent 100%);
+  box-shadow: 0 0 10px var(--accent-gold-glow);
+  pointer-events: none;
+  transition:
+    transform 300ms var(--ease-out),
+    width 300ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+/* Legacy search trigger polish */
+.cmd-trigger {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  border-radius: 9px;
+  height: 32px;
+  padding: 0 11px;
+  box-shadow: inset 0 1px 0 var(--border-specular);
+  transition: all 180ms var(--ease-out);
+}
+.cmd-trigger:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 16px var(--accent-gold-dim);
+}
+.cmd-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+/* --------------------------------------------------------------------------
+   5. TOPBAR UTILITY CLUSTER & ZEN MODE
+   -------------------------------------------------------------------------- */
+.atelier-util-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.atelier-util-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 var(--border-specular);
+  transition:
+    color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.atelier-util-btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), 0 0 12px var(--accent-gold-dim);
+}
+
+.atelier-util-btn:active {
+  transform: translateY(0);
+}
+
+.atelier-util-btn.is-active {
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 16px var(--accent-gold-dim);
+}
+
+/* Zen Reading Mode */
+body.atelier-zen-mode .atelier-topbar {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+body.atelier-zen-mode .atelier-workspace {
+  padding-top: 24px;
+}
+
+body.atelier-zen-mode .atelier-tab.is-active {
+  max-width: 920px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 56px);
+  padding-right: clamp(20px, 5vw, 56px);
+  min-height: 100vh;
+}
+
+body.atelier-zen-mode #tab-graph.atelier-tab.is-active {
+  max-width: 100%;
+  padding: 0;
+  height: 100vh;
+}
+
+#atelier-zen-exit {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 990 !important;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-dock);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+#atelier-zen-exit:hover {
+  transform: translateY(-1px);
+  background: var(--accent-gold-dim);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), 0 0 18px var(--accent-gold-glow);
+}
+
+body.atelier-zen-mode #atelier-zen-exit {
+  display: inline-flex;
+  animation: atelierFadeInDown 240ms var(--ease-out) both;
+}
+
+/* --------------------------------------------------------------------------
+   6. TAB TRANSITIONS, SPECULAR CARDS & STAGGERED REVEALS
+   -------------------------------------------------------------------------- */
+.atelier-tab {
+  display: none;
+  min-height: calc(100vh - var(--topbar-h));
+  width: 100%;
+  padding: 20px 24px 36px;
+}
+
+.atelier-tab.is-active {
+  display: block;
+  padding-bottom: 180px;
+  animation: atelierTabEnter 340ms var(--ease-out) both;
+}
+
+#tab-graph.atelier-tab {
+  padding: 0;
+  height: calc(100vh - var(--topbar-h));
+  min-height: 560px;
+}
+
+@keyframes atelierTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes atelierFadeInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Specular Card Hover Lift & Gold Rim Glow */
+.atelier-card,
+.model-card,
+.xray-card,
+.line-card,
+.dossier-card,
+.dialectic-card,
+.atlas-card,
+.mm-card,
+.ll-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
+    background-color 220ms var(--ease-out);
+  will-change: transform;
+}
+
+.atelier-card:hover,
+.model-card:hover,
+.xray-card:hover,
+.line-card:hover,
+.dossier-card:hover,
+.dialectic-card:hover,
+.atlas-card:hover,
+.mm-card:hover,
+.ll-card:hover {
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Staggered Card Reveals */
+.atelier-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.atelier-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.atelier-reveal:nth-child(2) { transition-delay: 45ms; }
+.atelier-reveal:nth-child(3) { transition-delay: 90ms; }
+.atelier-reveal:nth-child(4) { transition-delay: 135ms; }
+.atelier-reveal:nth-child(5) { transition-delay: 180ms; }
+.atelier-reveal:nth-child(6) { transition-delay: 225ms; }
+.atelier-reveal:nth-child(n+7) { transition-delay: 260ms; }
+
+/* Semantic pills & mono IDs adapted for all 3 themes */
+.mono-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  background: var(--accent-gold-dim);
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.semantic-pill.is-gold {
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  border-color: var(--border-strong);
+}
+
+.semantic-pill.is-mint {
+  color: var(--accent-mint);
+  background: var(--accent-mint-dim);
+  border-color: rgba(82, 199, 154, 0.34);
+}
+
+/* --------------------------------------------------------------------------
+   7. TTS AUDIO STUDIO FLOATING DOCK (#atelier-tts-dock)
+   -------------------------------------------------------------------------- */
+#atelier-tts-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 950 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  width: min(760px, calc(100vw - 28px));
+  padding: 10px 14px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dock);
+  color: var(--ink-primary);
+  transform: translate(-50%, 140%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 340ms var(--ease-out),
+    opacity 260ms var(--ease-out),
+    width 280ms var(--ease-out),
+    padding 240ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+#atelier-tts-dock.is-open {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#atelier-tts-dock.is-playing {
+  box-shadow: var(--shadow-dock), 0 0 0 1px var(--border-strong), 0 0 32px var(--accent-gold-dim);
+}
+
+#atelier-tts-dock.is-minimized {
+  width: auto;
+  min-width: 190px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  gap: 8px;
+}
+
+#atelier-tts-dock.is-minimized .tts-hide-min,
+#atelier-tts-dock.is-minimized .tts-scrubber,
+#atelier-tts-dock.is-minimized .tts-caption-line {
+  display: none;
+}
+
+/* Live Caption Ticker inside TTS Dock */
+.tts-caption-line {
+  flex: 1 0 100%;
+  order: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-prose);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.005em;
+  transition: opacity 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.tts-caption-line:empty {
+  display: none;
+}
+
+#atelier-tts-dock.is-playing .tts-caption-line {
+  border-color: var(--border-strong);
+  box-shadow: inset 2px 0 0 var(--accent-gold);
+}
+
+/* 5-Bar Equalizer */
+.tts-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  height: 18px;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.tts-eq-bars span {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  opacity: 0.45;
+  transform-origin: bottom center;
+  transition: height 180ms ease, opacity 180ms ease;
+}
+
+#atelier-tts-dock.is-playing .tts-eq-bars span {
+  opacity: 1;
+  animation: atelierEqPulse 920ms ease-in-out infinite;
+}
+
+#atelier-tts-dock.is-playing .tts-eq-bars span:nth-child(1) { animation-delay: 0ms; animation-duration: 780ms; }
+#atelier-tts-dock.is-playing .tts-eq-bars span:nth-child(2) { animation-delay: 140ms; animation-duration: 940ms; }
+#atelier-tts-dock.is-playing .tts-eq-bars span:nth-child(3) { animation-delay: 280ms; animation-duration: 690ms; }
+#atelier-tts-dock.is-playing .tts-eq-bars span:nth-child(4) { animation-delay: 110ms; animation-duration: 860ms; }
+#atelier-tts-dock.is-playing .tts-eq-bars span:nth-child(5) { animation-delay: 320ms; animation-duration: 740ms; }
+
+@keyframes atelierEqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+
+/* TTS Buttons */
+.tts-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 150ms var(--ease-out);
+}
+
+.tts-btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.tts-btn:active {
+  transform: scale(0.96);
+}
+
+.tts-play-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-gold-bright);
+  background: linear-gradient(145deg, var(--accent-gold-bright), var(--accent-gold));
+  color: var(--ink-on-accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px var(--accent-gold-glow);
+  transition: transform 180ms var(--ease-spring), box-shadow 180ms var(--ease-out), filter 180ms var(--ease-out);
+}
+
+.tts-play-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 22px var(--accent-gold-glow);
+}
+
+.tts-play-btn:active {
+  transform: scale(0.95);
+}
+
+/* TTS Scrubber */
+.tts-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 90px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+.tts-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 10px var(--accent-gold-glow);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-spring);
+}
+
+.tts-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.tts-scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 10px var(--accent-gold-glow);
+  cursor: pointer;
+}
+
+/* Voice Settings Popover */
+.tts-voice-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 12px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink-primary);
+  z-index: 980 !important;
+  transform-origin: bottom right;
+  animation: atelierTabEnter 200ms var(--ease-out) both;
+}
+
+.tts-voice-popover select,
+.tts-voice-popover input[type="range"] {
+  width: 100%;
+  margin-top: 4px;
+  accent-color: var(--accent-gold);
+}
+
+.tts-voice-popover select {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+/* Active Speaking Highlight (warm gold pulse) */
+.tts-speaking-active {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--accent-gold-dim) 0%, rgba(212, 175, 106, 0.05) 100%) !important;
+  box-shadow: -3px 0 0 var(--accent-gold), 0 0 24px var(--accent-gold-dim);
+  outline: 1px solid var(--border-strong);
+  outline-offset: 2px;
+  animation: atelierSpeakingPulse 2.4s ease-in-out infinite;
+  transition: background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+@keyframes atelierSpeakingPulse {
+  0%, 100% { box-shadow: -3px 0 0 var(--accent-gold), 0 0 14px var(--accent-gold-dim); }
+  50% { box-shadow: -3px 0 0 var(--accent-gold-bright), 0 0 28px var(--accent-gold-glow); }
+}
+
+/* Inline Card / Paragraph Listen Trigger */
+.tts-inline-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.72;
+  vertical-align: middle;
+  transition: all 160ms var(--ease-out);
+}
+
+.tts-inline-btn:hover {
+  opacity: 1;
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  border-color: var(--border-strong);
+  transform: scale(1.06);
+}
+
+/* Floating Selection Pill ("Listen to selection") */
+#atelier-selection-tts-pill {
+  position: fixed;
+  z-index: 900 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: var(--accent-gold);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-dock), 0 0 20px var(--accent-gold-dim);
+  transform: translate(-50%, -100%);
+  animation: atelierTabEnter 160ms var(--ease-out) both;
+}
+
+#atelier-selection-tts-pill:hover {
+  background: var(--accent-gold-dim);
+  color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   8. COMMAND PALETTE (⌘K) — v3.1 & Legacy Sync
+   -------------------------------------------------------------------------- */
+#atelier-cmdk-backdrop,
+.command-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100 !important;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(11vh, 92px) 16px 24px;
+  background: var(--bg-backdrop);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+#atelier-cmdk-backdrop.is-open,
+.command-backdrop.is-open {
+  display: flex;
+  animation: atelierBackdropIn 180ms var(--ease-out) both;
+}
+
+@keyframes atelierBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#atelier-cmdk-modal,
+.command-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: min(74vh, 580px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  animation: atelierModalIn 220ms var(--ease-out) both;
+}
+
+@keyframes atelierModalIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#atelier-cmdk-input {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 15px 18px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+#atelier-cmdk-input::placeholder {
+  color: var(--ink-muted);
+}
+
+#atelier-cmdk-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmdk-item,
+.command-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--ink-prose);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.cmdk-item:hover,
+.cmdk-item.is-selected,
+.command-item:hover,
+.command-item.is-selected {
+  background: var(--accent-gold-dim);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.cmdk-badge {
+  flex-shrink: 0;
+  min-width: 64px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2.5px 7px;
+  border-radius: var(--radius-pill);
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ⌘K Category Filter Pills */
+.cmdk-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-tabs-track);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.cmdk-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cmdk-filter-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+.cmdk-filter-pill:hover {
+  color: var(--ink-primary);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.cmdk-filter-pill.is-active {
+  color: var(--ink-on-accent);
+  background: linear-gradient(135deg, var(--accent-gold-bright), var(--accent-gold));
+  border-color: var(--accent-gold);
+  box-shadow: 0 2px 12px var(--accent-gold-glow);
+}
+
+/* --------------------------------------------------------------------------
+   9. TOAST STACK & KEYBOARD SHORTCUTS MODAL
+   -------------------------------------------------------------------------- */
+#atelier-toast-stack,
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 1200 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.ds-toast {
+  z-index: 1200 !important;
+  background: var(--bg-panel-elevated) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-dock) !important;
+}
+
+.atelier-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-elevated);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-gold);
+  color: var(--ink-prose);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-dock);
+  animation: atelierToastIn 260ms var(--ease-out) both;
+}
+
+.atelier-toast.is-mint { border-left-color: var(--accent-mint); }
+.atelier-toast.is-cyan { border-left-color: var(--accent-cyan); }
+.atelier-toast.is-ember { border-left-color: var(--accent-ember); }
+
+@keyframes atelierToastIn {
+  from { opacity: 0; transform: translateX(18px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+#atelier-shortcuts-modal,
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100 !important;
+  background: var(--bg-backdrop) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#atelier-shortcuts-modal {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#atelier-shortcuts-modal.is-open {
+  display: flex;
+  animation: atelierBackdropIn 180ms var(--ease-out) both;
+}
+
+#atelier-shortcuts-modal .shortcuts-card,
+#atelier-shortcuts-modal > div {
+  width: min(560px, 100%);
+  max-height: min(82vh, 640px);
+  overflow-y: auto;
+  padding: 22px 24px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-panel-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink-primary);
+  animation: atelierModalIn 220ms var(--ease-out) both;
+}
+
+/* --------------------------------------------------------------------------
+   10. FOCUS-VISIBLE GOLD OUTLINES, RESPONSIVE & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+:is(button, a, input, select, textarea, [tabindex], .atelier-tab-btn, .cmdk-filter-pill, .tts-btn, .tts-play-btn, .tts-inline-btn):focus-visible {
+  outline: 2px solid var(--accent-gold) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-gold-dim);
+}
+
+@media (max-width: 1440px) {
+  .atelier-topbar { padding: 0 14px; gap: 10px; }
+  .atelier-tab-btn { padding: 6px 9px; font-size: 11.5px; gap: 5px; }
+  .atelier-util-btn { padding: 0 8px; }
+}
+
+@media (max-width: 1200px) {
+  .atelier-brand-badge { display: none; }
+  .atelier-tab-btn { padding: 5px 8px; font-size: 11px; }
+  .atelier-tab-btn .tab-idx { display: none; }
+  .atelier-util-cluster { gap: 4px; }
+}
+
+@media (max-width: 1120px) {
+  .atelier-brand-name { display: none; }
+  .atelier-topbar { padding: 0 10px; gap: 8px; }
+  .atelier-util-btn .util-label { display: none; }
+  .atelier-util-btn { min-width: 30px; height: 30px; padding: 0 7px; }
+  .cmd-trigger .cmd-label { display: none; }
+}
+
+@media (max-width: 720px) {
+  .atelier-tab { padding: 14px 12px 180px; }
+  #atelier-tts-dock {
+    width: calc(100vw - 16px);
+    bottom: 10px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. THEME CONTRAST PERFECTION (PARCHMENT & MIDNIGHT)
+   Overrides hardcoded dark/light colors injected by module JS stylesheets.
+   -------------------------------------------------------------------------- */
+html[data-theme="parchment"],
+html[data-theme="midnight"] {
+  --bg-elev: var(--bg-panel-elevated);
+  --bg-void: var(--bg-input);
+  --pxr-bg: var(--bg-canvas);
+  --pxr-surface: var(--bg-panel);
+  --pxr-surface-2: var(--bg-card-hover);
+  --pxr-border: var(--border-subtle);
+  --pxr-text: var(--ink-primary);
+  --pxr-muted: var(--ink-secondary);
+  --pxr-gold: var(--accent-gold);
+  --pxr-accent: var(--accent-cyan);
+  --pxr-danger: var(--accent-rose);
+  --pxr-ok: var(--accent-mint);
+  --ll-bg: var(--bg-input);
+  --ll-surface: var(--bg-panel);
+  --ll-surface-2: var(--bg-card);
+  --ll-border: var(--border-subtle);
+  --ll-text: var(--ink-primary);
+  --ll-muted: var(--ink-secondary);
+  --ll-accent: var(--accent-gold);
+  --ll-danger: var(--accent-rose);
+  --ll-ok: var(--accent-mint);
+}
+
+/* Core module cards & prose stages */
+html[data-theme="parchment"] :is(.ds-card, .mm-card, .mr-para, .pxr-prose-stage, .ll-row),
+html[data-theme="midnight"] :is(.ds-card, .mm-card, .mr-para, .pxr-prose-stage, .ll-row) {
+  color: var(--ink-prose);
+}
+
+html[data-theme="parchment"] .ds-card,
+html[data-theme="midnight"] .ds-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+html[data-theme="parchment"] .ds-body-text,
+html[data-theme="midnight"] .ds-body-text {
+  color: var(--ink-prose) !important;
+}
+
+html[data-theme="parchment"] .ds-box,
+html[data-theme="midnight"] .ds-box {
+  background: var(--bg-panel-elevated) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--ink-prose) !important;
+}
+
+html[data-theme="parchment"] .ds-bar-wrap,
+html[data-theme="midnight"] .ds-bar-wrap {
+  background: var(--border-hairline) !important;
+}
+
+html[data-theme="parchment"] .mr-para:hover {
+  background: rgba(138, 92, 34, 0.08) !important;
+}
+
+html[data-theme="midnight"] .mr-para:hover {
+  background: rgba(56, 189, 248, 0.07) !important;
+}
+
+html[data-theme="parchment"] .mr-para.is-heading,
+html[data-theme="midnight"] .mr-para.is-heading {
+  color: var(--ink-primary) !important;
+}
+
+html[data-theme="parchment"] .mm-card.active {
+  background: linear-gradient(135deg, var(--accent-mint-dim), var(--bg-card-active)) !important;
+  border-color: var(--accent-mint) !important;
+  color: var(--ink-primary) !important;
+}
+
+html[data-theme="midnight"] .mm-card.active {
+  background: linear-gradient(135deg, var(--accent-mint-dim), var(--bg-card-active)) !important;
+  border-color: var(--accent-mint) !important;
+}
+
+html[data-theme="parchment"] .pxr-prose-stage,
+html[data-theme="midnight"] .pxr-prose-stage {
+  color: var(--ink-prose) !important;
+  background: transparent;
+}
+
+html[data-theme="parchment"] .pxr-line:hover {
+  background: rgba(138, 92, 34, 0.11) !important;
+}
+
+html[data-theme="parchment"] .ll-row,
+html[data-theme="midnight"] .ll-row {
+  border-color: var(--border-hairline);
+}
+
+/* Inputs, Selects, Textareas & Popovers across themes */
+html[data-theme="parchment"] :is(input, select, textarea, .ds-input, .ds-select, .ds-textarea, .pxr-input, .pxr-select, .pxr-textarea, .ll-search, .ll-select),
+html[data-theme="midnight"] :is(input, select, textarea, .ds-input, .ds-select, .ds-textarea, .pxr-input, .pxr-select, .pxr-textarea, .ll-search, .ll-select) {
+  background-color: var(--bg-input) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+html[data-theme="parchment"] :is(input, textarea)::placeholder,
+html[data-theme="midnight"] :is(input, textarea)::placeholder {
+  color: var(--ink-muted) !important;
+}
+
+html[data-theme="parchment"] :is(.tts-voice-popover, .ds-modal, .command-modal, #atelier-cmdk-modal),
+html[data-theme="midnight"] :is(.tts-voice-popover, .ds-modal, .command-modal, #atelier-cmdk-modal) {
+  background: var(--bg-panel-elevated) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+html[data-theme="parchment"] .atelier-tab-btn.is-active {
+  background: var(--bg-panel-elevated);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .atelier-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

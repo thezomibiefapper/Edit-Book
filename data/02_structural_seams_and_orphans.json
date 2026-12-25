@@ -1,0 +1,489 @@
+{
+  "manuscript": "ANTI-PHILOSOPHY_Full_Manuscript_v27.docx",
+  "source_files": [
+    "/working_dir/c_926c73ff158aedb3/artifacts/file_generation/ttl=63d/intermediate/book_graph/wave2/book_graph.json",
+    "/working_dir/c_926c73ff158aedb3/artifacts/file_generation/ttl=63d/intermediate/book_graph/wave2/cross_book_audit.json"
+  ],
+  "summary_counts": {
+    "seams_analyzed": 4,
+    "orphan_candidates_total": 32,
+    "orphan_classifications": {
+      "KEEP_VOICE": 11,
+      "WIRE_EDGE": 18,
+      "TRIM_CANDIDATE": 3
+    }
+  },
+  "structural_seams": [
+    {
+      "seam_id": "SEAM_A",
+      "title": "Chapter 7 skippability claim vs. Chapter 8 and Chapter 14 dependencies",
+      "source_pids": [
+        "P0685-6af7a9"
+      ],
+      "target_pids": [
+        "P0781-d1c289",
+        "P0824-9914cd",
+        "P0831-53adba",
+        "P0832-4c6b3f",
+        "P1127-a6b53c",
+        "P1141-0f5718",
+        "P1147-263faa",
+        "P1149-a76944"
+      ],
+      "diagnosis": "P0685-6af7a9 gives a sincere content warning and claims 'nothing I say later in this book depends on reading this chapter.' That is factually false across both CH08 (6 cross-chapter edges: TMT in P0781-d1c289 -> P0745-fc3962, Existential Nihilism in P0824-9914cd/P0831-53adba -> P0694-d97eac, Cosmic Pessimism in P0831-53adba -> P0707-a9a105, Active Nihilism in P0832-4c6b3f -> P0697-9601af) and CH14 (4 cross-chapter edges to Philipp Mainlander P0718-ec16ce and entropy P0722-3d3850, plus P1127-a6b53c explicitly saying 'We already walked through his toolkit back in Chapter 7' for Nagarjuna).",
+      "options": [
+        {
+          "option_id": "SEAM_A_OPT1",
+          "label": "Recommended: Honest skip line in P0685-6af7a9 + 1-line inline glosses at CH08/CH14 callbacks",
+          "action": "replace_text_and_add_light_gloss",
+          "edit_location": "P0685-6af7a9 (last sentence)",
+          "draft_text": "Just skip ahead if you need to. Later chapters borrow two names from here, Terror Management Theory and Mainlander, plus a quick stop at Nagarjuna, and I will spell each one out again when it comes back so you will not be lost.",
+          "secondary_gloss_note": "In P0781-d1c289, keep the parenthetical gloss on TMT ('the death-buffer we saw in the last chapter') or tweak to 'the idea that culture and status work as noise against dying'. In P1127-a6b53c, change 'We already walked through his toolkit back in Chapter 7.' to 'If you skipped Chapter 7, the short version is simple: Catuskoti knocks down fixed essence claims.'",
+          "rationale": "Preserves the protective, non-edgy content warning while eliminating the false claim and actually making Chapter 7 safely skippable."
+        },
+        {
+          "option_id": "SEAM_A_OPT2",
+          "label": "Minimal surgical swap in P0685-6af7a9 only",
+          "action": "replace_last_sentence",
+          "edit_location": "P0685-6af7a9 (last sentence)",
+          "draft_text": "Just skip ahead. You can catch the two or three ideas I pull back in later chapters without sitting through the heavy stuff here.",
+          "rationale": "Single-line fix with zero ripple edits to CH08 or CH14, though it slightly under-explains Mainlander for readers who truly skip CH07."
+        }
+      ],
+      "recommended_option": "SEAM_A_OPT1"
+    },
+    {
+      "seam_id": "SEAM_B",
+      "title": "Parfit/Nagel realist defense placed after Ch 6 synthesis",
+      "source_pids": [
+        "P0675-1c36cf",
+        "P0676-a915d1"
+      ],
+      "target_pids": [
+        "P0673-60db03",
+        "P0674-e366c8",
+        "P0677-d15422",
+        "P0640-652001"
+      ],
+      "diagnosis": "Inside 'Clearing the Smoke' (P0672-6d76c4), Prabhat delivers his Two-Track Moral Talk synthesis at P0673-60db03 and P0674-e366c8 BEFORE facing his toughest secular realist objection (Parfit and Nagel's red-hot iron test at P0675-1c36cf and punchline P0676-a915d1), then returns to synthesis in P0677-d15422. Structurally, knocking down the strongest opponent AFTER already declaring victory makes P0675 feel like an afterthought.",
+      "options": [
+        {
+          "option_id": "SEAM_B_OPT1",
+          "label": "Recommended: Reorder P0675-P0676 directly before P0673 synthesis with a 1-sentence pivot",
+          "action": "reorder_and_bridge",
+          "edit_location": "Move P0675-1c36cf + P0676-a915d1 immediately after P0672-6d76c4 heading, before P0673-60db03",
+          "draft_text": "With religious strawmen out of the way, one tough secular defense is still standing. [Keep P0675-1c36cf body starting at 'Secular Moral Non-Naturalists like Derek Parfit...' through P0676-a915d1.] Now the smoke is actually clear, so here is what I keep.",
+          "rationale": "Lets the chapter clear its final boss BEFORE landing the Two-Track Moral Talk synthesis, giving P0673-P0674-P0677 one clean uninterrupted closing arc."
+        },
+        {
+          "option_id": "SEAM_B_OPT2",
+          "label": "Keep order as-is and tighten P0675-1c36cf opening as a deliberate post-synthesis stress test",
+          "action": "replace_opening_sentence",
+          "edit_location": "P0675-1c36cf (first sentence)",
+          "draft_text": "Wait. Before I sign off on that setup, let me try to break it with the strongest secular objection I know, so nobody says I only dunked on religious strawmen.",
+          "rationale": "Zero reordering required; reframes P0675 as a live self-audit attacking the synthesis just proposed, matching the book's adversarial voice."
+        }
+      ],
+      "recommended_option": "SEAM_B_OPT1"
+    },
+    {
+      "seam_id": "SEAM_C",
+      "title": "Ch 13-14 Parfit Relation R vs. Olson Animalism tension",
+      "source_pids": [
+        "P1091-f1586c",
+        "P1092-be9fae"
+      ],
+      "target_pids": [
+        "P1140-b2ecd3",
+        "P1141-0f5718",
+        "P1065-e38733",
+        "P1138-f15fd1"
+      ],
+      "diagnosis": "CH13 builds Ethical Retronomy on Parfit's Relation R psychological overlap (P1065-e38733), then breaks against clinical DID in P1091-f1586c and pivots toward Eric Olson's Animalism and Bernard Williams's Bodily Continuity. In CH14, P1141-0f5718 locks in Animalism + Empty Center + Mainlander. The tension is real and productive, but readers need one crisp sentence making explicit that Parfit is NOT erased: Animalism is the load-bearing floor (who gets stuck with the bill), while Relation R is the bargaining dial on top (how strongly you care about next week's you).",
+      "options": [
+        {
+          "option_id": "SEAM_C_OPT1",
+          "label": "Recommended: Floor-vs-dial reconciliation line at end of P1141-0f5718",
+          "action": "append_sentence",
+          "edit_location": "End of P1141-0f5718",
+          "draft_text": "That does not throw Parfit in the trash. Animalism is the floor that decides who gets stuck with the hangover and the debt, and Relation R is just the dial that predicts how likely tonight's guy is to actually care before ordering another round.",
+          "rationale": "Preserves the honest CH13->CH14 revision record while resolving the apparent contradiction into a clean two-layer architecture using Prabhat's own hangover metaphor."
+        },
+        {
+          "option_id": "SEAM_C_OPT2",
+          "label": "Early signpost inside P1092-be9fae bridging CH13 to CH14",
+          "action": "replace_text",
+          "edit_location": "P1092-be9fae",
+          "draft_text": "I won't pretend I cracked that fully here. Chapter 13 gave you the psychological dial, and next up I will build the physical floor underneath it by asking what a subject even is.",
+          "rationale": "Prevents readers finishing CH13 from feeling the framework collapsed without a plan, while keeping the deeper payoff in CH14."
+        }
+      ],
+      "recommended_option": "SEAM_C_OPT1"
+    },
+    {
+      "seam_id": "SEAM_D",
+      "title": "Other broken promises, critique-vs-defense mismatches, and cross-chapter tensions",
+      "source_pids": [
+        "P0825-f90864",
+        "P0065-2152ea",
+        "P0074-2f4642",
+        "P0882-b059e4"
+      ],
+      "target_pids": [
+        "P1034-9edb67",
+        "P1040-e2a765"
+      ],
+      "diagnosis": "Three concrete secondary seams surfaced across cross_book_audit.json and zone_structural_notes: (D1) Frankl critique mismatch: P0825-f90864 (CH08) promises 'I will critically push Frankl's ideas harder under extreme survival pressure, because I don't think every nice line there holds up as well as fans claim.' In CH12 (P1034-9edb67), Prabhat praises Frankl against hustle-bro misreadings rather than critiquing Frankl's own limits. (D2) INTRO subheading mismatch: P0074-2f4642 calls the section title 'an invitation', whereas heading P0065-2152ea reads 'The unexamined life is not worth living.' (D3) CH09 recap gap: P0882-b059e4 promises failure modes for 'these six ways of life' but only names three (Stoicism, Buddhism, Nietzsche), skipping Cioran, Bhagavad Gita, and Advaita Vedanta.",
+      "options": [
+        {
+          "option_id": "SEAM_D1_OPT1",
+          "label": "Recommended (D1 Frankl): Add a 2-sentence critique of Frankl's actual blind spot in P1034-9edb67",
+          "action": "append_to_paragraph",
+          "edit_location": "End of P1034-9edb67 (CH12)",
+          "draft_text": "Even then, I do not buy Frankl's smoothest lines whole. In real ruin, starvation, luck, and nervous-system collapse kill plenty of people who had a strong why waiting at home, so meaning raises your odds instead of acting like armor.",
+          "rationale": "Actually pays off the CH08 promise in P0825-f90864 without trashing Frankl or bloating CH12."
+        },
+        {
+          "option_id": "SEAM_D2_OPT1",
+          "label": "Recommended (D2 INTRO heading): Fix P0074-2f4642 line to match heading P0065-2152ea (or retitle heading)",
+          "action": "replace_sentence",
+          "edit_location": "P0074-2f4642 (second sentence)",
+          "draft_text": "One last thing before we start. Treat that harsh Socrates line above not as a threat, but as an invitation. What am I inviting you for?",
+          "rationale": "Resolves the stale draft mismatch while keeping the iconic 'The unexamined life is not worth living.' heading untouched."
+        },
+        {
+          "option_id": "SEAM_D3_OPT1",
+          "label": "Recommended (D3 CH09 recap): Add one fast clause completing the six failure modes in P0882-b059e4",
+          "action": "insert_sentence",
+          "edit_location": "P0882-b059e4 (after 'until our body gives out.')",
+          "draft_text": "Cioran lets you stare at the dark until you quit moving. The Gita can turn duty into obedience for bad orders. Advaita can let you shrug off a real problem as illusion.",
+          "rationale": "Makes 'any one of these six ways of life' mathematically and structurally true in 34 punchy words."
+        }
+      ],
+      "recommended_option": "SEAM_D1_OPT1 + SEAM_D2_OPT1 + SEAM_D3_OPT1"
+    }
+  ],
+  "orphan_audit_classified": [
+    {
+      "p_id": "P0498-281606",
+      "section": "CH05",
+      "role": "transition",
+      "word_count": 14,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0500-759ccc",
+      "rationale": "Explicitly tees up the next-thought introspection exercise in P0500-759ccc and should carry a sets_up edge."
+    },
+    {
+      "p_id": "P0510-94ada9",
+      "section": "CH05",
+      "role": "transition",
+      "word_count": 11,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0511-d3c2ba",
+      "rationale": "Rhetorical question pivoting directly from the four freedom senses into the taxonomy map in P0511-d3c2ba."
+    },
+    {
+      "p_id": "P0531-f207b5",
+      "section": "CH05",
+      "role": "transition",
+      "word_count": 19,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0532-404aea",
+      "rationale": "Introduces the real medical cases section starting immediately with Phineas Gage in P0532-404aea."
+    },
+    {
+      "p_id": "P0536-cb130b",
+      "section": "CH05",
+      "role": "transition",
+      "word_count": 34,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0537-c36d69",
+      "rationale": "Bridges from brain tumors to the Libet/neuroscience lab test in P0537-c36d69."
+    },
+    {
+      "p_id": "P0542-777668",
+      "section": "CH05",
+      "role": "transition",
+      "word_count": 37,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0543-68b831",
+      "rationale": "Structurally announces the four free-will escape routes beginning with quantum randomness in P0543-68b831."
+    },
+    {
+      "p_id": "P0606-793e8f",
+      "section": "CH06",
+      "role": "transition",
+      "word_count": 18,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0607-7eb6c0",
+      "rationale": "Signals the chapter pivot from secular rulebooks to the God section heading in P0607-7eb6c0."
+    },
+    {
+      "p_id": "P0650-a39954",
+      "section": "CH06",
+      "role": "framing",
+      "word_count": 32,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0651-f5972a",
+      "rationale": "Frames evolution and power as the twin explanations launched immediately by biology and game theory in P0651-f5972a."
+    },
+    {
+      "p_id": "P0702-ec2f8c",
+      "section": "CH07",
+      "role": "transition",
+      "word_count": 18,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0701-dcb52a",
+      "rationale": "Closes the Madman paragraph by explaining why the bystanders in P0701-dcb52a did not panic yet."
+    },
+    {
+      "p_id": "P0713-f92138",
+      "section": "CH07",
+      "role": "transition",
+      "word_count": 11,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0714-47509e",
+      "rationale": "Direct transition introducing Schopenhauer's two exits (art/music and asceticism) in P0714-47509e."
+    },
+    {
+      "p_id": "P0716-169e87",
+      "section": "CH07",
+      "role": "transition",
+      "word_count": 18,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0718-ec16ce",
+      "rationale": "Foreshadows Philipp Mainlander directly by pointing to the follower who thought Schopenhauer went too easy."
+    },
+    {
+      "p_id": "P0753-a68a54",
+      "section": "CH07",
+      "role": "transition",
+      "word_count": 12,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0754-1a76d5",
+      "rationale": "Direct hinge from Carvaka optimism to Makkhali Gosala's darker Ajivikas in P0754-1a76d5."
+    },
+    {
+      "p_id": "P0775-1574a7",
+      "section": "CH08",
+      "role": "transition",
+      "word_count": 13,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0776-b08505",
+      "rationale": "Directly sets up the three-bucket definition of 'meaning' in P0776-b08505."
+    },
+    {
+      "p_id": "P0786-392229",
+      "section": "CH08",
+      "role": "transition",
+      "word_count": 18,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0787-6ce2a4",
+      "rationale": "Directly tees up Jack Brehm's psychological reactance definition in P0787-6ce2a4."
+    },
+    {
+      "p_id": "P0801-9c567d",
+      "section": "CH08",
+      "role": "transition",
+      "word_count": 10,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P0802-1f166f",
+      "rationale": "Pivots straight into the Kafka's Empty Hallway section heading in P0802-1f166f."
+    },
+    {
+      "p_id": "P0843-c58e0c",
+      "section": "CH09",
+      "role": "transition",
+      "word_count": 20,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Signature anti-pedestalization pacing beat declaring no blind respect for old ideas before Chapter 9 begins testing them."
+    },
+    {
+      "p_id": "P0851-11d866",
+      "section": "CH09",
+      "role": "framing",
+      "word_count": 28,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Essential reader-safety content warning allowing readers sensitive to suicide discussion to skip ahead safely."
+    },
+    {
+      "p_id": "P0952-e7bfc1",
+      "section": "CH11",
+      "role": "callback",
+      "word_count": 34,
+      "prior_audit_verdict": "GENUINE_FILLER_CANDIDATE",
+      "classification": "TRIM_CANDIDATE",
+      "target_p_id": null,
+      "rationale": "Meta throat-clearing right after the heading 'Four People in Every Room' referring to an earlier promise not explicitly phrased in CH11."
+    },
+    {
+      "p_id": "P0965-fed43c",
+      "section": "CH11",
+      "role": "voice_tangent",
+      "word_count": 16,
+      "prior_audit_verdict": "VOICE_OR_PACING_KEEP",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Punchy 16-word biographical anchor (two years in sales curing the ruthless-operator myth) that earns trust immediately."
+    },
+    {
+      "p_id": "P0994-ed9a4c",
+      "section": "CH12",
+      "role": "framing",
+      "word_count": 2,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Standard epigraph attribution ('JOHN 12:24') paired with the opening quote in P0993-1b3678."
+    },
+    {
+      "p_id": "P0998-5fed18",
+      "section": "CH12",
+      "role": "transition",
+      "word_count": 9,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "TRIM_CANDIDATE",
+      "target_p_id": null,
+      "rationale": "Generic 9-word throat-clearing line right before the heading 'What the Pleasure Principle Misses' that adds no voice or argument."
+    },
+    {
+      "p_id": "P1019-2c206d",
+      "section": "CH12",
+      "role": "transition",
+      "word_count": 10,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P1020-4c0b63",
+      "rationale": "Explicitly introduces the three trading-derived rules beginning with Net Candlestick Accounting in P1020-4c0b63."
+    },
+    {
+      "p_id": "P1103-af35fc",
+      "section": "CH14",
+      "role": "transition",
+      "word_count": 19,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Sharp ontological epigram framing the entire Chapter 14 courtroom trial in two crisp sentences."
+    },
+    {
+      "p_id": "P1109-896b7f",
+      "section": "CH14",
+      "role": "transition",
+      "word_count": 24,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P1110-0e8921",
+      "rationale": "Introduces the three-axis courtroom charge sheet beginning with Axis One in P1110-0e8921."
+    },
+    {
+      "p_id": "P1143-a91624",
+      "section": "CH14",
+      "role": "transition",
+      "word_count": 16,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Crisp two-line rhythmic cap separating everyday stress unity from severe trauma fragmentation after the P1142 self-correction."
+    },
+    {
+      "p_id": "P1161-4dfe7a",
+      "section": "EPILOGUE",
+      "role": "transition",
+      "word_count": 14,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Signature conversational punch advising readers to skip ten-minute YouTube summaries before reading primary texts."
+    },
+    {
+      "p_id": "P1162-1cd109",
+      "section": "EPILOGUE",
+      "role": "framing",
+      "word_count": 17,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P1163-e2e81a",
+      "rationale": "Frames the primary-text reading list starting immediately with Derek Parfit's Reasons and Persons in P1163-e2e81a."
+    },
+    {
+      "p_id": "P1169-3a41b7",
+      "section": "EPILOGUE",
+      "role": "transition",
+      "word_count": 8,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "TRIM_CANDIDATE",
+      "target_p_id": null,
+      "rationale": "Redundant 8-word cue sitting between the Author's Note callback (P1168) and the actual punchy opening (P1170)."
+    },
+    {
+      "p_id": "P1171-dd28a9",
+      "section": "EPILOGUE",
+      "role": "transition",
+      "word_count": 9,
+      "prior_audit_verdict": "NECESSARY_BRIDGE",
+      "classification": "WIRE_EDGE",
+      "target_p_id": "P1172-f46791",
+      "rationale": "Announces the six-move study system immediately starting with move 1 in P1172-f46791."
+    },
+    {
+      "p_id": "P1172-f46791",
+      "section": "EPILOGUE",
+      "role": "heading",
+      "word_count": 7,
+      "prior_audit_verdict": "VOICE_OR_PACING_KEEP",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Inline subheading title for Appendix tactic 1; should be styled as Heading 3 rather than Normal in DOCX layout."
+    },
+    {
+      "p_id": "P1174-3307ef",
+      "section": "EPILOGUE",
+      "role": "heading",
+      "word_count": 7,
+      "prior_audit_verdict": "VOICE_OR_PACING_KEEP",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Inline subheading title for Appendix tactic 2; should be styled as Heading 3 rather than Normal in DOCX layout."
+    },
+    {
+      "p_id": "P1176-1ac276",
+      "section": "EPILOGUE",
+      "role": "heading",
+      "word_count": 4,
+      "prior_audit_verdict": "VOICE_OR_PACING_KEEP",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Inline subheading title for Appendix tactic 3; should be styled as Heading 3 rather than Normal in DOCX layout."
+    },
+    {
+      "p_id": "P1178-beccfd",
+      "section": "EPILOGUE",
+      "role": "heading",
+      "word_count": 6,
+      "prior_audit_verdict": "VOICE_OR_PACING_KEEP",
+      "classification": "KEEP_VOICE",
+      "target_p_id": null,
+      "rationale": "Inline subheading title for Appendix tactic 4; should be styled as Heading 3 rather than Normal in DOCX layout."
+    }
+  ],
+  "unverified_or_gaps": []
+}
