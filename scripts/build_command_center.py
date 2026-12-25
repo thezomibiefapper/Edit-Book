@@ -11,6 +11,7 @@ Integrates all 6 orchestral workstreams:
   Tab 5: Manuscript Reader (Full 111,199-word book with P-ID gutters, Voice-Locks & Concept X-Ray)
   Tab 6: Atlas & Dojo (18x18 Heatmap, v29 Seam Triage, 122 Thinkers, 3 Reading Tracks, 108-Pillar 3D Dojo)
 """
+import base64
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -265,6 +266,34 @@ def main():
     js_alien = (MODS / "atelier_alien_lab.js").read_text(encoding="utf-8")
     js_work_mode = (MODS / "work_mode_engine.js").read_text(encoding="utf-8")
     css_work_mode = (MODS / "work_mode.css").read_text(encoding="utf-8")
+    css_hyper = (MODS / "hyper_atelier_theme.css").read_text(encoding="utf-8")
+    js_synaptic = (MODS / "synaptic_hud_engine.js").read_text(encoding="utf-8")
+    js_quantum = (MODS / "quantum_manuscript_engine.js").read_text(encoding="utf-8")
+    js_oracle = (MODS / "oracle_autopilot.js").read_text(encoding="utf-8")
+
+    # Inline all bundled local variable woff2 webfonts as base64 @font-face rules
+    fonts_dir = REPO_ROOT / "assets" / "fonts"
+    manifest_path = fonts_dir / "manifest.json"
+    font_face_blocks = []
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for entry in manifest:
+            woff_path = fonts_dir / entry["file"]
+            if not woff_path.exists():
+                continue
+            b64 = base64.b64encode(woff_path.read_bytes()).decode("ascii")
+            font_face_blocks.append(
+                f"@font-face {{\n"
+                f"  font-family: '{entry['family']}';\n"
+                f"  font-style: {entry.get('style', 'normal')};\n"
+                f"  font-weight: {entry.get('weight', '400')};\n"
+                f"  font-display: {entry.get('display', 'swap')};\n"
+                f"  src: url(data:font/woff2;base64,{b64}) format('woff2');\n"
+                f"  unicode-range: {entry.get('unicodeRange', 'U+0000-00FF')};\n"
+                f"}}"
+            )
+    css_local_fonts = "\n".join(font_face_blocks)
+    print(f"Inlined {len(font_face_blocks)} local woff2 font faces ({len(css_local_fonts):,} chars)")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -272,9 +301,7 @@ def main():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANTI-PHILOSOPHY v28 — Manuscript Command Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="local-webfonts">{css_local_fonts}</style>
   <style id="obsidian-editorial-atelier">
     :root {{
       --bg-canvas: #08090d;
@@ -417,6 +444,7 @@ def main():
   </style>
   <style id="atelier-lux-v3">{css_lux}</style>
   <style id="work-mode-css">{css_work_mode}</style>
+  <style id="hyper-atelier-v5">{css_hyper}</style>
 </head>
 <body>
   <header class="atelier-topbar" role="banner">
@@ -452,9 +480,21 @@ def main():
       <button class="atelier-tab-btn" data-tab="dialectic"><span class="tab-idx">7.</span><span class="tab-label">Dialectic &amp; Sources</span><span class="tab-short">Sources</span></button>
     </nav>
 
-    <button class="cmd-trigger" id="open-cmd-btn" title="Search everything (Cmd+K / Ctrl+K)">
-      <span class="cmd-label">Search Book</span><span class="cmd-kbd">⌘K</span>
-    </button>
+    <div class="atelier-util-cluster" style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+      <button type="button" class="cmd-trigger" id="open-quantum-btn" title="Quantum Lab: 85k Surgeon, DNA Radar, Voltage ECG, Cross-Exam, Tracks (Alt+Q)" style="padding:0 8px;height:30px;gap:4px;" aria-label="Open Quantum Lab">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      </button>
+      <button type="button" class="cmd-trigger" id="open-oracle-btn" title="Oracle Health &amp; Echo Engine: Scorecard, Repetition Finder, Lifecycle Gantt, Macros (Alt+E)" style="padding:0 8px;height:30px;gap:4px;" aria-label="Open Oracle Engine">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
+      </button>
+      <button type="button" class="cmd-trigger" id="open-pins-btn" title="Pinned Argument Scratchpad &amp; Compare-2 (Alt+P)" style="padding:0 8px;height:30px;" aria-label="Open Pinned Scratchpad">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button type="button" class="cmd-trigger" id="open-type-btn" title="Theme &amp; Typography Lab (Alt+T)" style="padding:0 8px;height:30px;font-family:var(--font-display);font-weight:600;font-size:12.5px;" aria-label="Open Theme and Typography Lab">Aa</button>
+      <button type="button" class="cmd-trigger" id="open-cmd-btn" title="Search everything (Cmd+K / Ctrl+K)" style="height:30px;">
+        <span class="cmd-label">Search Book</span><span class="cmd-kbd">⌘K</span>
+      </button>
+    </div>
   </header>
 
   <main class="atelier-workspace">
@@ -645,6 +685,9 @@ def main():
   <script>{js_arg_xray}</script>
   <script>{js_alien}</script>
   <script>{js_work_mode}</script>
+  <script>{js_synaptic}</script>
+  <script>{js_quantum}</script>
+  <script>{js_oracle}</script>
 
   <script>
     // Bootstrap datasets, wire tabs + Cmd+K Command Palette
@@ -749,6 +792,14 @@ def main():
       }}
 
       document.getElementById('open-cmd-btn').onclick = openCmd;
+      const _qBtn = document.getElementById('open-quantum-btn');
+      if (_qBtn) _qBtn.onclick = () => window.QuantumEngine && window.QuantumEngine.toggle();
+      const _oBtn = document.getElementById('open-oracle-btn');
+      if (_oBtn) _oBtn.onclick = () => window.OracleAutopilot && window.OracleAutopilot.toggle();
+      const _pBtn = document.getElementById('open-pins-btn');
+      if (_pBtn) _pBtn.onclick = () => window.SynapticHUD && window.SynapticHUD.openPins();
+      const _tBtn = document.getElementById('open-type-btn');
+      if (_tBtn) _tBtn.onclick = () => window.SynapticHUD && window.SynapticHUD.openThemeLab();
       backdrop.onclick = (e) => {{ if (e.target === backdrop) closeCmd(); }};
       input.oninput = (e) => renderCmd(e.target.value);
       window.addEventListener('keydown', (e) => {{
