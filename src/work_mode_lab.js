@@ -3614,7 +3614,7 @@
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
-        '<button type="button" class="wml-ii-btn is-myv" data-wml-myvoice="' + esc(pid) + '" title="Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)">\uD83E\uDDEC Voice <kbd>\u21E7,</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-myv" data-wml-myvoice="' + esc(pid) + '" title="Prabhat Voice-DNA ~50% rewrite + hard slop-delete + read aloud (Shift+,)">\uD83E\uDDEC Voice <kbd>\u21E7,</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
@@ -3773,7 +3773,7 @@
         myvBtn.type = 'button';
         myvBtn.className = 'wml-para-btn is-myvoice';
         myvBtn.setAttribute('data-wml-myvoice', pid);
-        myvBtn.title = 'Apply Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)';
+        myvBtn.title = 'Apply Prabhat Voice-DNA ~50% rewrite + hard slop-delete + read aloud (Shift+,)';
         myvBtn.textContent = '\uD83E\uDDEC My Voice';
 
         actionBar.appendChild(myvBtn);
@@ -4324,15 +4324,14 @@
 
   var UNIVERSAL_ZERO_SLOP_LAW = [
     '',
-    '## UNIVERSAL ZERO-SLOP KILL LAW (OVERRIDES EVERYTHING — EVEN IF THE SOURCE TEXT HAS IT)',
-    'NEVER preserve AND NEVER invent ANY of these AI-slop patterns, even if they sit verbatim inside the source paragraph. Delete or flatten them into plain literal English:',
-    '1. SLOGAN / APHORISM / PARALLEL CLOSERS: "Same X, same Y, just Z." / "Different X, same Y." / "New mask, same face." / "X is just Y wearing a Z." / "just wearing a nicer shirt." -> NEVER end on a clever quip or LinkedIn quote-card line.',
-    '2. CORNY METAPHORS & FORCED ANALOGIES: "company badge was their skeleton", "weapon", "mirror", "currency", "architecture", "scaffolding", "silent engine", "quiet tragedy", "chessboard", "theater" used decoratively. Say the literal plain human reality (e.g. "their whole identity depended on that job").',
-    '3. BINARY CONTRAST SEESAWS: "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", "less about X, more about Y", "rather than".',
-    '4. TRICOLONS & SYMMETRICAL TRIPLETS: "A, B, and C" rhythmic lists or repeated parallel fragments.',
+    '## HARD BOUNDARY: DELETE SLOP COMPLETELY (NEVER PARAPHRASE IT)',
+    'This overrides EVERY other instruction. If ANY of the following appear in the source paragraph (or tempt you during generation), DELETE/OMIT THAT SENTENCE OR PHRASE COMPLETELY. Do NOT politely rewrite decorative slop into a slightly cleaner version:',
+    '1. SLOP CLOSURES & SLOGAN QUIPS: "Same X, same Y, just Z." / "Different X, same Y." / "New mask, same face." / "X is just Y wearing a Z." / "just wearing a nicer shirt." / LinkedIn quote-card endings -> DELETE THE SENTENCE.',
+    '2. SLOP ANALOGIES & FORCED METAPHORS: "company badge was their skeleton", "weapon", "mirror", "currency", "architecture", "scaffolding", "silent engine", "quiet tragedy", "chessboard", "theater" used decoratively, or any "like a [dramatic image]" simile -> DELETE OR SKIP IT. Only state the plain literal fact if essential.',
+    '3. "NOT THIS, BUT THAT" / "NOT X. THIS." GIMMICKS: "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", "less about X, more about Y", "rather than", or back-to-back "Not X. Y." negation-reversal pairs -> DELETE the negation gimmick and state only the real literal claim (or drop the whole sentence if hollow).',
+    '4. SLOP TRICOLONS: rhythmic 3-item lists ("A, B, and C") or 3 parallel fragments/clauses in a row -> DELETE or collapse to 1-2 plain items.',
     '5. EM-DASHES (\u2014), EN-DASHES (\u2013) as pauses, DOUBLE HYPHENS (--).',
-    '6. AI BUZZWORDS & DRIFT WORDS: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, navigate (abstract), foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words.',
-    'If the source paragraph ends with a cute slogan or metaphor, REPLACE IT with a plain, blunt, literal sentence about what actually happens in real life.'
+    '6. AI BUZZWORDS & DRIFT WORDS: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, navigate (abstract), foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words.'
   ].join('\n');
 
   function detectSlopViolations(text) {
@@ -4341,21 +4340,43 @@
     var hits = [];
     if (/[\u2014]|--/.test(t)) hits.push('em-dash or --');
     var sameM = t.match(/\bsame\s+[a-z]+\s*,\s*same\s+[a-z]+/i);
-    if (sameM) hits.push('anaphoric slogan "' + sameM[0] + '"');
+    if (sameM) hits.push('slop slogan closer "' + sameM[0] + '"');
     var wearM = t.match(/\b(?:wearing|dressed in)\s+a\s+(?:nicer|different|new|fancy|fresh|better)\s+[a-z]+/i);
-    if (wearM) hits.push('corny metaphor "' + wearM[0] + '"');
+    if (wearM) hits.push('slop analogy "' + wearM[0] + '"');
     var difM = t.match(/\b(?:different|new)\s+[a-z]+\s*,\s*same\s+[a-z]+/i);
-    if (difM) hits.push('aphorism closer "' + difM[0] + '"');
-    var skelM = t.match(/\bwas\s+(?:their|his|her|your|my)\s+(?:skeleton|armor|shield|crown|throne|religion|drug)\b/i);
+    if (difM) hits.push('slop aphorism "' + difM[0] + '"');
+    var skelM = t.match(/\b(?:was|is|are|were)\s+(?:their|his|her|your|my|our)\s+(?:skeleton|armor|shield|crown|throne|religion|drug|oxygen|cage|prison)\b/i);
     if (skelM) hits.push('forced metaphor "' + skelM[0] + '"');
-    var nbM = t.match(/\b(?:not\s+just|not\s+only|isn't\s+just|it's\s+not\s+about|less\s+about\s+[^,.!?]{1,30}\s+and\s+more\s+about|not\s+[^,.!?]{2,45},\s*but\b)/i);
-    if (nbM) hits.push('contrast seesaw "' + nbM[0].slice(0, 48) + '"');
-    var badWords = ['quietly','delve','tapestry','testament','unmistakably','visceral','insidious','unflinching','crucible','beacon','alchemy','seamless','nuanced','multifaceted','underscore','paradigm','resonate','holistic','moreover','furthermore','additionally','ultimately','crucially','importantly',"here's the thing","let's unpack",'read that again','at its core'];
+    var nbM = t.match(/\b(?:not\s+just|not\s+only|isn't\s+just|it's\s+not\s+about|it\s+is\s+not\s+about|less\s+about\s+[^,.!?]{1,30}\s+and\s+more\s+about|not\s+[^,.!?]{2,45},\s*but\b|rather\s+than\b)/i);
+    if (nbM) hits.push('not-X-but-Y contrast "' + nbM[0].slice(0, 48) + '"');
+    var dotRev = t.match(/(?:^|[.!?]\s+)(?:It\s+is\s+not|It's\s+not|That\s+is\s+not|That's\s+not|Not)\s+[^.!?]{2,45}\.\s+(?:It\s+is|It's|That\s+is|That's|This\s+is)/i);
+    if (dotRev) hits.push('not-this-then-that reversal "' + dotRev[0].trim().slice(0, 52) + '"');
+    var triM = t.match(/\b[a-z][a-z'-]{2,}\s*,\s+[a-z][a-z'-]{2,}\s*,\s+and\s+[a-z][a-z'-]{2,}\b/i);
+    if (triM) hits.push('tricolon "' + triM[0] + '"');
+    var badWords = ['quietly','delve','tapestry','testament','unmistakably','visceral','insidious','unflinching','crucible','beacon','alchemy','seamless','nuanced','multifaceted','underscore','paradigm','resonate','holistic','moreover','furthermore','additionally','ultimately','crucially','importantly',"here's the thing","let's unpack",'read that again','at its core','put simply','in other words'];
     for (var i = 0; i < badWords.length; i++) {
       var re = new RegExp('\\b' + escapeRegex(badWords[i]) + '\\b', 'i');
       if (re.test(low)) hits.push('AI word "' + badWords[i] + '"');
     }
     return hits;
+  }
+
+  function hardStripSlopSentences(text) {
+    var sents = splitSentences(String(text || ''));
+    if (sents.length <= 1) return scrubEmDash(text);
+    var kept = [];
+    for (var i = 0; i < sents.length; i++) {
+      var s = sents[i];
+      // Hard-drop irredeemable slogan/metaphor slop sentences that somehow escaped both Gemini passes
+      if (/\bsame\s+[a-z]+\s*,\s*same\s+[a-z]+/i.test(s) ||
+          /\b(?:wearing|dressed in)\s+a\s+(?:nicer|different|new|fancy|fresh|better)\s+[a-z]+/i.test(s) ||
+          /\b(?:different|new)\s+[a-z]+\s*,\s*same\s+[a-z]+/i.test(s) ||
+          /\b(?:was|is|are|were)\s+(?:their|his|her|your|my|our)\s+(?:skeleton|armor|shield|crown|throne|religion|drug|oxygen)\b/i.test(s)) {
+        continue;
+      }
+      kept.push(s);
+    }
+    return scrubEmDash((kept.length ? kept : sents).join(' '));
   }
 
   function buildAntiSlopPrompt(originalText, prevOutputs) {
@@ -4425,7 +4446,7 @@
     if (!sys) {
       return buildAntiSlopPrompt(originalText, prevOutputs);
     }
-    var usr = 'SOURCE PARAGRAPH (re-voice ~25-35% in Prabhat Singh\'s authentic AN-CH03 voice; keep the exact core claim, facts, and philosophy intact; DO NOT be timid with a 2-word tweak; kill ANY corny slogan/metaphor/AI-slop sitting in the source; zero word-parroting):\n' + originalText;
+    var usr = 'SOURCE PARAGRAPH (re-voice aggressively ~45-55% in Prabhat Singh\'s authentic AN-CH03 voice; keep the core claim, facts, and philosophy; DELETE any slop sentence, slop closure, analogy, tricolon, or not-X-but-Y gimmick completely instead of paraphrasing it; zero word-parroting):\n' + originalText;
     if (prevOutputs && prevOutputs.length) {
       usr += '\n\nPREVIOUS VOICE PASSES (take a noticeably fresher rhythm and phrasing angle than these):\n';
       for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
@@ -4563,7 +4584,7 @@
       if (textEl && !oldPill) {
         var pill = doc.createElement('div');
         pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : (isMyv ? 'wml-swap-pill is-myv wml-loading-pill' : 'wml-swap-pill wml-loading-pill');
-        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (20%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
+        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (50%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
         textEl.insertBefore(pill, textEl.firstChild);
       }
       var paintElapsed = function () {
@@ -4571,7 +4592,7 @@
         var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
         if (!liveEl) return;
         var p = liveEl.querySelector('.wml-loading-pill');
-        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : (isMyv ? '\u23F3 My Voice (20%)\u2026 ' : '\u23F3 Generating AI Variation\u2026 ')) + sec;
+        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : (isMyv ? '\u23F3 My Voice (50%)\u2026 ' : '\u23F3 Generating AI Variation\u2026 ')) + sec;
         var btns = liveEl.querySelectorAll(sel);
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.remove('wml-is-done');
@@ -4656,12 +4677,12 @@
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
     var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
-    var callOpts = isMyv ? { temperature: 0.78 + (histMap[reqPid].length % 3) * 0.06 } : undefined;
+    var callOpts = isMyv ? { temperature: 0.82 + (histMap[reqPid].length % 3) * 0.05 } : undefined;
 
     var finalizeResult = function (rawText) {
       var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
       state.aiLoading = false;
-      var clean = sanitizeAiOutput(rawText);
+      var clean = hardStripSlopSentences(sanitizeAiOutput(rawText));
       var beforeSlop = analyzeSlop(orig);
       var afterSlop = analyzeSlop(clean);
       var beforeWords = countWords(orig);
@@ -4731,8 +4752,8 @@
       if (bad.length) {
         // Automatic silent 1-shot repair pass: force Gemini to kill the exact slop phrase(s) before display
         var repairPrompt = {
-          system: 'You are a ruthless anti-slop editor. Fix ONLY the flagged AI-slop/corny phrases in the draft below by replacing them with plain, blunt, literal human English. Keep every other sentence intact. Output ONLY the cleaned paragraph text. Zero preamble, zero quotes, zero markdown.',
-          user: 'FLAGGED SLOP TO KILL IMMEDIATELY:\n- ' + bad.join('\n- ') + '\n\nDRAFT:\n' + firstClean + '\n\nRewrite those flagged parts plainly and literally right now.'
+          system: 'You are a ruthless anti-slop editor enforcing a HARD DELETE BOUNDARY. For every flagged slop sentence, slogan closer, forced analogy, tricolon, or "not X, but Y" / "not this. This" gimmick below: DELETE IT COMPLETELY (or strip the negation/metaphor down to 1 short plain literal clause only if the fact is essential). Do NOT paraphrase decorative slop into nicer wording. Output ONLY the cleaned paragraph text. Zero preamble, zero quotes, zero markdown.',
+          user: 'FLAGGED SLOP TO DELETE/STRIP COMPLETELY:\n- ' + bad.join('\n- ') + '\n\nDRAFT:\n' + firstClean + '\n\nRemove or flatten those flagged parts completely now.'
         };
         callAiProvider(repairPrompt, cfg, function (rErr, rRaw) {
           if (seq !== state.aiRequestSeq) return;

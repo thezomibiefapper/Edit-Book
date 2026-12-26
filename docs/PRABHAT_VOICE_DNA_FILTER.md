@@ -4,7 +4,7 @@
 **Volume:** `350` body paragraphs · `30,596` words · `1,994` sentences
 **Comparison baseline (drift control):** `CH11`–`CH14` (`174` paragraphs · `21,213` words · `1,253` sentences)
 
-> **Purpose:** This is NOT a full rewrite filter and NOT a philosophy override. It is a **~20% forensic voice-calibration pass**. Keep ~80% of the source paragraph's exact facts, argument, examples, and structure intact. Adjust only the ~20% that turns flat, generic, or AI-smoothed prose into writing that unmistakably reads like Prabhat Singh sat down and typed it himself.
+> **Purpose:** This is NOT a philosophy override, and NOT a timid 2-word tweak. It is a **~45–55% high-impact voice rewrite**. Keep the source paragraph's core claim, facts, thinkers, and logic intact — **DELETE any slop lines, slop closures, forced analogies, tricolons, or `"not X, but Y"` gimmicks completely** — and boldly rebuild the rest so it reads unmistakably like Prabhat Singh sat down and typed it himself.
 
 ---
 
