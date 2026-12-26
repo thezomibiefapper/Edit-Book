@@ -2224,7 +2224,7 @@
       if (low === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditable(target) && !isEditable(doc.activeElement)) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        open();
+        setTimeout(function () { open(); }, 0);
       }
     }, true);
   }

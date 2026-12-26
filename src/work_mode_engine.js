@@ -1137,8 +1137,8 @@
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-dec-btn" title="Smaller reader text" aria-label="Decrease reader text size">A−</button>' +
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-inc-btn" title="Larger reader text" aria-label="Increase reader text size">A+</button>' +
             '</div>' +
-            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-rail-collapse-btn" title="Toggle right panel (S or \\)" aria-label="Toggle right panel" aria-pressed="false">◧ Panel</button>' +
-            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-fullscreen-btn" title="Toggle Full-Screen Focus Mode (Z)" aria-label="Toggle full screen" aria-pressed="false">⛶ Full</button>' +
+            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-rail-collapse-btn" title="Toggle right panel (S or \\)" aria-label="Toggle right panel" aria-pressed="false">Hide Panel</button>' +
+            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-fullscreen-btn" title="Toggle Full-Screen Focus Mode (Z)" aria-label="Toggle full screen" aria-pressed="false">Full Screen</button>' +
             '<button type="button" class="wm-icon-btn" id="wm-theme-btn" title="Cycle theme: Obsidian → Parchment → Midnight (T)" aria-label="Cycle theme">' + ICON_PALETTE + '</button>' +
             '<button type="button" class="wm-exit-btn" id="wm-exit-btn" title="Exit Work Mode (Esc)"><kbd>Esc</kbd> Exit</button>' +
           '</div>' +
@@ -1354,7 +1354,7 @@
 
   function ensureDom() {
     ensureBigNavStyles();
-    if (root) return;
+    if (root) return root;
     root = $(OVERLAY_ID);
     if (!root) {
       root = doc.createElement('div');
@@ -1367,6 +1367,7 @@
       doc.body.appendChild(root);
     }
     bindEvents();
+    return root;
   }
 
   /* -------------------------------------------------------------------------- */
@@ -3113,7 +3114,11 @@
         if (global.localStorage && global.localStorage.getItem('wm_rail_collapsed_v1') === '1') {
           root.classList.add('is-rail-collapsed');
           railCollapseBtn.setAttribute('aria-pressed', 'true');
-          railCollapseBtn.textContent = '◨ Panel';
+          railCollapseBtn.textContent = 'Show Panel';
+          var initBody = root.querySelector('.wm-body');
+          var initRail = root.querySelector('.wm-rail');
+          if (initBody) initBody.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important');
+          if (initRail) initRail.style.display = 'none';
         }
       } catch (_e) {}
       railCollapseBtn.addEventListener('click', function () {
@@ -3260,7 +3265,9 @@
     }
 
     if (e.ctrlKey || e.metaKey || e.altKey) {
-      if (!/^F\d+$/.test(key)) {
+      // Allow normal browser shortcuts (DevTools, reload, copy, zoom, tab switch).
+      // Only swallow Cmd/Ctrl+K so legacy Spotlight doesn't pop over Work Mode.
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && low === 'k') {
         e.preventDefault();
         e.stopImmediatePropagation();
       }
@@ -3323,7 +3330,7 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       if (global.WorkModeComposer && typeof global.WorkModeComposer.open === 'function') {
-        global.WorkModeComposer.open();
+        setTimeout(function () { global.WorkModeComposer.open(); }, 0);
       } else {
         focusComposer();
       }
@@ -3360,23 +3367,24 @@
   }
 
   function toggleRailCollapsed(force) {
-    var rootEl = ensureDom();
+    var rootEl = ensureDom() || root || $(OVERLAY_ID);
     if (!rootEl) return;
     var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-rail-collapsed');
     rootEl.classList.toggle('is-rail-collapsed', next);
     var bodyEl = rootEl.querySelector('.wm-body');
     var railEl = rootEl.querySelector('.wm-rail');
     var resizerEl = doc.getElementById('wmp-rail-resizer');
+    var hideRail = next || rootEl.classList.contains('is-wm-fullscreen');
     if (bodyEl) {
-      if (next) bodyEl.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important');
-      else if (!rootEl.classList.contains('is-wm-fullscreen')) bodyEl.style.removeProperty('grid-template-columns');
+      if (hideRail) bodyEl.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important');
+      else bodyEl.style.removeProperty('grid-template-columns');
     }
-    if (railEl) railEl.style.display = next ? 'none' : '';
-    if (resizerEl) resizerEl.style.display = next ? 'none' : '';
+    if (railEl) railEl.style.display = hideRail ? 'none' : '';
+    if (resizerEl) resizerEl.style.display = hideRail ? 'none' : '';
     var btn = $('wm-rail-collapse-btn');
     if (btn) {
       btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      btn.textContent = next ? '◨ Show Panel' : '◧ Panel';
+      btn.textContent = next ? 'Show Panel' : 'Hide Panel';
     }
     try {
       if (global.localStorage) global.localStorage.setItem('wm_rail_collapsed_v1', next ? '1' : '0');
@@ -3385,7 +3393,7 @@
   }
 
   function toggleWmFullscreen(force) {
-    var rootEl = ensureDom();
+    var rootEl = ensureDom() || root || $(OVERLAY_ID);
     if (!rootEl) return;
     var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-wm-fullscreen');
     rootEl.classList.toggle('is-wm-fullscreen', next);
@@ -3402,7 +3410,7 @@
     var btn = $('wm-fullscreen-btn');
     if (btn) {
       btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      btn.textContent = next ? '⛶ Exit Full' : '⛶ Full';
+      btn.textContent = next ? 'Exit Full' : 'Full Screen';
     }
     try {
       if (next && doc.documentElement && doc.documentElement.requestFullscreen && !doc.fullscreenElement) {
