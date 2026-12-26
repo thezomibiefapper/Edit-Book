@@ -45854,7 +45854,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
           apiKey: keyEl ? keyEl.value.trim() : getAiConfig().apiKey
         };
         if (!nextCfg.model) {
-          nextCfg.model = nextCfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile';
+          nextCfg.model = nextCfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile';
         }
         saveAiConfig(nextCfg);
         state.aiConfigOpen = false;
@@ -45867,7 +45867,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         return;
       }
       if (t.closest('[data-wml-ai-clear]')) {
-        saveAiConfig({ provider: 'gemini', model: 'gemini-2.5-flash', baseUrl: '', apiKey: '' });
+        saveAiConfig({ provider: 'gemini', model: 'gemini-3.5-flash-lite', baseUrl: '', apiKey: '' });
         state.aiError = '';
         state.aiConfigOpen = false;
         showToast('Saved API key cleared from browser');
@@ -46019,7 +46019,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         var mEl = wrap.querySelector('#wml-ai-model');
         var uEl = wrap.querySelector('#wml-ai-baseurl');
         if (e.target.value === 'gemini') {
-          if (mEl && (!mEl.value || /llama|gpt|claude|qwen/i.test(mEl.value))) mEl.value = 'gemini-2.5-flash';
+          if (mEl && (!mEl.value || /llama|gpt|claude|qwen/i.test(mEl.value))) mEl.value = 'gemini-3.5-flash-lite';
           if (uEl) uEl.value = '';
         } else {
           if (mEl && (!mEl.value || /gemini/i.test(mEl.value))) mEl.value = 'llama-3.3-70b-versatile';
@@ -46042,13 +46042,13 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   /* -------------------------------------------------------------------------- */
   function getAiConfig() {
     var raw = storageGet(AI_CONFIG_KEY);
-    var cfg = { provider: 'gemini', model: 'gemini-2.5-flash', baseUrl: '', apiKey: '' };
+    var cfg = { provider: 'gemini', model: 'gemini-3.5-flash-lite', baseUrl: '', apiKey: '' };
     if (raw) {
       try {
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           cfg.provider = parsed.provider === 'openai' ? 'openai' : 'gemini';
-          cfg.model = String(parsed.model || (cfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile')).trim();
+          cfg.model = String(parsed.model || (cfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile')).trim();
           cfg.baseUrl = String(parsed.baseUrl || '').trim();
           cfg.apiKey = String(parsed.apiKey || '').trim();
         }
@@ -46118,7 +46118,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     }
     var temp = clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
     if (cfg.provider === 'gemini') {
-      var model = cfg.model || 'gemini-2.5-flash';
+      var model = cfg.model || 'gemini-3.5-flash-lite';
       var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey);
       var payload = {
         systemInstruction: { parts: [{ text: promptObj.system }] },
@@ -46206,7 +46206,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     var reqPid = state.activePid;
     state.aiLoading = true;
     state.aiError = '';
-    state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile');
+    state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile');
     renderDrawer();
 
     var prev = [];
@@ -46313,7 +46313,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
             '</div>' +
             '<div class="wml-ai-field">' +
               '<label class="wml-ai-label" for="wml-ai-model">Model</label>' +
-              '<input id="wml-ai-model" class="wml-ai-input" type="text" value="' + esc(aiCfg.model) + '" placeholder="gemini-2.5-flash" />' +
+              '<input id="wml-ai-model" class="wml-ai-input" type="text" value="' + esc(aiCfg.model) + '" placeholder="gemini-3.5-flash-lite" />' +
             '</div>' +
             '<div class="wml-ai-field">' +
               '<label class="wml-ai-label" for="wml-ai-baseurl">Base URL (OpenAI mode)</label>' +
