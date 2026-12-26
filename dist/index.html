@@ -8296,6 +8296,27 @@ html[data-theme="parchment"] body #work-mode #wmc-root .wmc-send-btn:disabled {
   background: rgba(0, 0, 0, 0.08) !important;
   color: rgba(0, 0, 0, 0.3) !important;
 }
+
+/* ============================================================================
+ * V12.1 — Standalone Work Mode (Dead Outer Shell Completely Gone)
+ * ========================================================================== */
+html body #wm-exit-btn,
+html body .atelier-header,
+html body .atelier-tab-bar,
+html body #command-dock,
+html body .tab-panel,
+html body #tab-graph,
+html body #tab-models,
+html body #tab-xray,
+html body #tab-lines,
+html body #tab-script,
+html body #tab-atlas,
+html body #tab-sources {
+  display: none !important;
+}
+html body #work-mode {
+  display: flex !important;
+}
 html body #work-mode .wm-fs-section-select:hover,
 html body #work-mode .wm-fs-section-select:focus {
   border-color: rgba(56, 189, 248, 0.6) !important;
@@ -23819,7 +23840,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
             '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-rail-collapse-btn" title="Toggle right panel (S or \\)" aria-label="Toggle right panel" aria-pressed="false">Hide Panel</button>' +
             '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-fullscreen-btn" title="Toggle Full-Screen Focus Mode (Z)" aria-label="Toggle full screen" aria-pressed="false">Full Screen</button>' +
             '<button type="button" class="wm-icon-btn" id="wm-theme-btn" title="Cycle theme: Obsidian → Parchment → Midnight (T)" aria-label="Cycle theme">' + ICON_PALETTE + '</button>' +
-            '<button type="button" class="wm-exit-btn" id="wm-exit-btn" title="Exit Work Mode (Esc)"><kbd>Esc</kbd> Exit</button>' +
+            '<button type="button" class="wm-exit-btn" id="wm-exit-btn" hidden aria-hidden="true"></button>' +
           '</div>' +
         '</header>' +
         '<div class="wm-progress" aria-hidden="true"><div class="wm-progress-fill" id="wm-progress-fill"></div></div>' +
@@ -25923,7 +25944,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         toggleWmFullscreen(false);
         return;
       }
-      close();
+      // Work Mode is now the standalone app — never exit to the removed outer shell.
       return;
     }
 
@@ -26127,16 +26148,12 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         if (document.getElementById('wm-launch-btn') || tries > 20) global.clearInterval(timer);
       }, 150);
     }
-    // Auto-launch straight into Work Mode unless user explicitly navigated to another hash view.
-    var h = String(global.location && global.location.hash || '').toLowerCase();
-    var skipAuto = /^#(graph|models|xray|lines|script|atlas|sources)\b/.test(h);
-    if (!skipAuto) {
-      global.setTimeout(function () {
-        if (typeof open === 'function' && !state.open) {
-          try { open(); } catch (e) { /* wait for graph */ }
-        }
-      }, 120);
-    }
+    // Always open Work Mode immediately (the old multi-tab outer shell has been removed).
+    global.setTimeout(function () {
+      if (typeof open === 'function' && !state.open) {
+        try { open(); } catch (e) { /* wait for graph */ }
+      }
+    }, 60);
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

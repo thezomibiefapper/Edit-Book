@@ -2206,6 +2206,27 @@ html[data-theme="parchment"] body #work-mode #wmc-root .wmc-send-btn:disabled {
   background: rgba(0, 0, 0, 0.08) !important;
   color: rgba(0, 0, 0, 0.3) !important;
 }
+
+/* ============================================================================
+ * V12.1 — Standalone Work Mode (Dead Outer Shell Completely Gone)
+ * ========================================================================== */
+html body #wm-exit-btn,
+html body .atelier-header,
+html body .atelier-tab-bar,
+html body #command-dock,
+html body .tab-panel,
+html body #tab-graph,
+html body #tab-models,
+html body #tab-xray,
+html body #tab-lines,
+html body #tab-script,
+html body #tab-atlas,
+html body #tab-sources {
+  display: none !important;
+}
+html body #work-mode {
+  display: flex !important;
+}
 html body #work-mode .wm-fs-section-select:hover,
 html body #work-mode .wm-fs-section-select:focus {
   border-color: rgba(56, 189, 248, 0.6) !important;
