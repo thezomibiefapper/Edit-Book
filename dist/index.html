@@ -61839,8 +61839,10 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         }
       });
 
-      // Mount initial Neural Graph tab immediately!
-      window.__ensureTabMounted('graph');
+      // Only mount Neural Graph if explicitly requested (Work Mode auto-opens by default).
+      if (/^#graph/i.test(window.location.hash || '')) {
+        window.__ensureTabMounted('graph');
+      }
     })();
   </script>
 </body>

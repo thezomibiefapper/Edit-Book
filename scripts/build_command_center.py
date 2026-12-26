@@ -997,8 +997,10 @@ def main():
         }}
       }});
 
-      // Mount initial Neural Graph tab immediately!
-      window.__ensureTabMounted('graph');
+      // Only mount Neural Graph if explicitly requested (Work Mode auto-opens by default).
+      if (/^#graph\b/i.test(window.location.hash || '')) {{
+        window.__ensureTabMounted('graph');
+      }}
     }})();
   </script>
 </body>
