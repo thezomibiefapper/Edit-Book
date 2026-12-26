@@ -4676,9 +4676,10 @@
       var diffOps = buildWordDiff(orig, clean);
       var diffTotal = 0, diffChg = 0;
       for (var di = 0; di < diffOps.length; di++) {
-        if (diffOps[di].type === 'same') { diffTotal += 1; }
-        else if (diffOps[di].type === 'add') { diffTotal += 1; diffChg += 1; }
-        else if (diffOps[di].type === 'del') { diffChg += 0.5; }
+        var dop = diffOps[di].op || diffOps[di].type;
+        if (dop === 'eq' || dop === 'same') { diffTotal += 1; }
+        else if (dop === 'ins' || dop === 'add') { diffTotal += 1; diffChg += 1; }
+        else if (dop === 'del') { diffChg += 0.5; }
       }
       var pctChanged = diffTotal ? clamp(Math.round((diffChg / diffTotal) * 100), 0, 100) : 0;
       var entry = {
