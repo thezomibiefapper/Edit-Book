@@ -1167,6 +1167,7 @@
             '<button type="button" class="wm-toggle-btn is-active" id="wm-view-para-btn" aria-pressed="true" title="Paragraph view"><span class="wm-toggle-kind">P</span>Paragraph</button>' +
             '<button type="button" class="wm-toggle-btn" id="wm-view-line-btn" aria-pressed="false" title="Line view"><span class="wm-toggle-kind">L</span>Line</button>' +
           '</div>' +
+          '<select class="wm-section-select wm-fs-section-select" id="wm-fs-section-select" aria-label="Change chapter" title="Change chapter (works in Full Screen)"></select>' +
           '<div class="wm-header-right">' +
             '<div class="wm-fontctl" role="group" aria-label="Reader text size">' +
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-dec-btn" title="Smaller reader text" aria-label="Decrease reader text size">A−</button>' +
@@ -1419,6 +1420,11 @@
     }
     sel.innerHTML = html;
     sel.value = state.section;
+    var fsSel = $('wm-fs-section-select');
+    if (fsSel) {
+      fsSel.innerHTML = html;
+      fsSel.value = state.section;
+    }
   }
 
   function paraItemHtml(p) {
@@ -1533,6 +1539,8 @@
   function renderToolbar() {
     var sel = $('wm-section-select');
     if (sel) sel.value = state.section;
+    var fsSel = $('wm-fs-section-select');
+    if (fsSel) fsSel.value = state.section;
 
     var total = state.view === 'para' ? state.paras.length : state.flatLines.length;
     var idx;
@@ -3099,6 +3107,8 @@
     var bigTts = $('wm-big-tts-btn');
     if (bigTts) bigTts.addEventListener('click', togglePlay);
     $('wm-section-select').addEventListener('change', function (e) { jumpSection(e.target.value); });
+    var fsSec = $('wm-fs-section-select');
+    if (fsSec) fsSec.addEventListener('change', function (e) { jumpSection(e.target.value); });
 
     // Header: reader text size + theme
     $('wm-font-dec-btn').addEventListener('click', function () { setReaderFont(-FONT_STEP); });
@@ -3483,6 +3493,16 @@
         bindLaunchButton();
         if (document.getElementById('wm-launch-btn') || tries > 20) global.clearInterval(timer);
       }, 150);
+    }
+    // Auto-launch straight into Work Mode unless user explicitly navigated to another hash view.
+    var h = String(global.location && global.location.hash || '').toLowerCase();
+    var skipAuto = /^#(graph|models|xray|lines|script|atlas|sources)\b/.test(h);
+    if (!skipAuto) {
+      global.setTimeout(function () {
+        if (typeof open === 'function' && !state.open) {
+          try { open(); } catch (e) { /* wait for graph */ }
+        }
+      }, 120);
     }
   }
 

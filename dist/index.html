@@ -8010,6 +8010,53 @@ html[data-theme="parchment"] body #work-mode .wm-word.is-speaking {
   background: rgba(56, 189, 248, 0.32) !important;
   color: #0f172a !important;
 }
+
+/* ============================================================================
+ * V10.0 — Zero-Bloat Studio + Fullscreen Chapter Selector
+ * ========================================================================== */
+html body #work-mode .wm-fs-section-select {
+  height: 32px !important;
+  max-width: 220px !important;
+  min-width: 140px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #14171f !important;
+  color: #f4f4f6 !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+html body #work-mode .wm-fs-section-select:hover,
+html body #work-mode .wm-fs-section-select:focus {
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  outline: none !important;
+}
+html[data-theme="parchment"] body #work-mode .wm-fs-section-select {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Strip noisy bloat bars and redundant clutter inside Work Mode */
+html body #work-mode #wmp-filter-bar,
+html body #work-mode #wm-triage-queue-bar,
+html body #work-mode #wm-kb-hint,
+html body #work-mode .wm-title-badge,
+html body #work-mode #wm-header-sub,
+html body #work-mode #wmp-cruise-btn,
+html body #work-mode #wmp-focus-btn,
+html body #work-mode #wmp-budget-pill,
+html body #work-mode .wm-para-actions .wm-voice-boost-btn,
+html body #work-mode .wm-para-actions .wml-para-btn.is-stream {
+  display: none !important;
+}
+
+/* Keep the top toolbar minimal too (chapter switcher now lives in header for fullscreen) */
+html body #work-mode .wm-toolbar .wm-section-select {
+  display: none !important;
+}
 </style>
   <style id="hyper-atelier-v5">/* ==========================================================================
    ANTI-PHILOSOPHY v28 : Editorial Atelier v5.0 (Hyper Atelier Theme)
@@ -39659,6 +39706,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
             '<button type="button" class="wm-toggle-btn is-active" id="wm-view-para-btn" aria-pressed="true" title="Paragraph view"><span class="wm-toggle-kind">P</span>Paragraph</button>' +
             '<button type="button" class="wm-toggle-btn" id="wm-view-line-btn" aria-pressed="false" title="Line view"><span class="wm-toggle-kind">L</span>Line</button>' +
           '</div>' +
+          '<select class="wm-section-select wm-fs-section-select" id="wm-fs-section-select" aria-label="Change chapter" title="Change chapter (works in Full Screen)"></select>' +
           '<div class="wm-header-right">' +
             '<div class="wm-fontctl" role="group" aria-label="Reader text size">' +
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-dec-btn" title="Smaller reader text" aria-label="Decrease reader text size">A−</button>' +
@@ -39911,6 +39959,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     }
     sel.innerHTML = html;
     sel.value = state.section;
+    var fsSel = $('wm-fs-section-select');
+    if (fsSel) {
+      fsSel.innerHTML = html;
+      fsSel.value = state.section;
+    }
   }
 
   function paraItemHtml(p) {
@@ -40025,6 +40078,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   function renderToolbar() {
     var sel = $('wm-section-select');
     if (sel) sel.value = state.section;
+    var fsSel = $('wm-fs-section-select');
+    if (fsSel) fsSel.value = state.section;
 
     var total = state.view === 'para' ? state.paras.length : state.flatLines.length;
     var idx;
@@ -41591,6 +41646,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     var bigTts = $('wm-big-tts-btn');
     if (bigTts) bigTts.addEventListener('click', togglePlay);
     $('wm-section-select').addEventListener('change', function (e) { jumpSection(e.target.value); });
+    var fsSec = $('wm-fs-section-select');
+    if (fsSec) fsSec.addEventListener('change', function (e) { jumpSection(e.target.value); });
 
     // Header: reader text size + theme
     $('wm-font-dec-btn').addEventListener('click', function () { setReaderFont(-FONT_STEP); });
@@ -41975,6 +42032,16 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         bindLaunchButton();
         if (document.getElementById('wm-launch-btn') || tries > 20) global.clearInterval(timer);
       }, 150);
+    }
+    // Auto-launch straight into Work Mode unless user explicitly navigated to another hash view.
+    var h = String(global.location && global.location.hash || '').toLowerCase();
+    var skipAuto = /^#(graph|models|xray|lines|script|atlas|sources)\b/.test(h);
+    if (!skipAuto) {
+      global.setTimeout(function () {
+        if (typeof open === 'function' && !state.open) {
+          try { open(); } catch (e) { /* wait for graph */ }
+        }
+      }, 120);
     }
   }
 

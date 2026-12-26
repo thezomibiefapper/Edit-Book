@@ -1920,3 +1920,50 @@ html[data-theme="parchment"] body #work-mode .wm-word.is-speaking {
   background: rgba(56, 189, 248, 0.32) !important;
   color: #0f172a !important;
 }
+
+/* ============================================================================
+ * V10.0 — Zero-Bloat Studio + Fullscreen Chapter Selector
+ * ========================================================================== */
+html body #work-mode .wm-fs-section-select {
+  height: 32px !important;
+  max-width: 220px !important;
+  min-width: 140px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #14171f !important;
+  color: #f4f4f6 !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+html body #work-mode .wm-fs-section-select:hover,
+html body #work-mode .wm-fs-section-select:focus {
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  outline: none !important;
+}
+html[data-theme="parchment"] body #work-mode .wm-fs-section-select {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Strip noisy bloat bars and redundant clutter inside Work Mode */
+html body #work-mode #wmp-filter-bar,
+html body #work-mode #wm-triage-queue-bar,
+html body #work-mode #wm-kb-hint,
+html body #work-mode .wm-title-badge,
+html body #work-mode #wm-header-sub,
+html body #work-mode #wmp-cruise-btn,
+html body #work-mode #wmp-focus-btn,
+html body #work-mode #wmp-budget-pill,
+html body #work-mode .wm-para-actions .wm-voice-boost-btn,
+html body #work-mode .wm-para-actions .wml-para-btn.is-stream {
+  display: none !important;
+}
+
+/* Keep the top toolbar minimal too (chapter switcher now lives in header for fullscreen) */
+html body #work-mode .wm-toolbar .wm-section-select {
+  display: none !important;
+}
