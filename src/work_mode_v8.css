@@ -2297,10 +2297,32 @@ html body #work-mode .wm-para {
   grid-template-columns: minmax(0, 1fr) 232px !important;
   grid-template-areas:
     "meta info"
-    "text info" !important;
+    "text info"
+    "fig  info" !important;
   column-gap: 18px !important;
   row-gap: 8px !important;
   align-items: start !important;
+}
+html body #work-mode .wm-para-figure {
+  grid-area: fig !important;
+  margin: 10px 0 2px !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: #0d0f14 !important;
+}
+html body #work-mode .wm-para-img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 8px !important;
+}
+html body #work-mode .wm-para-figcaption {
+  margin-top: 8px !important;
+  font-family: var(--wm-font-mono-modern, ui-monospace, monospace) !important;
+  font-size: 10.5px !important;
+  color: rgba(255, 255, 255, 0.52) !important;
+  text-align: center !important;
 }
 html body #work-mode .wm-para .wm-para-meta {
   grid-area: meta !important;
@@ -2333,6 +2355,7 @@ html[data-theme="parchment"] body #work-mode .wm-para .wml-inline-info {
     grid-template-areas:
       "meta"
       "text"
+      "fig"
       "info" !important;
   }
 }

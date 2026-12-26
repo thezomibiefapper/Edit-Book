@@ -1428,6 +1428,7 @@
         '<span class="wm-para-actions"><button type="button" class="wm-mini-btn wm-read-here-btn" title="Read aloud from this paragraph">▶ Read from here</button></span>' +
       '</div>' +
       '<p class="wm-para-text">' + esc(paraText(p)) + '</p>' +
+      (p.image ? '<figure class="wm-para-figure"><img src="' + esc(p.image) + '" alt="' + esc(p.image_alt || '') + '" class="wm-para-img" loading="lazy" />' + (p.image_caption ? '<figcaption class="wm-para-figcaption">' + esc(p.image_caption) + '</figcaption>' : '') + '</figure>' : '') +
       '</article>';
   }
 

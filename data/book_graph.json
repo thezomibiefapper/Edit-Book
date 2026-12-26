@@ -2,10 +2,10 @@
   "manuscript": "ANTI-PHILOSOPHY_Full_Manuscript_v28.docx",
   "synced_at": "2026-12-24T21:41:37.269472+00:00",
   "stats": {
-    "total_paragraphs": 1288,
-    "total_lines": 6798,
+    "total_paragraphs": 1307,
+    "total_lines": 6922,
     "total_key_lines": 1493,
-    "total_words": 111199,
+    "total_words": 113035,
     "total_edges": 2019,
     "unique_lexicon_terms": 392,
     "voice_protected_paragraphs": 649,
@@ -55352,6 +55352,1008 @@
         {
           "line_id": "L04845-ce8827",
           "text": "Everything else can stay on the shelf."
+        }
+      ]
+    },
+    {
+      "p_id": "P1289-a37cf8",
+      "docx_idx": 925,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": true,
+      "role": "heading",
+      "load_bearing_rank": 5,
+      "voice_protected": false,
+      "summary": "The Armed Child: Domestication and What Comes After",
+      "concepts_introduced": [
+        "The Armed Child",
+        "Age-Six Cut",
+        "Teratoma of Potential",
+        "Hostile Infiltration",
+        "Chosen Brake"
+      ],
+      "concepts_referenced": [],
+      "depends_on": [
+        "P0860-38e2c7",
+        "P0871-a3c9bf"
+      ],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 8,
+      "line_count": 1,
+      "lines": [
+        {
+          "line_id": "L06799-a37cf8",
+          "text": "The Armed Child: Domestication and What Comes After"
+        }
+      ]
+    },
+    {
+      "p_id": "P1290-05d025",
+      "docx_idx": 926,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Before moving straight to Mixed Martial Philosophy in the next chapter, there is one piece of Nietzsche's camel, lion, a",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 91,
+      "line_count": 5,
+      "lines": [
+        {
+          "line_id": "L06800-485211",
+          "text": "Before moving straight to Mixed Martial Philosophy in the next chapter, there is one piece of Nietzsche's camel, lion, and child that I need to spell out in full."
+        },
+        {
+          "line_id": "L06801-d6af7a",
+          "text": "Around age six or seven, civilization finishes installing its rules on a kid."
+        },
+        {
+          "line_id": "L06802-8a0679",
+          "text": "Medieval canon law literally called this the Age of Reason, the year you became old enough to confess sins and get punished by institutions."
+        },
+        {
+          "line_id": "L06803-776813",
+          "text": "Before that age, a kid mostly tracks objects and hunger."
+        },
+        {
+          "line_id": "L06804-0d97fe",
+          "text": "After it, you start treating diplomas, job titles, and status ladders as solid physical facts."
+        }
+      ]
+    },
+    {
+      "p_id": "P1291-7bb88a",
+      "docx_idx": 927,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "We call people who take that download smoothly \"neurotypical.\" Basically it just means domesticated properly. Around six",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 84,
+      "line_count": 6,
+      "lines": [
+        {
+          "line_id": "L06805-dfb6ba",
+          "text": "We call people who take that download smoothly \"neurotypical.\" Basically it just means domesticated properly."
+        },
+        {
+          "line_id": "L06806-e34a72",
+          "text": "Around six, a normal brain wires reputation straight into its pain circuit, so getting kicked out of the group hurts in your chest."
+        },
+        {
+          "line_id": "L06807-31f838",
+          "text": "Other people's eyes move permanently into your skull."
+        },
+        {
+          "line_id": "L06808-b555f0",
+          "text": "Psychiatry calls that herd compliance health."
+        },
+        {
+          "line_id": "L06809-6adc06",
+          "text": "Since the script runs silently in the background, most people never notice the fence."
+        },
+        {
+          "line_id": "L06810-bf0d06",
+          "text": "Even when they criticize society in theory, their stomach still drops the second a room frowns at them."
+        }
+      ]
+    },
+    {
+      "p_id": "P1292-04146f",
+      "docx_idx": 928,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "When that script fails to install, the village slaps a medical label on it to save face. Strip away the clinic jargon an",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 135,
+      "line_count": 9,
+      "lines": [
+        {
+          "line_id": "L06811-dbf8ce",
+          "text": "When that script fails to install, the village slaps a medical label on it to save face."
+        },
+        {
+          "line_id": "L06812-3aa565",
+          "text": "Strip away the clinic jargon and neurodivergence is mostly domestication failure."
+        },
+        {
+          "line_id": "L06813-e90232",
+          "text": "The group trance never took."
+        },
+        {
+          "line_id": "L06814-71ae38",
+          "text": "That failure usually splits into two very different types."
+        },
+        {
+          "line_id": "L06815-2d8122",
+          "text": "On the autistic side, the mind locks onto how physical things actually work while staying deaf to unspoken status games."
+        },
+        {
+          "line_id": "L06816-42b618",
+          "text": "Drop that guy into a corporate boardroom and he just wants to laugh at grown men in suits playing pretend."
+        },
+        {
+          "line_id": "L06817-d83b5d",
+          "text": "On the puer side, the problem is different."
+        },
+        {
+          "line_id": "L06818-e7f9dc",
+          "text": "That guy can obsess over a huge idea for twenty-four hours straight, then collapse on a boring Tuesday morning when he has to do repetitive work."
+        },
+        {
+          "line_id": "L06819-c8ce13",
+          "text": "He hates the grind because his brain wants novelty, even while his ego still secretly checks the village scoreboard."
+        }
+      ]
+    },
+    {
+      "p_id": "P1293-cdf54f",
+      "docx_idx": 929,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "You don't need a secret conspiracy to explain social control. Top-down scarcity and bottom-up status anxiety lock togeth",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 107,
+      "line_count": 9,
+      "lines": [
+        {
+          "line_id": "L06820-9e68fd",
+          "text": "You don't need a secret conspiracy to explain social control."
+        },
+        {
+          "line_id": "L06821-ea4012",
+          "text": "Top-down scarcity and bottom-up status anxiety lock together on their own."
+        },
+        {
+          "line_id": "L06822-5a0c83",
+          "text": "Every group runs into the same practical problem: getting selfish people to cooperate over limited resources without spending constant energy on violence."
+        },
+        {
+          "line_id": "L06823-8f08c0",
+          "text": "Force is expensive."
+        },
+        {
+          "line_id": "L06824-916227",
+          "text": "Moral words are cheap."
+        },
+        {
+          "line_id": "L06825-47c2dc",
+          "text": "So people in charge wrap unequal deals in words like duty and loyalty."
+        },
+        {
+          "line_id": "L06826-9ad523",
+          "text": "Regular people pay the price to fit in, bite their tongues, and stay respectable."
+        },
+        {
+          "line_id": "L06827-2ebdb0",
+          "text": "Once they've paid that tax, they defend the fence themselves, because watching someone skip the line makes their own sacrifice feel stupid."
+        },
+        {
+          "line_id": "L06828-bd215e",
+          "text": "Peers end up policing each other for free."
+        }
+      ]
+    },
+    {
+      "p_id": "P1294-ad1447",
+      "docx_idx": 930,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Inside that setup, women end up acting as the day-to-day courtroom for hierarchy. Pregnancy and raising kids cost women",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 109,
+      "line_count": 9,
+      "lines": [
+        {
+          "line_id": "L06829-a9101c",
+          "text": "Inside that setup, women end up acting as the day-to-day courtroom for hierarchy."
+        },
+        {
+          "line_id": "L06830-a8d56a",
+          "text": "Pregnancy and raising kids cost women way more than men, so female attraction evolved a blunt radar for rank and stability."
+        },
+        {
+          "line_id": "L06831-c6475a",
+          "text": "They punish status-blindness fast."
+        },
+        {
+          "line_id": "L06832-3bc533",
+          "text": "Look at the old stories."
+        },
+        {
+          "line_id": "L06833-ac7e83",
+          "text": "Shamhat tames wild Enkidu with sex, bread, and beer."
+        },
+        {
+          "line_id": "L06834-a9a457",
+          "text": "Wendy pulls Peter Pan out of flying forever and drags him toward London bills and getting old."
+        },
+        {
+          "line_id": "L06835-27d3bd",
+          "text": "If you're a guy who doesn't run social scripts naturally, women often feel like recruiting officers for the system."
+        },
+        {
+          "line_id": "L06836-e5ce68",
+          "text": "Pass her test and the village hands you a collar with a mortgage."
+        },
+        {
+          "line_id": "L06837-25d1ea",
+          "text": "Fail it and you're pushed to the edge."
+        }
+      ]
+    },
+    {
+      "p_id": "P1295-3f58b9",
+      "docx_idx": 931,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Still, her bluntness does real biological work. Left alone, an undomesticated guy stays parked in pure potential. He col",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 115,
+      "line_count": 8,
+      "lines": [
+        {
+          "line_id": "L06838-d8822b",
+          "text": "Still, her bluntness does real biological work."
+        },
+        {
+          "line_id": "L06839-fc8e55",
+          "text": "Left alone, an undomesticated guy stays parked in pure potential."
+        },
+        {
+          "line_id": "L06840-15bcf8",
+          "text": "He collects imaginary futures and refuses to pick one job or one narrow grind, because choosing kills off the other ninety-nine fantasies."
+        },
+        {
+          "line_id": "L06841-d21e32",
+          "text": "Medicine actually has a name for what happens when raw potential refuses to pick a lane: a teratoma."
+        },
+        {
+          "line_id": "L06842-ab2e01",
+          "text": "When an embryonic stem cell refuses to turn into a normal organ inside an adult body, it turns into a tumor growing random hair and teeth."
+        },
+        {
+          "line_id": "L06843-74c6cf",
+          "text": "At nineteen, keeping options open is healthy."
+        },
+        {
+          "line_id": "L06844-fccb04",
+          "text": "Past thirty, hoarding unbuilt potential rots into self-hate."
+        },
+        {
+          "line_id": "L06845-ecc2b3",
+          "text": "Reality cuts through that fantasy by forcing you to pick one concrete thing and pay the price."
+        }
+      ]
+    },
+    {
+      "p_id": "P1296-61d06e",
+      "docx_idx": 932,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Modern life gives you two easy traps instead. If you hate the real courtroom, the market sells you porn, video games, an",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 93,
+      "line_count": 5,
+      "lines": [
+        {
+          "line_id": "L06846-83ff95",
+          "text": "Modern life gives you two easy traps instead."
+        },
+        {
+          "line_id": "L06847-df1df5",
+          "text": "If you hate the real courtroom, the market sells you porn, video games, and online echo chambers."
+        },
+        {
+          "line_id": "L06848-41c99b",
+          "text": "Digital comfort fakes winning and sex without making you risk a real bruise."
+        },
+        {
+          "line_id": "L06849-13df80",
+          "text": "It lets you smurf on easy mode against weak opponents or lecture gullible followers online so you can feel sharp without entering a room where you might lose."
+        },
+        {
+          "line_id": "L06850-905c33",
+          "text": "If you do obey the village, you get student debt and thirty-year mortgages tied so tightly to your self-worth that burning out feels like a personal sin."
+        }
+      ]
+    },
+    {
+      "p_id": "P1297-842c75",
+      "docx_idx": 933,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "framework",
+      "load_bearing_rank": 9,
+      "voice_protected": false,
+      "summary": "Real mastery looks like a standard Bell Curve. Both extreme ends arrive at almost the exact same simple posture, while t",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 8.0,
+      "word_count": 89,
+      "line_count": 5,
+      "lines": [
+        {
+          "line_id": "L06851-0d2414",
+          "text": "Real mastery looks like a standard Bell Curve."
+        },
+        {
+          "line_id": "L06852-d113b4",
+          "text": "Both extreme ends arrive at almost the exact same simple posture, while the crowded middle burns itself out chasing status and obeying the moral script."
+        },
+        {
+          "line_id": "L06853-acbf80",
+          "text": "On the left tail sits the feral Wild Child, undomesticated from the start."
+        },
+        {
+          "line_id": "L06854-05e481",
+          "text": "In the middle peak sits the stressed-out Domesticated Camel, begging everyone to respect the hierarchy and care what the herd thinks."
+        },
+        {
+          "line_id": "L06855-ca4f68",
+          "text": "On the right tail sits the Armed Child, who went through the grind, learned the rules cold, and dropped the worship anyway."
+        }
+      ],
+      "image": "ASSET:armed_child_bell_curve.jpg",
+      "image_alt": "Midwit Bell Curve meme comparing the feral Wild Child on the left tail, the stressed Domesticated Camel in the middle, and the post-camel Armed Child on the right tail.",
+      "image_caption": "Wild Child (Pre-Camel · Feral) -> Domesticated Camel (Stuck in Consensus) -> Armed Child (Post-Camel · Mastery)."
+    },
+    {
+      "p_id": "P1298-6c5c9a",
+      "docx_idx": 934,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Years ago, a guy on the left tail answered straight to cold winters and predators. Nature kept him sharp automatically.",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 118,
+      "line_count": 8,
+      "lines": [
+        {
+          "line_id": "L06856-715287",
+          "text": "Years ago, a guy on the left tail answered straight to cold winters and predators."
+        },
+        {
+          "line_id": "L06857-352acd",
+          "text": "Nature kept him sharp automatically."
+        },
+        {
+          "line_id": "L06858-096a6c",
+          "text": "You either became competent fast or you died young."
+        },
+        {
+          "line_id": "L06859-38a539",
+          "text": "That option is gone now."
+        },
+        {
+          "line_id": "L06860-a3700e",
+          "text": "Every forest is zoned land backed by police."
+        },
+        {
+          "line_id": "L06861-d78192",
+          "text": "If you try living on the left tail today without building real-world leverage first, you just become a grown guy living off parents' Wi-Fi while pretending to be free."
+        },
+        {
+          "line_id": "L06862-d5fb89",
+          "text": "Seeing through the rules with zero power behind you leaves you broke outside while ordinary domesticated guys coordinate in groups and run the machinery."
+        },
+        {
+          "line_id": "L06863-06fa7f",
+          "text": "The actual path only moves forward: Wild Child into Camel for mass, Camel into Lion for independence, Lion into Armed Child for control."
+        }
+      ]
+    },
+    {
+      "p_id": "P1299-098c92",
+      "docx_idx": 935,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "You can't jump straight from Wild Child to Lion. Someone who refuses boring physical work loses touch with how reality w",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 74,
+      "line_count": 5,
+      "lines": [
+        {
+          "line_id": "L06864-20b4b3",
+          "text": "You can't jump straight from Wild Child to Lion."
+        },
+        {
+          "line_id": "L06865-29ed58",
+          "text": "Someone who refuses boring physical work loses touch with how reality works and ends up depending on everyone else to keep the lights on."
+        },
+        {
+          "line_id": "L06866-46401c",
+          "text": "The Camel stage is where you endure repetition and learn how consequences land."
+        },
+        {
+          "line_id": "L06867-1eca9d",
+          "text": "Guys hate how humiliating the Camel looks, so they try skipping straight to acting tough."
+        },
+        {
+          "line_id": "L06868-e625e4",
+          "text": "Refusing a game you've never learned how to play is just a tantrum."
+        }
+      ]
+    },
+    {
+      "p_id": "P1300-88b178",
+      "docx_idx": 936,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Getting through the Camel stage also means dropping free-will fairy tales. There's no magic voice inside your head that",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 76,
+      "line_count": 5,
+      "lines": [
+        {
+          "line_id": "L06869-35071a",
+          "text": "Getting through the Camel stage also means dropping free-will fairy tales."
+        },
+        {
+          "line_id": "L06870-4de585",
+          "text": "There's no magic voice inside your head that can flip your biology overnight with a motivational speech."
+        },
+        {
+          "line_id": "L06871-00c15a",
+          "text": "You can teach a fox which steel traps to avoid."
+        },
+        {
+          "line_id": "L06872-e7e7da",
+          "text": "No lecture will ever stop it from wanting chickens."
+        },
+        {
+          "line_id": "L06873-49a964",
+          "text": "Real change runs on boring levers: rearranging the incentives in front of you, cutting vanity and petty grudges, and repeating plain daily habits until they stick in your blood."
+        }
+      ]
+    },
+    {
+      "p_id": "P1301-3688d9",
+      "docx_idx": 937,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Undomesticated guys fail the Camel stage when they try masking, running normal social software on hardware that hates it",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 95,
+      "line_count": 6,
+      "lines": [
+        {
+          "line_id": "L06874-350904",
+          "text": "Undomesticated guys fail the Camel stage when they try masking, running normal social software on hardware that hates it."
+        },
+        {
+          "line_id": "L06875-0a2d85",
+          "text": "Masking burns huge energy and turns you into a clumsy, bitter Camel who loses to people who run that script naturally."
+        },
+        {
+          "line_id": "L06876-2e26c3",
+          "text": "The smarter play is treating the Camel phase like hostile infiltration."
+        },
+        {
+          "line_id": "L06877-7de633",
+          "text": "Read social hierarchy like an external API manual."
+        },
+        {
+          "line_id": "L06878-98ab90",
+          "text": "Learn the exact buttons needed to pull money and skill, press them manually, and keep your own head unhypnotized."
+        },
+        {
+          "line_id": "L06879-4fdf60",
+          "text": "Use institutions while they serve your work and walk out the moment they turn into a leash."
+        }
+      ]
+    },
+    {
+      "p_id": "P1302-c0f72d",
+      "docx_idx": 938,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "That's what domestication is actually good for: compression. Raw male aggression and drive are just fuel. Old medieval c",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 78,
+      "line_count": 7,
+      "lines": [
+        {
+          "line_id": "L06880-c99ecb",
+          "text": "That's what domestication is actually good for: compression."
+        },
+        {
+          "line_id": "L06881-bb4402",
+          "text": "Raw male aggression and drive are just fuel."
+        },
+        {
+          "line_id": "L06882-4693bc",
+          "text": "Old medieval churches carved the naked, club-swinging Wild Man right onto the stone bowl used for baptizing babies."
+        },
+        {
+          "line_id": "L06883-76ee09",
+          "text": "They put him there because civilization exists to contain force."
+        },
+        {
+          "line_id": "L06884-c1ea90",
+          "text": "Erase the Wild Man and you get someone helpless."
+        },
+        {
+          "line_id": "L06885-c59c9b",
+          "text": "Leave him uncontained and he tears his own life apart."
+        },
+        {
+          "line_id": "L06886-6a5f6a",
+          "text": "Pack that force inside boring routine and narrow craft, and it turns into real competence."
+        }
+      ]
+    },
+    {
+      "p_id": "P1303-236c3d",
+      "docx_idx": 939,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "The main reason a smart undomesticated guy dodges the Camel grind is simple: he refuses to pay a cost without a guarante",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 143,
+      "line_count": 10,
+      "lines": [
+        {
+          "line_id": "L06887-667d80",
+          "text": "The main reason a smart undomesticated guy dodges the Camel grind is simple: he refuses to pay a cost without a guaranteed payout."
+        },
+        {
+          "line_id": "L06888-cd7607",
+          "text": "He wants a cosmic contract promising that if he closes ninety-nine doors and commits to one dull road, the universe will make him great."
+        },
+        {
+          "line_id": "L06889-b8e785",
+          "text": "Nature doesn't keep a karma spreadsheet."
+        },
+        {
+          "line_id": "L06890-675d7e",
+          "text": "Gravity hits everyone the same."
+        },
+        {
+          "line_id": "L06891-3ebd93",
+          "text": "That's why the Bhagavad Gita cuts straight through that hesitation."
+        },
+        {
+          "line_id": "L06892-44f71f",
+          "text": "At the start of the war, Arjuna freezes over family prestige and conventional guilt."
+        },
+        {
+          "line_id": "L06893-62adbd",
+          "text": "Krishna tears up the moral safety net and tells him to fight his specific battle without demanding a trophy or clean hands."
+        },
+        {
+          "line_id": "L06894-297c37",
+          "text": "You price the worst-case loss upfront before taking step one."
+        },
+        {
+          "line_id": "L06895-020036",
+          "text": "Once you accept that bill with open eyes, failure stops feeling like tragedy and turns into plain data."
+        },
+        {
+          "line_id": "L06896-dafcd8",
+          "text": "Even if you miss the peak, the climb pays for itself."
+        }
+      ]
+    },
+    {
+      "p_id": "P1304-79b02f",
+      "docx_idx": 940,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "The old Hanuman myth makes the same point. Raw power without judgment is dangerous, so the toddler who tries swallowing",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 67,
+      "line_count": 4,
+      "lines": [
+        {
+          "line_id": "L06897-b40e8c",
+          "text": "The old Hanuman myth makes the same point."
+        },
+        {
+          "line_id": "L06898-c6946b",
+          "text": "Raw power without judgment is dangerous, so the toddler who tries swallowing the sun gets cursed to forget his own strength."
+        },
+        {
+          "line_id": "L06899-1a72d0",
+          "text": "That amnesia forces him to spend years working humbly as a Camel in service of someone else."
+        },
+        {
+          "line_id": "L06900-ad56b5",
+          "text": "Only when an ocean actually needs crossing does his memory come back, and that wild force returns as sharp, usable skill."
+        }
+      ]
+    },
+    {
+      "p_id": "P1305-dae055",
+      "docx_idx": 941,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "Pop philosophy paints Nietzsche's final Child stage like a goofy, carefree mascot. Real amnesia doesn't come back. After",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 102,
+      "line_count": 7,
+      "lines": [
+        {
+          "line_id": "L06901-f904e3",
+          "text": "Pop philosophy paints Nietzsche's final Child stage like a goofy, carefree mascot."
+        },
+        {
+          "line_id": "L06902-33e44f",
+          "text": "Real amnesia doesn't come back."
+        },
+        {
+          "line_id": "L06903-4f9f1e",
+          "text": "After you survive the Camel grind and kill off herd morality, you never reset to innocent."
+        },
+        {
+          "line_id": "L06904-76c152",
+          "text": "You end up with simple outward habits backed by the scarred nerves of someone who's been hit."
+        },
+        {
+          "line_id": "L06905-70b8cb",
+          "text": "Think of Akira Sato in The Fable."
+        },
+        {
+          "line_id": "L06906-409675",
+          "text": "Trained to lethal extremes, he lives like an odd minimalist guy who burns his tongue on hot food, draws terrible sketches, and avoids status games."
+        },
+        {
+          "line_id": "L06907-fdb963",
+          "text": "Underneath that calm sits a capability for force he can switch on in one second if reality asks for it."
+        }
+      ]
+    },
+    {
+      "p_id": "P1306-d97b88",
+      "docx_idx": 942,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "argument",
+      "load_bearing_rank": 7,
+      "voice_protected": false,
+      "summary": "At the right tail, you still face one honest choice. Calling both options the same is a lie. The unbraked path is pure c",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 119,
+      "line_count": 7,
+      "lines": [
+        {
+          "line_id": "L06908-5cdf41",
+          "text": "At the right tail, you still face one honest choice."
+        },
+        {
+          "line_id": "L06909-349325",
+          "text": "Calling both options the same is a lie."
+        },
+        {
+          "line_id": "L06910-91180d",
+          "text": "The unbraked path is pure cold utility: mercy and ruthlessness are just tactical tools, and you step over anyone who gets in your way without anger or guilt."
+        },
+        {
+          "line_id": "L06911-56c440",
+          "text": "The chosen brake is a deliberate trade you make to live among other people without turning paranoid."
+        },
+        {
+          "line_id": "L06912-020d4d",
+          "text": "You keep the exact same cold eyesight on incentives and drop grudges fast because they waste energy."
+        },
+        {
+          "line_id": "L06913-236673",
+          "text": "On top of that, you consciously set a floor against pointless cruelty alongside a few people you refuse to abandon."
+        },
+        {
+          "line_id": "L06914-786211",
+          "text": "You set that floor for clarity and sanity, never out of moral guilt or begging the crowd for approval."
+        }
+      ]
+    },
+    {
+      "p_id": "P1307-c8fa5e",
+      "docx_idx": 943,
+      "zone": "zone_07",
+      "section": "CH09",
+      "section_title": "Chapter 9: Philosophy as a Way of Life",
+      "subheading": "The Armed Child",
+      "is_heading": false,
+      "role": "transition",
+      "load_bearing_rank": 5,
+      "voice_protected": false,
+      "summary": "There's a quiet asymmetry sitting on that Bell Curve. A neurotypical guy has to fight his own wiring just to stop caring",
+      "concepts_introduced": [],
+      "concepts_referenced": [],
+      "depends_on": [],
+      "sets_up": [],
+      "key_lines": [],
+      "structural_flags": [],
+      "in_degree": 0,
+      "out_degree": 0,
+      "composite_score": 6.5,
+      "word_count": 133,
+      "line_count": 8,
+      "lines": [
+        {
+          "line_id": "L06915-be9346",
+          "text": "There's a quiet asymmetry sitting on that Bell Curve."
+        },
+        {
+          "line_id": "L06916-337c0f",
+          "text": "A neurotypical guy has to fight his own wiring just to stop caring what the room thinks."
+        },
+        {
+          "line_id": "L06917-f05958",
+          "text": "An undomesticated guy already lacks the leash."
+        },
+        {
+          "line_id": "L06918-ce036d",
+          "text": "If you survive the Camel's grind without rotting into resentment, that exact wiring gives you a head start on becoming the Armed Child."
+        },
+        {
+          "line_id": "L06919-92c0f1",
+          "text": "The bill is permanent distance."
+        },
+        {
+          "line_id": "L06920-d12447",
+          "text": "Like the medieval Wild Man of Orford, who slipped past the nets, swam back to shore once out of loneliness, stared at the villagers, and vanished back into the cold sea, you can trade in the village and build inside its economy."
+        },
+        {
+          "line_id": "L06921-27f32e",
+          "text": "What stays gone forever is the sleepy comfort of feeling fully part of the crowd."
+        },
+        {
+          "line_id": "L06922-cc2ef0",
+          "text": "You're still a wild animal who just figured out how to steal the zoo's keys."
         }
       ]
     },

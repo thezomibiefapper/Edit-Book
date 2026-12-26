@@ -220,7 +220,21 @@ def main():
         for e in lex.get("entries", []) if e.get("spine_tier") == "pillar"
     ]
 
-    # Slim book_graph slightly (strip zone_structural_notes & audit to save space, keep all 1288 paras, 6798 lines, 1493 key_lines, 1476 edges, 380 lexicon)
+    # Inline any paragraph image markers ("ASSET:filename.jpg") as data URIs
+    assets_dir = REPO_ROOT / "assets"
+    mime_map = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+    for _p in bg["paragraphs"]:
+        _img = _p.get("image")
+        if isinstance(_img, str) and _img.startswith("ASSET:"):
+            _name = _img.split(":", 1)[1].strip()
+            _path = assets_dir / _name
+            if _path.is_file():
+                _mime = mime_map.get(_path.suffix.lower(), "image/jpeg")
+                _b64 = base64.b64encode(_path.read_bytes()).decode("ascii")
+                _p["image"] = f"data:{_mime};base64,{_b64}"
+                print(f"Inlined image asset {_name} ({len(_b64):,} b64 chars) into {_p['p_id']}")
+
+    # Slim book_graph slightly (strip zone_structural_notes & audit to save space, keep all paras & lines)
     bg_slim = {
         "manuscript": bg.get("manuscript", "ANTI-PHILOSOPHY v28"),
         "stats": bg.get("stats", {}),
