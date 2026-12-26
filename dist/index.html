@@ -8014,17 +8014,35 @@ html[data-theme="parchment"] body #work-mode .wm-word.is-speaking {
 /* ============================================================================
  * V10.0 — Zero-Bloat Studio + Fullscreen Chapter Selector
  * ========================================================================== */
+html body #work-mode .wm-header {
+  gap: 8px !important;
+  padding: 0 12px !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+}
+html body #work-mode .wm-header-right {
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+}
+html body #work-mode .wm-hdr-action-btn,
+html body #work-mode .wm-exit-btn {
+  padding: 0 9px !important;
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+}
 html body #work-mode .wm-fs-section-select {
-  height: 32px !important;
-  max-width: 220px !important;
-  min-width: 140px !important;
-  padding: 0 10px !important;
+  height: 30px !important;
+  max-width: 175px !important;
+  min-width: 100px !important;
+  flex: 0 1 175px !important;
+  padding: 0 8px !important;
   border-radius: 8px !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   background: #14171f !important;
   color: #f4f4f6 !important;
   font-family: var(--wm-font-sans-modern) !important;
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
 }
@@ -8043,11 +8061,13 @@ html[data-theme="parchment"] body #work-mode .wm-fs-section-select {
 html body #work-mode #wmp-filter-bar,
 html body #work-mode #wm-triage-queue-bar,
 html body #work-mode #wm-kb-hint,
+html body #work-mode .wm-big-nav-hints,
 html body #work-mode .wm-title-badge,
 html body #work-mode #wm-header-sub,
-html body #work-mode #wmp-cruise-btn,
-html body #work-mode #wmp-focus-btn,
-html body #work-mode #wmp-budget-pill,
+html body #work-mode .wm-flow-group,
+html body #work-mode #wm-cruise-pill,
+html body #work-mode #wm-spotlight-btn,
+html body #work-mode #wm-word-budget-pill,
 html body #work-mode .wm-para-actions .wm-voice-boost-btn,
 html body #work-mode .wm-para-actions .wml-para-btn.is-stream {
   display: none !important;
