@@ -3417,7 +3417,7 @@
       '#work-mode .wml-vcard.is-ai-card { border-color: rgba(56,189,248,0.34); background: rgba(16,20,28,0.92); }',
       '#work-mode .wml-vcard.is-ai-card.is-latest { border-color: rgba(56,189,248,0.65); }',
       '#work-mode .wm-para.is-wml-swapped { border-left: 3px solid #38bdf8 !important; background: rgba(56,189,248,0.04) !important; }',
-      '#work-mode .wml-swap-pill { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); letter-spacing: 0.04em; }',
+      '#work-mode .wml-swap-pill { display: table; align-items: center; gap: 5px; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); letter-spacing: 0.04em; }',
       '#work-mode .wml-para-btn.is-default { border-color: rgba(255,255,255,0.28); color: #e5e7eb; background: rgba(255,255,255,0.06); }',
       '#work-mode .wml-para-btn.is-default:hover { border-color: #7dd3fc; color: #7dd3fc; }',
       '#work-mode .wml-para-btn.is-default.is-hidden { display: none !important; }',
