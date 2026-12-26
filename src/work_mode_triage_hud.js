@@ -1022,23 +1022,6 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       boostVoice();
-    } else if (key === 'f' && e.shiftKey) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (global.WorkModeLab && typeof global.WorkModeLab.open === 'function') {
-        var lv = readActiveFromDom();
-        global.WorkModeLab.open('variety', { p_id: lv.pid || state.activePid, text: lv.text || state.activeText, para: lv.para || state.activePara });
-      }
-    } else if (key === 'f') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      createVariation();
-    } else if (key === 'd') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (global.WorkModeLab && typeof global.WorkModeLab.restoreDefault === 'function') {
-        global.WorkModeLab.restoreDefault();
-      }
     } else if (key === 'b') {
       e.preventDefault();
       e.stopImmediatePropagation();

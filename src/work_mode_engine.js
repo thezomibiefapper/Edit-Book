@@ -3354,8 +3354,42 @@
     }
     if (key === 'Tab' || /^F\d+$/.test(key)) return;
 
+    // Variation Forge & Restore Default: Shift+/ (?), or F to generate; Shift+F opens drawer; D restores original
+    if (e.shiftKey && (key === '?' || key === '/' || e.code === 'Slash')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.quickVariation === 'function') {
+        global.WorkModeLab.quickVariation();
+      }
+      return;
+    }
+    if (low === 'f' && e.shiftKey) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.open === 'function') {
+        global.WorkModeLab.open('variety');
+      }
+      return;
+    }
+    if (low === 'f' && !e.shiftKey) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.quickVariation === 'function') {
+        global.WorkModeLab.quickVariation();
+      }
+      return;
+    }
+    if (low === 'd' && !e.shiftKey) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.restoreDefault === 'function') {
+        global.WorkModeLab.restoreDefault();
+      }
+      return;
+    }
+
     // New Work Mode hotkeys: Jump palette, Compose, Queue, Theme
-    if (low === 'g' || key === '/') {
+    if (low === 'g' || (key === '/' && !e.shiftKey)) {
       e.preventDefault();
       e.stopImmediatePropagation();
       openJump();

@@ -3610,7 +3610,7 @@
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
-        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (F)">\u2728 Var <kbd>F</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>⇧/</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
         '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
       '</div>';
@@ -4469,7 +4469,7 @@
           b.textContent = '\u2713 ' + doneSec;
         } else {
           b.classList.remove('wml-is-done');
-          b.innerHTML = isSmall ? '\u2728 Var <kbd>F</kbd>' : '\u2728 Create Variation';
+          b.innerHTML = isSmall ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
         }
       }
       if (doneSec) {
@@ -4479,7 +4479,7 @@
           var dBtns = liveDone.querySelectorAll('[data-wml-open="variety"]');
           for (var k = 0; k < dBtns.length; k++) {
             dBtns[k].classList.remove('wml-is-done');
-            dBtns[k].innerHTML = dBtns[k].classList.contains('wml-ii-btn') ? '\u2728 Var <kbd>F</kbd>' : '\u2728 Create Variation';
+            dBtns[k].innerHTML = dBtns[k].classList.contains('wml-ii-btn') ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
           }
         }, 2200);
       }
