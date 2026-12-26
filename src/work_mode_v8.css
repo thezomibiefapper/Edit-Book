@@ -1436,85 +1436,119 @@ html[data-theme="midnight"] #work-mode #wmc-root .wmc-card {
 }
 
 /* ----------------------------------------------------------------------------
-   9. V8.2 MODERN HIGH-IMPACT UI, RIGHT-PANEL COLLAPSE & FULL-SCREEN FOCUS
-   Replaces dusty serif book styling inside Work Mode with crisp modern sans
-   (Instrument Sans / Plus Jakarta Sans + JetBrains Mono), plus collapsible
-   right inspector column & distraction-free full-screen focus mode.
+   9. V8.3 MODERN HIGH-IMPACT UI (LINEAR / RAYCAST STYLE), COLLAPSE & FULLSCREEN
+   Overrides --font-serif / --font-display & dusty sepia colors inside #work-mode
+   so the entire editing studio feels razor-sharp, modern, and effortless.
    -------------------------------------------------------------------------- */
-#work-mode {
+html body #work-mode {
+  --font-display: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  --font-serif: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  --font-sans: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace !important;
   --wm-font-sans-modern: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --wm-font-mono-modern: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   font-family: var(--wm-font-sans-modern) !important;
 }
 
-/* Modern sleek carbon-zinc Obsidian surface instead of dusty warm-brown */
-html:not([data-theme="parchment"]):not([data-theme="midnight"]) #work-mode,
-html[data-theme="obsidian"] #work-mode {
-  --bg-canvas: #0b0c10;
-  --bg-panel: #111319;
-  --wm-card-bg: #151821;
-  --wm-card-border: rgba(255, 255, 255, 0.09);
-  --wm-glass-bg: rgba(15, 17, 23, 0.92);
-  --wm-ink-primary: #f4f6fb;
-  --wm-ink-secondary: #b9c0d0;
-  --wm-ink-muted: #7f8799;
-  --wm-accent-gold: #f5b942;
+/* Crisp modern slate-blue-black palette (replaces dusty museum sepia) */
+html:not([data-theme="parchment"]) body #work-mode {
+  --bg-canvas: #090b10 !important;
+  --bg-panel: #0f1219 !important;
+  --bg-card: #151923 !important;
+  --bg-input: #0c0f15 !important;
+  --wm-card-bg: #151923 !important;
+  --wm-card-border: rgba(148, 163, 184, 0.16) !important;
+  --wm-glass-bg: rgba(12, 15, 22, 0.96) !important;
+  --wm-ink-primary: #f8fafc !important;
+  --wm-ink-secondary: #cbd5e1 !important;
+  --wm-ink-muted: #8b98ae !important;
+  --wm-accent-gold: #38bdf8 !important;
+  --accent-gold: #38bdf8 !important;
+  --accent-gold-dim: rgba(56, 189, 248, 0.15) !important;
+  --border-subtle: rgba(148, 163, 184, 0.14) !important;
+  --border-strong: rgba(56, 189, 248, 0.42) !important;
+  --wm8-gold-ink: #7dd3fc !important;
+  --wm8-gold-bg: rgba(56, 189, 248, 0.16) !important;
+  --wm8-gold-border: rgba(56, 189, 248, 0.5) !important;
+  --wm8-gold-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+  --wm8-gold-btn-ink: #ffffff !important;
 }
 
-html:not([data-theme="parchment"]):not([data-theme="midnight"]) #work-mode .wm-shell,
-html[data-theme="obsidian"] #work-mode .wm-shell {
+html:not([data-theme="parchment"]) body #work-mode .wm-shell {
   background:
-    radial-gradient(900px 420px at 8% -14%, rgba(245, 185, 66, 0.065), transparent 60%),
-    radial-gradient(760px 380px at 94% -8%, rgba(56, 189, 248, 0.05), transparent 58%),
-    #0b0c10 !important;
+    radial-gradient(960px 460px at 6% -12%, rgba(56, 189, 248, 0.11), transparent 60%),
+    radial-gradient(820px 420px at 95% -8%, rgba(99, 102, 241, 0.09), transparent 58%),
+    #090b10 !important;
 }
 
-/* Crisp bold modern header & typography (no archaic museum serif) */
-#work-mode .wm-title {
+html:not([data-theme="parchment"]) body #work-mode .wm-header {
+  background: rgba(11, 14, 21, 0.96) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+
+/* Force modern sans typography on EVERY paragraph, line & heading in Work Mode */
+html body #work-mode .wm-title {
   font-family: var(--wm-font-sans-modern) !important;
-  font-size: 16px !important;
+  font-size: 15.5px !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
-  text-transform: none !important;
+  color: #f8fafc !important;
+}
+html[data-theme="parchment"] body #work-mode .wm-title {
+  color: #1c1917 !important;
 }
 
-#work-mode .wm-stage-card,
-#work-mode .wm-prose,
-#work-mode .wm-para-text,
-#work-mode .wm-line-text,
-#work-mode #wm-reader-stage p,
-#work-mode #wm-reader-stage .wm-text,
-#work-mode #wm-reader-stage blockquote,
-#work-mode .wm-item-text,
-#work-mode .wm-unit-text {
+html body #work-mode .wm-para-text,
+html body #work-mode .wm-line-text,
+html body #work-mode .wm-stage-card,
+html body #work-mode #wm-reader-stage p,
+html body #work-mode #wm-reader-stage blockquote {
   font-family: var(--wm-font-sans-modern) !important;
   font-weight: 450 !important;
-  letter-spacing: -0.008em !important;
-  line-height: 1.62 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.58 !important;
 }
 
-#work-mode #wm-reader-stage h1,
-#work-mode #wm-reader-stage h2,
-#work-mode #wm-reader-stage h3,
-#work-mode .wm-unit-heading {
+html:not([data-theme="parchment"]) body #work-mode .wm-para-text,
+html:not([data-theme="parchment"]) body #work-mode .wm-line-text {
+  color: #f1f5f9 !important;
+}
+
+html:not([data-theme="parchment"]) body #work-mode .wm-para {
+  background: #121620 !important;
+  border: 1px solid rgba(148, 163, 184, 0.13) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="parchment"]) body #work-mode .wm-para.is-active,
+html:not([data-theme="parchment"]) body #work-mode .wm-line.is-active {
+  background: #171d2b !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  box-shadow: inset 3px 0 0 #38bdf8, 0 8px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+html body #work-mode #wm-reader-stage h1,
+html body #work-mode #wm-reader-stage h2,
+html body #work-mode #wm-reader-stage h3 {
   font-family: var(--wm-font-sans-modern) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.03em !important;
 }
 
-#work-mode .wm-pid,
-#work-mode .wm-lid,
-#work-mode .wm-hash,
-#work-mode .wm-meta-id,
-#work-mode kbd {
+html body #work-mode .wm-pid,
+html body #work-mode .wm-lid,
+html body #work-mode .wm-hash,
+html body #work-mode .wm-meta-id,
+html body #work-mode kbd {
   font-family: var(--wm-font-mono-modern) !important;
   font-variant-numeric: tabular-nums !important;
 }
 
 /* Crisp header action pills (Panel & Full Screen) */
-#work-mode .wm-hdr-action-btn {
+html body #work-mode .wm-hdr-action-btn {
   width: auto !important;
-  padding: 0 10px !important;
+  padding: 0 11px !important;
   height: 30px !important;
   border-radius: 8px !important;
   font-family: var(--wm-font-sans-modern) !important;
@@ -1523,34 +1557,36 @@ html[data-theme="obsidian"] #work-mode .wm-shell {
   letter-spacing: -0.005em !important;
   white-space: nowrap !important;
   gap: 5px !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: #f4f6fb !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  background: rgba(56, 189, 248, 0.08) !important;
+  color: #e0f2fe !important;
+  cursor: pointer !important;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease !important;
 }
-#work-mode .wm-hdr-action-btn:hover {
-  background: rgba(245, 185, 66, 0.14) !important;
-  border-color: rgba(245, 185, 66, 0.45) !important;
-  color: #f5b942 !important;
+html body #work-mode .wm-hdr-action-btn:hover {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
 }
-#work-mode .wm-hdr-action-btn[aria-pressed="true"] {
-  background: rgba(245, 185, 66, 0.2) !important;
-  border-color: rgba(245, 185, 66, 0.65) !important;
-  color: #fde09b !important;
+html body #work-mode .wm-hdr-action-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
 }
 
-html[data-theme="parchment"] #work-mode .wm-hdr-action-btn {
-  border-color: rgba(28, 25, 23, 0.18) !important;
-  background: rgba(28, 25, 23, 0.05) !important;
+html[data-theme="parchment"] body #work-mode .wm-hdr-action-btn {
+  border-color: rgba(28, 25, 23, 0.2) !important;
+  background: rgba(28, 25, 23, 0.06) !important;
   color: #1c1917 !important;
 }
 
-/* Right-hand inspector column collapse (S or \) */
-#work-mode.is-rail-collapsed .wm-body {
+/* Right-hand inspector column collapse (S or \) — beats .wmp-has-rail-width! */
+html body #work-mode.is-rail-collapsed .wm-body,
+html body #work-mode.is-rail-collapsed .wm-body.wmp-has-rail-width {
   grid-template-columns: minmax(0, 1fr) !important;
 }
-#work-mode.is-rail-collapsed .wm-rail,
-#work-mode.is-rail-collapsed #wmp-rail-resizer {
+html body #work-mode.is-rail-collapsed .wm-rail,
+html body #work-mode.is-rail-collapsed #wmp-rail-resizer {
   display: none !important;
   width: 0 !important;
   min-width: 0 !important;
@@ -1560,37 +1596,44 @@ html[data-theme="parchment"] #work-mode .wm-hdr-action-btn {
 }
 
 /* Distraction-Free Full-Screen Focus Mode (Z or ⛶ Full) */
-#work-mode.is-wm-fullscreen .wm-body {
+html body #work-mode.is-wm-fullscreen .wm-body,
+html body #work-mode.is-wm-fullscreen .wm-body.wmp-has-rail-width {
   grid-template-columns: minmax(0, 1fr) !important;
 }
-#work-mode.is-wm-fullscreen .wm-rail,
-#work-mode.is-wm-fullscreen #wmp-rail-resizer,
-#work-mode.is-wm-fullscreen .wm-toolbar,
-#work-mode.is-wm-fullscreen #wmp-filter-bar,
-#work-mode.is-wm-fullscreen #wm-triage-queue-bar {
+html body #work-mode.is-wm-fullscreen .wm-rail,
+html body #work-mode.is-wm-fullscreen #wmp-rail-resizer,
+html body #work-mode.is-wm-fullscreen .wm-toolbar,
+html body #work-mode.is-wm-fullscreen #wmp-filter-bar,
+html body #work-mode.is-wm-fullscreen #wm-triage-queue-bar {
   display: none !important;
 }
-#work-mode.is-wm-fullscreen #wm-reader-stage {
+html body #work-mode.is-wm-fullscreen #wm-reader-stage {
   max-width: 960px !important;
   width: 100% !important;
   margin: 0 auto !important;
   padding: 28px 36px 84px !important;
 }
-#work-mode.is-wm-fullscreen .wm-unit-text,
-#work-mode.is-wm-fullscreen .wm-para-text,
-#work-mode.is-wm-fullscreen .wm-prose {
-  font-size: clamp(18px, 1.55vw, 22px) !important;
+html body #work-mode.is-wm-fullscreen .wm-para-text,
+html body #work-mode.is-wm-fullscreen .wm-line-text {
+  font-size: clamp(17px, 1.4vw, 21px) !important;
 }
 
-/* Make the bottom User Command pill ultra-clear & inviting */
-#work-mode #wmc-pill {
+/* Modern cyan accent on active buttons & User Command pill */
+html:not([data-theme="parchment"]) body #work-mode .wm-toggle-btn.is-active,
+html:not([data-theme="parchment"]) body #work-mode .wm-rail-tab.is-active {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-color: #7dd3fc !important;
+}
+html:not([data-theme="parchment"]) body #work-mode #wmc-pill {
   height: 36px !important;
   padding: 0 14px !important;
-  border-color: rgba(245, 185, 66, 0.5) !important;
-  background: rgba(18, 20, 27, 0.94) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 185, 66, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  background: #121723 !important;
+  color: #e0f2fe !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.2) !important;
   font-family: var(--wm-font-sans-modern) !important;
 }
-#work-mode #wmc-pill:hover {
-  background: rgba(245, 185, 66, 0.18) !important;
+html:not([data-theme="parchment"]) body #work-mode #wmc-pill:hover {
+  background: rgba(56, 189, 248, 0.22) !important;
 }

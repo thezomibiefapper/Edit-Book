@@ -3364,10 +3364,19 @@
     if (!rootEl) return;
     var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-rail-collapsed');
     rootEl.classList.toggle('is-rail-collapsed', next);
+    var bodyEl = rootEl.querySelector('.wm-body');
+    var railEl = rootEl.querySelector('.wm-rail');
+    var resizerEl = doc.getElementById('wmp-rail-resizer');
+    if (bodyEl) {
+      if (next) bodyEl.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important');
+      else if (!rootEl.classList.contains('is-wm-fullscreen')) bodyEl.style.removeProperty('grid-template-columns');
+    }
+    if (railEl) railEl.style.display = next ? 'none' : '';
+    if (resizerEl) resizerEl.style.display = next ? 'none' : '';
     var btn = $('wm-rail-collapse-btn');
     if (btn) {
       btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      btn.textContent = next ? '◨ Show' : '◧ Panel';
+      btn.textContent = next ? '◨ Show Panel' : '◧ Panel';
     }
     try {
       if (global.localStorage) global.localStorage.setItem('wm_rail_collapsed_v1', next ? '1' : '0');
@@ -3380,6 +3389,16 @@
     if (!rootEl) return;
     var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-wm-fullscreen');
     rootEl.classList.toggle('is-wm-fullscreen', next);
+    var bodyEl = rootEl.querySelector('.wm-body');
+    var railEl = rootEl.querySelector('.wm-rail');
+    var resizerEl = doc.getElementById('wmp-rail-resizer');
+    var hideRail = next || rootEl.classList.contains('is-rail-collapsed');
+    if (bodyEl) {
+      if (hideRail) bodyEl.style.setProperty('grid-template-columns', 'minmax(0, 1fr)', 'important');
+      else bodyEl.style.removeProperty('grid-template-columns');
+    }
+    if (railEl) railEl.style.display = hideRail ? 'none' : '';
+    if (resizerEl) resizerEl.style.display = hideRail ? 'none' : '';
     var btn = $('wm-fullscreen-btn');
     if (btn) {
       btn.setAttribute('aria-pressed', next ? 'true' : 'false');
