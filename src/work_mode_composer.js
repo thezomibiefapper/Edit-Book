@@ -57,7 +57,7 @@
       label: 'User Commands',
       action: 'COMMENT',
       unlockedOnly: false,
-      placeholder: 'Ramble your commentary on this para or line… (Enter to send to Sheet, Shift+Enter for newline)',
+      placeholder: 'Write a command or note for this para…',
       title: 'Direct author commentary sent to User Commands tab (accepted on locked targets)',
       aliases: ['user command', 'user commands', 'user_command', 'user_commands', 'comment', 'note', 'ramble']
     },

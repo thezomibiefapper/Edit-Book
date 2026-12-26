@@ -1999,6 +1999,213 @@ html body #work-mode .wm-fs-section-select {
   html body #work-mode .wm-title { display: none !important; }
   html body #work-mode .wm-fs-section-select { max-width: 150px !important; min-width: 90px !important; }
 }
+
+/* ============================================================================
+ * V12.0 — Sleek Gemini-Style Floating Command Box
+ * ========================================================================== */
+html body #work-mode #wmc-root {
+  max-width: min(680px, calc(100vw - 32px)) !important;
+  width: min(680px, calc(100vw - 32px)) !important;
+}
+html body #work-mode #wmc-root .wmc-card {
+  border-radius: 24px !important;
+  padding: 10px 14px 10px 16px !important;
+  background: rgba(24, 25, 30, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+  gap: 2px !important;
+}
+html body #work-mode #wmc-root .wmc-card:focus-within {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Whisper-quiet top row: soft target pill + subtle ghost tabs */
+html body #work-mode #wmc-root .wmc-top {
+  padding: 0 2px 2px !important;
+  gap: 6px !important;
+  min-height: 26px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+html body #work-mode #wmc-root .wmc-target,
+html body #work-mode #wmc-root .wmc-target-pill,
+html body #work-mode #wmc-root .wmc-target > span {
+  font-family: var(--wm-font-mono-modern, ui-monospace, monospace) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-target > span {
+  color: rgba(0, 0, 0, 0.55) !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+html body #work-mode #wmc-root .wmc-tabs {
+  gap: 2px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body #work-mode #wmc-root .wmc-tabs button,
+html body #work-mode #wmc-root .wmc-tab {
+  appearance: none !important;
+  height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.42) !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: color 140ms ease, background 140ms ease !important;
+}
+html body #work-mode #wmc-root .wmc-tabs button:hover,
+html body #work-mode #wmc-root .wmc-tab:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+html body #work-mode #wmc-root .wmc-tabs button[aria-selected="true"],
+html body #work-mode #wmc-root .wmc-tabs button.is-active,
+html body #work-mode #wmc-root .wmc-tab.is-active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f4f4f6 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-tabs button {
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-tabs button.is-active,
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-tabs button[aria-selected="true"] {
+  background: rgba(0, 0, 0, 0.08) !important;
+  color: #111827 !important;
+}
+html body #work-mode #wmc-root .wmc-min-btn {
+  width: 24px !important;
+  height: 24px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.36) !important;
+  border-radius: 999px !important;
+}
+html body #work-mode #wmc-root .wmc-min-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f6 !important;
+}
+
+/* Seamless borderless textarea — NO box inside a box */
+html body #work-mode #wmc-root .wmc-body {
+  padding: 2px 2px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body #work-mode #wmc-root .wmc-textarea {
+  width: 100% !important;
+  min-height: 44px !important;
+  max-height: 160px !important;
+  padding: 8px 4px 6px !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #f3f4f6 !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  resize: none !important;
+}
+html body #work-mode #wmc-root .wmc-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.38) !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-textarea {
+  color: #111827 !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-textarea::placeholder {
+  color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Minimal sleek footer: quiet status dot on left, crisp circular send button on right */
+html body #work-mode #wmc-root .wmc-foot {
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+html body #work-mode #wmc-root .wmc-status-btn {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+  height: 26px !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  box-shadow: none !important;
+}
+html body #work-mode #wmc-root .wmc-status-btn:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-radius: 999px !important;
+}
+html body #work-mode #wmc-root .wmc-hist-btn {
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-family: var(--wm-font-sans-modern) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+}
+html body #work-mode #wmc-root .wmc-hist-btn:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #f4f4f6 !important;
+}
+html body #work-mode #wmc-root .wmc-send-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: #f4f4f6 !important;
+  color: #0f1115 !important;
+  box-shadow: none !important;
+  transition: transform 120ms ease, background 140ms ease, opacity 140ms ease !important;
+}
+html body #work-mode #wmc-root .wmc-send-btn:disabled {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.32) !important;
+  opacity: 1 !important;
+}
+html body #work-mode #wmc-root .wmc-send-btn:hover:not(:disabled) {
+  background: #ffffff !important;
+  transform: scale(1.04) !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-send-btn {
+  background: #111827 !important;
+  color: #ffffff !important;
+}
+html[data-theme="parchment"] body #work-mode #wmc-root .wmc-send-btn:disabled {
+  background: rgba(0, 0, 0, 0.08) !important;
+  color: rgba(0, 0, 0, 0.3) !important;
+}
 html body #work-mode .wm-fs-section-select:hover,
 html body #work-mode .wm-fs-section-select:focus {
   border-color: rgba(56, 189, 248, 0.6) !important;
