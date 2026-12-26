@@ -685,21 +685,9 @@ def main():
     }})();
   </script>
 
-  <script>{js_graph}</script>
-  <script>{js_models}</script>
-  <script>{js_xray}</script>
-  <script>{js_linelab}</script>
-  <script>{js_manuscript}</script>
   <script>{js_cloud}</script>
   <script>{js_dock}</script>
-  <script>{js_dialectic}</script>
   <script>{js_tts}</script>
-  <script>{js_ux}</script>
-  <script>{js_surgery}</script>
-  <script>{js_intuit}</script>
-  <script>{js_graph_phys}</script>
-  <script>{js_arg_xray}</script>
-  <script>{js_alien}</script>
   <script>{js_work_mode_composer}</script>
   <script>{js_work_mode_triage_hud}</script>
   <script>{js_work_mode_flow_tools}</script>
@@ -709,9 +697,6 @@ def main():
   <script>{js_work_mode_power}</script>
   <script>{js_work_mode_inline_studio}</script>
   <script>{js_work_mode_session_export}</script>
-  <script>{js_synaptic}</script>
-  <script>{js_quantum}</script>
-  <script>{js_oracle}</script>
 
   <script>
     // Bootstrap datasets, wire tabs + Cmd+K Command Palette
