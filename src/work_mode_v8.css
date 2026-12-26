@@ -2474,6 +2474,34 @@ html body #work-mode .wml-ii-btn.is-var {
   border-color: rgba(56, 189, 248, 0.35) !important;
   color: #bae6fd !important;
 }
+html body #work-mode .wml-ii-btn.is-sov {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  color: #fde68a !important;
+  background: rgba(251, 191, 36, 0.08) !important;
+}
+html body #work-mode .wml-ii-btn.is-sov:hover {
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  background: rgba(251, 191, 36, 0.16) !important;
+  color: #fef3c7 !important;
+}
+html body #work-mode .wml-para-btn.is-sovereign {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  color: #fde68a !important;
+  background: rgba(251, 191, 36, 0.08) !important;
+}
+html body #work-mode .wml-para-btn.is-sovereign:hover {
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  background: rgba(251, 191, 36, 0.18) !important;
+}
+html body #work-mode .wm-para.is-wml-swapped.is-wml-sov {
+  border-left: 3px solid #f59e0b !important;
+  background: rgba(251, 191, 36, 0.035) !important;
+}
+html body #work-mode .wml-swap-pill.is-sov {
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  background: rgba(251, 191, 36, 0.11) !important;
+}
 html body #work-mode .wml-ii-btn kbd {
   font-family: var(--wm-font-mono-modern, ui-monospace, monospace) !important;
   font-size: 8.5px !important;

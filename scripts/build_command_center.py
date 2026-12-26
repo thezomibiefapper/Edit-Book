@@ -284,6 +284,7 @@ def main():
     js_work_mode_composer = (MODS / "work_mode_composer.js").read_text(encoding="utf-8")
     js_work_mode = (MODS / "work_mode_engine.js").read_text(encoding="utf-8")
     js_work_mode_lab = (MODS / "work_mode_lab.js").read_text(encoding="utf-8")
+    js_sov_prompt = (MODS / "sovereign_finitude_prompt.js").read_text(encoding="utf-8")
     js_work_mode_intel = (MODS / "work_mode_intel.js").read_text(encoding="utf-8")
     js_work_mode_power = (MODS / "work_mode_power.js").read_text(encoding="utf-8")
     css_work_mode = (MODS / "work_mode.css").read_text(encoding="utf-8")
@@ -706,6 +707,7 @@ def main():
   <script>{js_work_mode_triage_hud}</script>
   <script>{js_work_mode_flow_tools}</script>
   <script>{js_work_mode}</script>
+  <script>{js_sov_prompt}</script>
   <script>{js_work_mode_lab}</script>
   <script>{js_work_mode_intel}</script>
   <script>{js_work_mode_power}</script>

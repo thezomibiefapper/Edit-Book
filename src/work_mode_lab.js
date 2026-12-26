@@ -89,11 +89,13 @@
     aiHistory: [],
     aiHistoryPid: '',
     aiHistoryByPid: {},
+    sovHistoryByPid: {},
     aiRequestSeq: 0,
     aiLastModel: '',
     aiTimerHandle: null,
     aiStartedAt: 0,
     aiLoadingPid: '',
+    aiLoadingMode: 'variety',
     paraSwaps: {},
     toastTimer: null,
     booted: false
@@ -3588,6 +3590,7 @@
     try { dna = scoreVoiceMatch(text).score; } catch (e) { dna = 0; }
     var slopCls = analysis.score >= 25 ? 'is-bad' : (analysis.score >= 15 ? 'is-warn' : 'is-ok');
     var triageTxt = locked ? 'VOICE-LOCKED' : (analysis.score >= 25 ? 'SURGERY' : (analysis.score >= 15 ? 'TIGHTEN' : 'CLEAN'));
+    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : 'VAR #') + swapped.num) : triageTxt;
     var triggerTxt = '';
     if (analysis.topTriggers && analysis.topTriggers.length && analysis.score >= 6) {
       triggerTxt = analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(' · ');
@@ -3599,7 +3602,7 @@
     return '' +
       '<div class="wml-ii-top">' +
         '<span class="wml-ii-lock ' + (locked ? 'is-locked' : 'is-open') + '">' + (locked ? '\uD83D\uDD12 LOCKED' : 'UNLOCKED') + '</span>' +
-        '<span class="wml-ii-tier ' + slopCls + '">' + esc(swapped ? ('VAR #' + swapped.num) : triageTxt) + '</span>' +
+        '<span class="wml-ii-tier ' + slopCls + '">' + esc(tierLabel) + '</span>' +
       '</div>' +
       '<div class="wml-ii-grid">' +
         '<div class="wml-ii-cell"><span class="wml-ii-k">SLOP</span><span class="wml-ii-v ' + slopCls + '">' + analysis.score + '%</span></div>' +
@@ -3610,7 +3613,8 @@
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
-        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>⇧/</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
         '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
       '</div>';
@@ -3630,7 +3634,14 @@
     info.innerHTML = buildInlineInfoHtml(pid, pObj, txt, sw);
   }
 
-  function applyInlineSwap(pid, newText, num, model) {
+  function swapPillHtml(sw) {
+    var isSov = sw && sw.mode === 'sovereign';
+    var cls = isSov ? 'wml-swap-pill is-sov' : 'wml-swap-pill';
+    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1)));
+    return '<div class="' + cls + '">' + lbl + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div>';
+  }
+
+  function applyInlineSwap(pid, newText, num, model, mode) {
     if (!pid || !newText || !doc) return;
     var wm = state.wmRoot || doc.getElementById('work-mode');
     if (!wm) return;
@@ -3639,16 +3650,19 @@
     var prev = state.paraSwaps[pid];
     var origHtml = prev ? prev.originalHtml : (textEl ? textEl.innerHTML : '');
     var origText = prev ? prev.originalText : (textEl ? normalizeSpace(textEl.textContent) : '');
-    state.paraSwaps[pid] = {
+    var sw = {
       originalHtml: origHtml,
       originalText: origText,
       currentText: newText,
       num: num || 1,
-      model: model || ''
+      model: model || '',
+      mode: mode || 'variety'
     };
+    state.paraSwaps[pid] = sw;
     if (paraEl && textEl) {
-      textEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(num || 1)) + (model ? (' · ' + esc(model)) : '') + ' · Preview Only</div><div>' + esc(newText) + '</div>';
+      textEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(newText) + '</div>';
       paraEl.classList.add('is-wml-swapped');
+      paraEl.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.remove('is-hidden');
       refreshInlineInfo(pid);
@@ -3664,6 +3678,7 @@
     if (rec && paraEl && textEl) {
       textEl.innerHTML = rec.originalHtml;
       paraEl.classList.remove('is-wml-swapped');
+      paraEl.classList.remove('is-wml-sov');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.add('is-hidden');
     }
@@ -3741,7 +3756,15 @@
         sBtn.title = 'Uncensored stream of consciousness draft (preview only)';
         sBtn.textContent = '\uD83D\uDD25 Raw Stream';
 
+        var sovBtn = doc.createElement('button');
+        sovBtn.type = 'button';
+        sovBtn.className = 'wml-para-btn is-sovereign';
+        sovBtn.setAttribute('data-wml-sovereign', pid);
+        sovBtn.title = 'Rewrite with Sovereign Finitude Philosophy Override + read aloud (Shift+.)';
+        sovBtn.textContent = '\u2694 Sovereign';
+
         actionBar.appendChild(vBtn);
+        actionBar.appendChild(sovBtn);
         actionBar.appendChild(dBtn);
         actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
@@ -3751,8 +3774,9 @@
         var sw = state.paraSwaps[pid];
         var swTextEl = el.querySelector('.wm-para-text');
         if (swTextEl) {
-          swTextEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(sw.num || 1)) + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div><div>' + esc(sw.currentText) + '</div>';
+          swTextEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(sw.currentText) + '</div>';
           el.classList.add('is-wml-swapped');
+          el.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
         }
       }
 
@@ -4329,6 +4353,22 @@
     return { system: sys, user: usr };
   }
 
+  function buildSovereignPrompt(originalText, prevOutputs) {
+    var sys = String(global.SOVEREIGN_FINITUDE_PROMPT || '').trim();
+    if (!sys) {
+      return buildAntiSlopPrompt(originalText, prevOutputs);
+    }
+    var usr = 'SOURCE PARAGRAPH (apply Philosophy Override + Style Lock from the Sovereign Finitude filter; overwrite any opposing philosophy completely; keep output concise and matched to paragraph scale):\n' + originalText;
+    if (prevOutputs && prevOutputs.length) {
+      usr += '\n\nPREVIOUS SOVEREIGN REWRITES (do NOT repeat their wording or sentence openings; hit the same worldview from a fresh angle):\n';
+      for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
+        usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
+      }
+    }
+    usr += '\nOutput ONLY the rewritten paragraph text now.';
+    return { system: sys, user: usr };
+  }
+
   function callAiProvider(promptObj, cfg, onDone) {
     if (typeof global.fetch !== 'function') {
       onDone(new Error('Browser fetch() unavailable.'), '');
@@ -4353,7 +4393,7 @@
       var payload = {
         systemInstruction: { parts: [{ text: promptObj.system }] },
         contents: [{ role: 'user', parts: [{ text: promptObj.user }] }],
-        generationConfig: { temperature: temp, maxOutputTokens: 1024 }
+        generationConfig: { temperature: temp, maxOutputTokens: 2048 }
       };
       var gOpts = {
         method: 'POST',
@@ -4393,7 +4433,7 @@
         body: JSON.stringify({
           model: oaiModel,
           temperature: temp,
-          max_tokens: 1024,
+          max_tokens: 2048,
           messages: [
             { role: 'system', content: promptObj.system },
             { role: 'user', content: promptObj.user }
@@ -4418,7 +4458,7 @@
     }
   }
 
-  function setInlineLoading(pid, on, doneSec) {
+  function setInlineLoading(pid, on, doneSec, mode) {
     if (state.aiTimerHandle) {
       global.clearInterval(state.aiTimerHandle);
       state.aiTimerHandle = null;
@@ -4429,17 +4469,30 @@
     var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
     if (!paraEl) return;
 
-    var varBtns = paraEl.querySelectorAll('[data-wml-open="variety"]');
+    var activeMode = mode || state.aiLoadingMode || 'variety';
+    var isSov = activeMode === 'sovereign';
+    var sel = isSov ? '[data-wml-sovereign]' : '[data-wml-open="variety"]';
+    var varBtns = paraEl.querySelectorAll(sel);
     var oldPill = paraEl.querySelector('.wml-loading-pill');
+
+    var resetBtn = function (b) {
+      var small = b.classList.contains('wml-ii-btn');
+      if (b.hasAttribute('data-wml-sovereign')) {
+        b.innerHTML = small ? '\u2694 Sov <kbd>\u21E7.</kbd>' : '\u2694 Sovereign';
+      } else {
+        b.innerHTML = small ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
+      }
+    };
 
     if (on) {
       state.aiStartedAt = Date.now();
       state.aiLoadingPid = pid;
+      state.aiLoadingMode = activeMode;
       var textEl = paraEl.querySelector('.wm-para-text');
       if (textEl && !oldPill) {
         var pill = doc.createElement('div');
-        pill.className = 'wml-swap-pill wml-loading-pill';
-        pill.textContent = '\u23F3 Generating AI Variation\u2026 0.0s';
+        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : 'wml-swap-pill wml-loading-pill';
+        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s');
         textEl.insertBefore(pill, textEl.firstChild);
       }
       var paintElapsed = function () {
@@ -4447,8 +4500,8 @@
         var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
         if (!liveEl) return;
         var p = liveEl.querySelector('.wml-loading-pill');
-        if (p) p.textContent = '\u23F3 Generating AI Variation\u2026 ' + sec;
-        var btns = liveEl.querySelectorAll('[data-wml-open="variety"]');
+        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : '\u23F3 Generating AI Variation\u2026 ') + sec;
+        var btns = liveEl.querySelectorAll(sel);
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.remove('wml-is-done');
           btns[i].classList.add('wml-is-generating');
@@ -4463,23 +4516,22 @@
       for (var j = 0; j < varBtns.length; j++) {
         var b = varBtns[j];
         b.classList.remove('wml-is-generating');
-        var isSmall = b.classList.contains('wml-ii-btn');
         if (doneSec) {
           b.classList.add('wml-is-done');
           b.textContent = '\u2713 ' + doneSec;
         } else {
           b.classList.remove('wml-is-done');
-          b.innerHTML = isSmall ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
+          resetBtn(b);
         }
       }
       if (doneSec) {
         global.setTimeout(function () {
           var liveDone = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
           if (!liveDone || state.aiLoadingPid === pid) return;
-          var dBtns = liveDone.querySelectorAll('[data-wml-open="variety"]');
+          var dBtns = liveDone.querySelectorAll(sel);
           for (var k = 0; k < dBtns.length; k++) {
             dBtns[k].classList.remove('wml-is-done');
-            dBtns[k].innerHTML = dBtns[k].classList.contains('wml-ii-btn') ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
+            resetBtn(dBtns[k]);
           }
         }, 2200);
       }
@@ -4490,6 +4542,8 @@
     opts = opts || {};
     var autoSpeak = !!opts.autoSpeak;
     var silentDrawer = !!opts.silentDrawer;
+    var mode = opts.mode === 'sovereign' ? 'sovereign' : 'variety';
+    var isSov = mode === 'sovereign';
     var cfg = getAiConfig();
     if (!cfg.apiKey) {
       state.aiConfigOpen = true;
@@ -4510,29 +4564,31 @@
       if (state.drawerOpen) renderDrawer();
       return;
     }
-    if (!state.aiHistoryByPid) state.aiHistoryByPid = {};
-    if (!Array.isArray(state.aiHistoryByPid[reqPid])) state.aiHistoryByPid[reqPid] = [];
-    state.aiHistory = state.aiHistoryByPid[reqPid];
-    state.aiHistoryPid = reqPid;
+    var histMap = isSov ? (state.sovHistoryByPid || (state.sovHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {}));
+    if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
+    if (!isSov) {
+      state.aiHistory = histMap[reqPid];
+      state.aiHistoryPid = reqPid;
+    }
 
     var seq = ++state.aiRequestSeq;
     var startedAt = Date.now();
     state.aiLoading = true;
     state.aiError = '';
     state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile');
-    setInlineLoading(reqPid, true);
+    setInlineLoading(reqPid, true, null, mode);
     if (!silentDrawer || state.drawerOpen) renderDrawer();
 
     var prev = [];
-    for (var i = 0; i < state.aiHistory.length; i++) prev.push(state.aiHistory[i].text);
-    var promptObj = buildAntiSlopPrompt(orig, prev);
+    for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
+    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : buildAntiSlopPrompt(orig, prev);
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq) return;
       var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
       state.aiLoading = false;
       if (err) {
-        setInlineLoading(reqPid, false);
+        setInlineLoading(reqPid, false, null, mode);
         state.aiError = String(err.message || err);
         showToast('AI error (' + elapsed + '): ' + state.aiError, true);
         if (state.drawerOpen) renderDrawer();
@@ -4548,10 +4604,11 @@
       var vBefore = scoreVoiceMatch(orig).score;
       var vAfter = scoreVoiceMatch(clean).score;
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
-      if (!Array.isArray(state.aiHistoryByPid[reqPid])) state.aiHistoryByPid[reqPid] = [];
-      var list = state.aiHistoryByPid[reqPid];
+      if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
+      var list = histMap[reqPid];
       var entry = {
         num: list.length + 1,
+        mode: mode,
         elapsed: elapsed,
         model: state.aiLastModel,
         provider: cfg.provider,
@@ -4569,18 +4626,21 @@
       };
       list.unshift(entry);
       if (list.length > 12) list.length = 12;
-      state.aiHistory = list;
-      state.aiHistoryPid = reqPid;
-      applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed);
-      setInlineLoading(reqPid, false, elapsed);
-      showToast('AI Variation #' + entry.num + ' ready in ' + elapsed + ' · Slop ' + entry.slopAfter + '% (F again, D Default)');
+      if (!isSov) {
+        state.aiHistory = list;
+        state.aiHistoryPid = reqPid;
+      }
+      applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed, mode);
+      setInlineLoading(reqPid, false, elapsed, mode);
+      showToast((isSov ? 'Sovereign #' : 'AI Variation #') + entry.num + ' ready in ' + elapsed + ' · Slop ' + entry.slopAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
     });
   }
 
-  function quickVariation(opts) {
+  function quickVariation(opts, forcedMode) {
     opts = opts || {};
+    var mode = forcedMode || opts.mode || 'variety';
     var wm = doc.getElementById('work-mode');
     if (wm && !wm.classList.contains('is-open') && global.WorkMode && typeof global.WorkMode.open === 'function') {
       global.WorkMode.open();
@@ -4609,7 +4669,11 @@
         state.activeText = live.para ? paraTextFromObj(live.para) : live.text;
       }
     }
-    triggerAiVariation({ autoSpeak: true, silentDrawer: true });
+    triggerAiVariation({ autoSpeak: true, silentDrawer: true, mode: mode });
+  }
+
+  function quickSovereign(opts) {
+    return quickVariation(opts, 'sovereign');
   }
 
   function restoreDefault(pid) {
@@ -4971,6 +5035,14 @@
           }, 0);
           return;
         }
+        var sovClick = t.closest('#wm-reader [data-wml-sovereign]');
+        if (sovClick) {
+          e.stopPropagation();
+          e.preventDefault();
+          var spid = sovClick.getAttribute('data-wml-sovereign');
+          quickSovereign({ p_id: spid });
+          return;
+        }
         var defBtn = t.closest('#wm-reader [data-wml-default]');
         if (defBtn) {
           e.stopPropagation();
@@ -5108,6 +5180,7 @@
     open: open,
     close: close,
     quickVariation: quickVariation,
+    quickSovereign: quickSovereign,
     restoreDefault: restoreDefault,
     analyzeSlop: analyzeSlop,
     generateVarieties: generateVarieties,

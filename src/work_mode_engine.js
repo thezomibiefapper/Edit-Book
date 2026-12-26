@@ -3355,6 +3355,15 @@
     }
     if (key === 'Tab' || /^F\d+$/.test(key)) return;
 
+    // Sovereign Finitude Philosophy Override: Shift+. (>)
+    if (e.shiftKey && (key === '>' || key === '.' || e.code === 'Period')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.quickSovereign === 'function') {
+        global.WorkModeLab.quickSovereign();
+      }
+      return;
+    }
     // Variation Forge & Restore Default: Shift+/ (?), or F to generate; Shift+F opens drawer; D restores original
     if (e.shiftKey && (key === '?' || key === '/' || e.code === 'Slash')) {
       e.preventDefault();
