@@ -1210,10 +1210,18 @@
                   '<span class="wm-big-nav-preview" id="wm-big-prev-preview">—</span>' +
                 '</span>' +
               '</button>' +
-              '<button type="button" class="wm-big-tts-btn" id="wm-big-tts-btn" title="Read aloud / Pause (R / Space)" aria-label="Read aloud or pause (R or Space)" data-state="idle">' +
-                '<span class="wm-big-tts-main" id="wm-big-tts-label">🔊 Read</span>' +
-                '<span class="wm-big-tts-sub"><span id="wm-big-tts-rate">' + fmtRate(DEFAULT_RATE) + '×</span> <kbd class="wm-kbd-badge">R / Space</kbd></span>' +
-              '</button>' +
+              '<div class="wm-dock-tts" aria-label="Read aloud controls">' +
+                '<button type="button" class="wm-tts-btn wm-tts-play" id="wm-tts-play-btn" title="Play / Pause (R / Space)">' + ICON_PLAY + '<span>Play</span></button>' +
+                '<button type="button" class="wm-tts-btn wm-tts-stop" id="wm-tts-stop-btn" title="Stop speech (X)" disabled>' + ICON_STOP + '<span>Stop</span></button>' +
+                '<div class="wm-rate-row wm-dock-rate-row">' +
+                  '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x, or press [ for -0.25x)" aria-label="Slower">−</button>' +
+                  '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="6" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 6x)" />' +
+                  '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x, or press ] for +0.25x)" aria-label="Faster">+</button>' +
+                  '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate (0.5x to 6x)">' + fmtRate(DEFAULT_RATE) + '×</span>' +
+                '</div>' +
+                '<select class="wm-select wm-dock-voice-select" id="wm-voice-select" aria-label="Speech voice"><option value="">System default</option></select>' +
+                '<span class="wm-status-pill" id="wm-tts-status" data-state="idle" title="Playback status">Ready</span>' +
+              '</div>' +
               '<button type="button" class="wm-big-nav-btn wm-big-next" id="wm-big-next-btn" title="Next (→ / J / N)" aria-label="Next (ArrowRight, J, or N)">' +
                 '<span class="wm-big-nav-body">' +
                   '<span class="wm-big-nav-top"><strong>Next</strong> <kbd class="wm-kbd-badge">→ / J</kbd></span>' +
@@ -1233,34 +1241,16 @@
               '</div>' +
             '</nav>' +
           '</section>' +
-          '<aside class="wm-rail" aria-label="Workbench">' +
+          '<aside class="wm-rail" aria-label="Workbench" hidden>' +
             '<div class="wm-rail-tabs" role="tablist" aria-label="Workbench panels">' +
               '<button type="button" class="wm-rail-tab is-active" id="wm-rail-tab-compose" data-wm-rail="compose" role="tab" aria-selected="true" title="Read aloud + edit command (C)">Compose</button>' +
               '<button type="button" class="wm-rail-tab" id="wm-rail-tab-queue" data-wm-rail="queue" role="tab" aria-selected="false" title="Queued commands (Q)">Queue <span class="wm-count" id="wm-rail-qcount">0</span></button>' +
             '</div>' +
             '<div class="wm-rail-panel" data-rail-panel="compose">' +
             '<section class="wm-card wm-tts-card" aria-label="Read aloud">' +
-              '<div class="wm-card-head">' +
-                '<span class="wm-card-title">Read Aloud</span>' +
-                '<span class="wm-status-pill" id="wm-tts-status" data-state="idle" title="Playback status">Ready</span>' +
-              '</div>' +
-              '<div class="wm-tts-transport">' +
-                '<button type="button" class="wm-tts-btn wm-tts-play" id="wm-tts-play-btn" title="Play / Pause (R / Space)">' + ICON_PLAY + '<span>Play</span></button>' +
-                '<button type="button" class="wm-tts-btn wm-tts-stop" id="wm-tts-stop-btn" title="Stop speech (X)" disabled>' + ICON_STOP + '<span>Stop</span></button>' +
-              '</div>' +
               '<div class="wm-caption" id="wm-tts-caption" aria-live="off"></div>' +
               '<div class="wm-tts-eta" id="wm-tts-eta"></div>' +
-              '<div class="wm-rate-row">' +
-                '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x, or press [ for -0.25x)" aria-label="Slower">−</button>' +
-                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="6" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 6x)" />' +
-                '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x, or press ] for +0.25x)" aria-label="Faster">+</button>' +
-                '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate (0.5x to 5x)">1.15×</span>' +
-              '</div>' +
-              '<div class="wm-presets" id="wm-presets" role="group" aria-label="Speed presets (1x to 5x)">' + presetsHtml + '</div>' +
-              '<div class="wm-voice-row">' +
-                '<label for="wm-voice-select">Voice</label>' +
-                '<select class="wm-select" id="wm-voice-select" aria-label="Speech voice"><option value="">System default</option></select>' +
-              '</div>' +
+              '<div class="wm-presets" id="wm-presets" role="group" aria-label="Speed presets (1x to 6x)">' + presetsHtml + '</div>' +
             '</section>' +
             '<section class="wm-card wm-cmd-card" aria-label="Queue an edit command">' +
               '<div class="wm-card-head">' +
@@ -3513,6 +3503,7 @@
     open: open,
     close: close,
     toggle: toggle,
+    selectPara: selectPara,
     isOpen: function () { return state.open; },
     version: '1.0'
   };

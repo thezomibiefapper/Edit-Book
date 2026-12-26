@@ -3566,6 +3566,63 @@
   /* -------------------------------------------------------------------------- */
   /*  DOM Injection: Reader Slop Badges + Active Para Action Buttons            */
   /* -------------------------------------------------------------------------- */
+  function buildInlineInfoHtml(pid, pObj, text, swapped) {
+    var analysis = pObj && !swapped ? cachedSlopForPara(pObj) : analyzeSlop(text);
+    var v = verdictForScore(analysis.score);
+    var locked = isVoiceLocked(pObj);
+    var rank = pObj && pObj.load_bearing_rank != null ? Number(pObj.load_bearing_rank) : 0;
+    var inD = pObj && pObj.in_degree != null ? Number(pObj.in_degree) : 0;
+    var outD = pObj && pObj.out_degree != null ? Number(pObj.out_degree) : 0;
+    var links = inD + outD;
+    var role = pObj && pObj.role ? String(pObj.role) : '';
+    var critics = pObj && Array.isArray(pObj.structural_flags) ? pObj.structural_flags.length : 0;
+    var words = countWords(text);
+    var dna = 0;
+    try { dna = scoreVoiceMatch(text).score; } catch (e) { dna = 0; }
+    var slopCls = analysis.score >= 25 ? 'is-bad' : (analysis.score >= 15 ? 'is-warn' : 'is-ok');
+    var triageTxt = locked ? 'VOICE-LOCKED' : (analysis.score >= 25 ? 'SURGERY' : (analysis.score >= 15 ? 'TIGHTEN' : 'CLEAN'));
+    var triggerTxt = '';
+    if (analysis.topTriggers && analysis.topTriggers.length && analysis.score >= 6) {
+      triggerTxt = analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(' · ');
+    }
+    var metaBits = [];
+    if (role) metaBits.push(role);
+    metaBits.push(words + 'w');
+    if (critics > 0) metaBits.push(critics + (critics === 1 ? ' flag' : ' flags'));
+    return '' +
+      '<div class="wml-ii-top">' +
+        '<span class="wml-ii-lock ' + (locked ? 'is-locked' : 'is-open') + '">' + (locked ? '\uD83D\uDD12 LOCKED' : 'UNLOCKED') + '</span>' +
+        '<span class="wml-ii-tier ' + slopCls + '">' + esc(swapped ? ('VAR #' + swapped.num) : triageTxt) + '</span>' +
+      '</div>' +
+      '<div class="wml-ii-grid">' +
+        '<div class="wml-ii-cell"><span class="wml-ii-k">SLOP</span><span class="wml-ii-v ' + slopCls + '">' + analysis.score + '%</span></div>' +
+        '<div class="wml-ii-cell"><span class="wml-ii-k">RANK</span><span class="wml-ii-v">' + (rank ? (rank + '/10') : '\u2014') + '</span></div>' +
+        '<div class="wml-ii-cell" title="In: ' + inD + ' · Out: ' + outD + '"><span class="wml-ii-k">LINKS</span><span class="wml-ii-v">' + links + '</span></div>' +
+        '<div class="wml-ii-cell"><span class="wml-ii-k">DNA</span><span class="wml-ii-v">' + dna + '%</span></div>' +
+      '</div>' +
+      '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
+      (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
+      '<div class="wml-ii-acts">' +
+        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (F)">\u2728 Var <kbd>F</kbd></button>' +
+        (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
+        '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
+      '</div>';
+  }
+
+  function refreshInlineInfo(pid) {
+    if (!pid || !doc) return;
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    if (!wm) return;
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    if (!paraEl) return;
+    var info = paraEl.querySelector('.wml-inline-info');
+    if (!info) return;
+    var pObj = findPara(pid);
+    var sw = state.paraSwaps[pid] || null;
+    var txt = sw ? sw.currentText : paraTextFromObj(pObj);
+    info.innerHTML = buildInlineInfoHtml(pid, pObj, txt, sw);
+  }
+
   function applyInlineSwap(pid, newText, num, model) {
     if (!pid || !newText || !doc) return;
     var wm = state.wmRoot || doc.getElementById('work-mode');
@@ -3587,6 +3644,7 @@
       paraEl.classList.add('is-wml-swapped');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.remove('is-hidden');
+      refreshInlineInfo(pid);
     }
   }
 
@@ -3603,6 +3661,7 @@
       if (defBtn) defBtn.classList.add('is-hidden');
     }
     delete state.paraSwaps[pid];
+    refreshInlineInfo(pid);
     showToast('Restored original paragraph');
     renderDrawer();
   }
@@ -3688,6 +3747,18 @@
           swTextEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(sw.num || 1)) + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div><div>' + esc(sw.currentText) + '</div>';
           el.classList.add('is-wml-swapped');
         }
+      }
+
+      if (!el.querySelector('.wml-inline-info')) {
+        var infoAside = doc.createElement('aside');
+        infoAside.className = 'wml-inline-info';
+        infoAside.setAttribute('aria-label', 'Paragraph details');
+        infoAside.setAttribute('data-wml-info-for', pid);
+        var pInfoObj = findPara(pid);
+        var swInfo = state.paraSwaps[pid] || null;
+        var infoTxt = swInfo ? swInfo.currentText : (paraTextFromObj(pInfoObj) || (el.querySelector('.wm-para-text') ? normalizeSpace(el.querySelector('.wm-para-text').textContent) : ''));
+        infoAside.innerHTML = buildInlineInfoHtml(pid, pInfoObj, infoTxt, swInfo);
+        el.appendChild(infoAside);
       }
     }
 
@@ -4819,6 +4890,21 @@
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
+        var cmdBtn = t.closest('#wm-reader [data-wml-compose]');
+        if (cmdBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          var cpid = cmdBtn.getAttribute('data-wml-compose');
+          if (cpid && global.WorkMode && typeof global.WorkMode.selectPara === 'function') {
+            global.WorkMode.selectPara(cpid);
+          }
+          global.setTimeout(function () {
+            if (global.WorkModeComposer && typeof global.WorkModeComposer.open === 'function') {
+              global.WorkModeComposer.open();
+            }
+          }, 0);
+          return;
+        }
         var defBtn = t.closest('#wm-reader [data-wml-default]');
         if (defBtn) {
           e.stopPropagation();
