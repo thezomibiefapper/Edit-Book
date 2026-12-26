@@ -1907,3 +1907,16 @@ html:not([data-theme="parchment"]) body #work-mode #wmc-pill:hover {
   background: #f4f4f6 !important;
   color: #0a0b0e !important;
 }
+
+/* Crisp visible karaoke highlight for the currently spoken word during auto-scroll */
+html body #work-mode .wm-word.is-speaking {
+  background: rgba(56, 189, 248, 0.3) !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18) !important;
+  padding: 0 1px !important;
+}
+html[data-theme="parchment"] body #work-mode .wm-word.is-speaking {
+  background: rgba(56, 189, 248, 0.32) !important;
+  color: #0f172a !important;
+}

@@ -911,7 +911,37 @@
     if (idx === t.hlActive) return;
     if (t.hlActive >= 0 && spans[t.hlActive]) spans[t.hlActive].classList.remove('is-speaking');
     t.hlActive = idx;
-    if (spans[idx]) spans[idx].classList.add('is-speaking');
+    var sp = spans[idx];
+    if (!sp) return;
+    sp.classList.add('is-speaking');
+
+    // Keep the currently spoken word comfortably visible inside #wm-reader-scroll,
+    // clearing both the top bars and the floating User Commands composer if open.
+    var now = Date.now();
+    if (t.lastWordScrollAt && (now - t.lastWordScrollAt) < 180) return;
+    var scroller = $('wm-reader-scroll');
+    if (!scroller || !sp.getBoundingClientRect) return;
+    var sRect = scroller.getBoundingClientRect();
+    var wRect = sp.getBoundingClientRect();
+    var composer = doc.getElementById('wmc-root');
+    var composerH = (composer && composer.classList.contains('is-open'))
+      ? Math.max(150, composer.getBoundingClientRect().height + 28)
+      : 90;
+    var safeTop = sRect.top + 64;
+    var safeBottom = sRect.bottom - composerH;
+    if (wRect.top < safeTop || wRect.bottom > safeBottom) {
+      t.lastWordScrollAt = now;
+      var targetOffset = (wRect.top - sRect.top) - Math.max(72, (sRect.height - composerH) * 0.35);
+      var nextTop = Math.max(0, scroller.scrollTop + targetOffset);
+      try {
+        scroller.scrollTo({
+          top: nextTop,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+        });
+      } catch (_e) {
+        scroller.scrollTop = nextTop;
+      }
+    }
   }
 
   function karaokeOnBoundary(ev) {

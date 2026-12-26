@@ -7997,6 +7997,19 @@ html:not([data-theme="parchment"]) body #work-mode #wmc-pill:hover {
   background: #f4f4f6 !important;
   color: #0a0b0e !important;
 }
+
+/* Crisp visible karaoke highlight for the currently spoken word during auto-scroll */
+html body #work-mode .wm-word.is-speaking {
+  background: rgba(56, 189, 248, 0.3) !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18) !important;
+  padding: 0 1px !important;
+}
+html[data-theme="parchment"] body #work-mode .wm-word.is-speaking {
+  background: rgba(56, 189, 248, 0.32) !important;
+  color: #0f172a !important;
+}
 </style>
   <style id="hyper-atelier-v5">/* ==========================================================================
    ANTI-PHILOSOPHY v28 : Editorial Atelier v5.0 (Hyper Atelier Theme)
@@ -39372,7 +39385,37 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     if (idx === t.hlActive) return;
     if (t.hlActive >= 0 && spans[t.hlActive]) spans[t.hlActive].classList.remove('is-speaking');
     t.hlActive = idx;
-    if (spans[idx]) spans[idx].classList.add('is-speaking');
+    var sp = spans[idx];
+    if (!sp) return;
+    sp.classList.add('is-speaking');
+
+    // Keep the currently spoken word comfortably visible inside #wm-reader-scroll,
+    // clearing both the top bars and the floating User Commands composer if open.
+    var now = Date.now();
+    if (t.lastWordScrollAt && (now - t.lastWordScrollAt) < 180) return;
+    var scroller = $('wm-reader-scroll');
+    if (!scroller || !sp.getBoundingClientRect) return;
+    var sRect = scroller.getBoundingClientRect();
+    var wRect = sp.getBoundingClientRect();
+    var composer = doc.getElementById('wmc-root');
+    var composerH = (composer && composer.classList.contains('is-open'))
+      ? Math.max(150, composer.getBoundingClientRect().height + 28)
+      : 90;
+    var safeTop = sRect.top + 64;
+    var safeBottom = sRect.bottom - composerH;
+    if (wRect.top < safeTop || wRect.bottom > safeBottom) {
+      t.lastWordScrollAt = now;
+      var targetOffset = (wRect.top - sRect.top) - Math.max(72, (sRect.height - composerH) * 0.35);
+      var nextTop = Math.max(0, scroller.scrollTop + targetOffset);
+      try {
+        scroller.scrollTo({
+          top: nextTop,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+        });
+      } catch (_e) {
+        scroller.scrollTop = nextTop;
+      }
+    }
   }
 
   function karaokeOnBoundary(ev) {
