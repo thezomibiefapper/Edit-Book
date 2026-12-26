@@ -34,7 +34,7 @@
   var RAIL_MIN = 310;
   var RAIL_MAX = 600;
   var READING_WPM = 235;
-  var RATE_CYCLE = [1, 1.25, 1.5, 2];
+  var RATE_CYCLE = [1, 1.5, 2, 3, 4, 6];
 
   var FILTERS = [
     { id: 'all', label: 'All' },

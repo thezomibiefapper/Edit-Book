@@ -45,13 +45,13 @@
   ];
 
   var RATE_MIN = 0.5;
-  var RATE_MAX = 5.0;
+  var RATE_MAX = 6.0;
   var RATE_STEP = 0.05;
   var RATE_KEY_STEP = 0.25;
-  var DEFAULT_RATE = 1.15;
+  var DEFAULT_RATE = 6.0;
   var CHUNK_MAX = 180;
   var EXCERPT_MAX = 600;
-  var PRESETS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
+  var PRESETS = [1.0, 1.5, 2.0, 3.0, 4.0, 6.0];
   var FONT_MIN = 16;
   var FONT_MAX = 27;
   var FONT_STEP = 1;
@@ -329,6 +329,11 @@
           var fs = Number(p.fontSize);
           if (isFinite(fs) && fs > 0) state.prefs.fontSize = Math.round(clamp(fs, FONT_MIN, FONT_MAX) * 10) / 10;
         }
+      }
+      if (!storageGet('ap_tts_6x_migrated_v1')) {
+        state.prefs.rate = DEFAULT_RATE;
+        storageSet('ap_tts_6x_migrated_v1', '1');
+        savePrefs();
       }
     } catch (e) { /* ignore */ }
     var v = storageGet(VIEW_KEY);
@@ -1008,7 +1013,7 @@
       wmToast('Speech engine error.', true);
       return;
     }
-    u.rate = clamp(state.prefs.rate, RATE_MIN, 5);
+    u.rate = clamp(state.prefs.rate, RATE_MIN, 6);
     u.pitch = 1;
     u.volume = 1;
     if (state.prefs.voiceURI) {
@@ -1246,7 +1251,7 @@
               '<div class="wm-tts-eta" id="wm-tts-eta"></div>' +
               '<div class="wm-rate-row">' +
                 '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x, or press [ for -0.25x)" aria-label="Slower">−</button>' +
-                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="5" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 5x)" />' +
+                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="6" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 6x)" />' +
                 '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x, or press ] for +0.25x)" aria-label="Faster">+</button>' +
                 '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate (0.5x to 5x)">1.15×</span>' +
               '</div>' +

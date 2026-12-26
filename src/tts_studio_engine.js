@@ -23,7 +23,7 @@
 
   var DEFAULT_PREFS = {
     voiceURI: '',
-    rate: 1.05,
+    rate: 6.0,
     pitch: 1.0,
     volume: 1.0,
     minimized: false
@@ -145,7 +145,7 @@
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         if (typeof parsed.voiceURI === 'string') out.voiceURI = parsed.voiceURI;
-        out.rate = clamp(parsed.rate, 0.5, 5.0, DEFAULT_PREFS.rate);
+        out.rate = clamp(parsed.rate, 0.5, 6.0, DEFAULT_PREFS.rate);
         out.pitch = clamp(parsed.pitch, 0.7, 1.3, DEFAULT_PREFS.pitch);
         out.volume = clamp(parsed.volume, 0.0, 1.0, DEFAULT_PREFS.volume);
         out.minimized = !!parsed.minimized;
@@ -550,7 +550,7 @@
       utter.voice = voice;
       if (voice.lang) utter.lang = voice.lang;
     }
-    utter.rate = clamp(state.prefs.rate, 0.5, 5.0, 1.05);
+    utter.rate = clamp(state.prefs.rate, 0.5, 6.0, 6.0);
     utter.pitch = clamp(state.prefs.pitch, 0.7, 1.3, 1.0);
     utter.volume = clamp(state.prefs.volume, 0.0, 1.0, 1.0);
 
@@ -754,7 +754,7 @@
   }
 
   function setRate(rate) {
-    state.prefs.rate = clamp(rate, 0.5, 5.0, 1.05);
+    state.prefs.rate = clamp(rate, 0.5, 6.0, 6.0);
     savePrefs();
     updateDockUI();
     if (state.isSpeaking && !state.isPaused) speakCurrentChunk();

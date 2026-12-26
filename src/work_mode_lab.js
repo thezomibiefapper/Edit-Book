@@ -90,6 +90,7 @@
     aiHistoryPid: '',
     aiRequestSeq: 0,
     aiLastModel: '',
+    paraSwaps: {},
     toastTimer: null,
     booted: false
   };
@@ -2817,6 +2818,22 @@
     done(legacyCopy(text));
   }
 
+  function getActiveTtsRate() {
+    try {
+      var sl = doc && doc.getElementById('wm-rate-slider');
+      if (sl && sl.value) {
+        var sv = Number(sl.value);
+        if (isFinite(sv) && sv > 0) return clamp(sv, 0.5, 6.0);
+      }
+      var raw = storageGet('ap_wm_tts_prefs') || storageGet('ap_v28_work_mode_tts_v1');
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && isFinite(Number(p.rate)) && Number(p.rate) > 0) return clamp(Number(p.rate), 0.5, 6.0);
+      }
+    } catch (e) { /* ignore */ }
+    return 6.0;
+  }
+
   function speakText(text) {
     var clean = normalizeSpace(text);
     if (!clean) { showToast('Nothing to read aloud.', true); return false; }
@@ -2828,7 +2845,7 @@
       }
       synth.cancel();
       var utt = new global.SpeechSynthesisUtterance(clean);
-      utt.rate = 1.02;
+      utt.rate = getActiveTtsRate();
       synth.speak(utt);
       showToast('Reading draft aloud\u2026');
       return true;
@@ -3395,6 +3412,11 @@
       '#work-mode .wml-ai-banner.is-err { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); color: #fecaca; }',
       '#work-mode .wml-vcard.is-ai-card { border-color: rgba(56,189,248,0.34); background: rgba(16,20,28,0.92); }',
       '#work-mode .wml-vcard.is-ai-card.is-latest { border-color: rgba(56,189,248,0.65); }',
+      '#work-mode .wm-para.is-wml-swapped { border-left: 3px solid #38bdf8 !important; background: rgba(56,189,248,0.04) !important; }',
+      '#work-mode .wml-swap-pill { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); letter-spacing: 0.04em; }',
+      '#work-mode .wml-para-btn.is-default { border-color: rgba(255,255,255,0.28); color: #e5e7eb; background: rgba(255,255,255,0.06); }',
+      '#work-mode .wml-para-btn.is-default:hover { border-color: #7dd3fc; color: #7dd3fc; }',
+      '#work-mode .wml-para-btn.is-default.is-hidden { display: none !important; }',
       '#work-mode .wml-act-btn.is-fire {',
       '  border-color: color-mix(in srgb, var(--accent-ember, #e07a5f) 60%, transparent);',
       '  background: color-mix(in srgb, var(--accent-ember, #e07a5f) 22%, transparent);',
@@ -3544,6 +3566,47 @@
   /* -------------------------------------------------------------------------- */
   /*  DOM Injection: Reader Slop Badges + Active Para Action Buttons            */
   /* -------------------------------------------------------------------------- */
+  function applyInlineSwap(pid, newText, num, model) {
+    if (!pid || !newText || !doc) return;
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    if (!wm) return;
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    var prev = state.paraSwaps[pid];
+    var origHtml = prev ? prev.originalHtml : (textEl ? textEl.innerHTML : '');
+    var origText = prev ? prev.originalText : (textEl ? normalizeSpace(textEl.textContent) : '');
+    state.paraSwaps[pid] = {
+      originalHtml: origHtml,
+      originalText: origText,
+      currentText: newText,
+      num: num || 1,
+      model: model || ''
+    };
+    if (paraEl && textEl) {
+      textEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(num || 1)) + (model ? (' · ' + esc(model)) : '') + ' · Preview Only</div><div>' + esc(newText) + '</div>';
+      paraEl.classList.add('is-wml-swapped');
+      var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
+      if (defBtn) defBtn.classList.remove('is-hidden');
+    }
+  }
+
+  function restoreInlineDefault(pid) {
+    if (!pid || !doc) return;
+    var rec = state.paraSwaps[pid];
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    var paraEl = wm ? wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]') : null;
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    if (rec && paraEl && textEl) {
+      textEl.innerHTML = rec.originalHtml;
+      paraEl.classList.remove('is-wml-swapped');
+      var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
+      if (defBtn) defBtn.classList.add('is-hidden');
+    }
+    delete state.paraSwaps[pid];
+    showToast('Restored original paragraph');
+    renderDrawer();
+  }
+
   function decorateReader() {
     var wm = state.wmRoot;
     if (!wm) return;
@@ -3589,6 +3652,13 @@
         vBtn.title = 'Create 5 distinct offline variations with diff & De-LLM Surgical (preview only)';
         vBtn.textContent = '\u2728 Create Variation';
 
+        var dBtn = doc.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = 'wml-para-btn is-default' + (state.paraSwaps[pid] ? '' : ' is-hidden');
+        dBtn.setAttribute('data-wml-default', pid);
+        dBtn.title = 'Restore original paragraph text';
+        dBtn.textContent = '\u21BA Default';
+
         var vbBtn = doc.createElement('button');
         vbBtn.type = 'button';
         vbBtn.className = 'wml-para-btn wm-voice-boost-btn';
@@ -3606,8 +3676,18 @@
         sBtn.textContent = '\uD83D\uDD25 Raw Stream';
 
         actionBar.appendChild(vBtn);
+        actionBar.appendChild(dBtn);
         actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
+      }
+
+      if (state.paraSwaps[pid] && !el.classList.contains('is-wml-swapped')) {
+        var sw = state.paraSwaps[pid];
+        var swTextEl = el.querySelector('.wm-para-text');
+        if (swTextEl) {
+          swTextEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(sw.num || 1)) + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div><div>' + esc(sw.currentText) + '</div>';
+          el.classList.add('is-wml-swapped');
+        }
       }
     }
 
@@ -3907,6 +3987,20 @@
       }
       if (t.closest('[data-wml-ai-gen]')) {
         triggerAiVariation();
+        return;
+      }
+      if (t.closest('[data-wml-restore-default]')) {
+        restoreInlineDefault(state.activePid);
+        return;
+      }
+      var useAi = t.closest('[data-wml-ai-use-idx]');
+      if (useAi) {
+        var uai = state.aiHistory[Number(useAi.getAttribute('data-wml-ai-use-idx'))];
+        if (uai) {
+          applyInlineSwap(state.activePid, uai.text, uai.num, uai.model);
+          showToast('Swapped AI Variation #' + uai.num + ' into paragraph box');
+          renderDrawer();
+        }
         return;
       }
       var copyAi = t.closest('[data-wml-ai-copy-idx]');
@@ -4278,7 +4372,7 @@
       var vBefore = scoreVoiceMatch(orig).score;
       var vAfter = scoreVoiceMatch(clean).score;
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
-      state.aiHistory.unshift({
+      var entry = {
         num: state.aiHistory.length + 1,
         model: state.aiLastModel,
         provider: cfg.provider,
@@ -4293,8 +4387,11 @@
         voiceAfter: vAfter,
         emCount: emCount,
         diff: buildWordDiff(orig, clean)
-      });
+      };
+      state.aiHistory.unshift(entry);
       if (state.aiHistory.length > 12) state.aiHistory.length = 12;
+      applyInlineSwap(reqPid, clean, entry.num, entry.model);
+      showToast('AI Variation #' + entry.num + ' applied to paragraph box');
       renderDrawer();
     });
   }
@@ -4338,6 +4435,7 @@
         '<button type="button" class="wml-tb-btn is-ai-cta" data-wml-ai-gen="1"' + (state.aiLoading ? ' disabled' : '') + '>' +
           (state.aiLoading ? '\u23F3 Generating AI Variation\u2026' : (aiReady ? '\u2728 New AI Variation' : '\u2728 Connect AI Key')) +
         '</button>' +
+        (state.paraSwaps[pid] ? '<button type="button" class="wml-tb-btn" data-wml-restore-default="1">\u21BA Default (Original)</button>' : '') +
         '<button type="button" class="wml-tb-btn' + (aiReady ? ' is-ai-ready' : '') + '" data-wml-toggle-ai-cfg="1">' +
           '\u2699 ' + (aiReady ? esc(aiCfg.provider + ' · ' + aiCfg.model) : 'AI Settings') +
         '</button>' +
@@ -4410,9 +4508,10 @@
               hDiffHtml +
               '<p class="wml-vcard-prose">' + esc(hv.text) + '</p>' +
               '<div class="wml-vcard-actions">' +
+                '<button type="button" class="wml-act-btn is-primary" data-wml-ai-use-idx="' + hi + '">Use in Para Box</button>' +
                 '<button type="button" class="wml-act-btn" data-wml-ai-copy-idx="' + hi + '">Copy</button>' +
                 '<button type="button" class="wml-act-btn" data-wml-ai-hear-idx="' + hi + '" title="Read aloud">\uD83D\uDD0A Hear</button>' +
-                '<button type="button" class="wml-act-btn is-primary" data-wml-ai-queue-idx="' + hi + '">Queue Command</button>' +
+                '<button type="button" class="wml-act-btn" data-wml-ai-queue-idx="' + hi + '">Queue Command</button>' +
               '</div>' +
             '</article>';
         }
@@ -4629,6 +4728,13 @@
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
+        var defBtn = t.closest('#wm-reader [data-wml-default]');
+        if (defBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          restoreInlineDefault(defBtn.getAttribute('data-wml-default'));
+          return;
+        }
         var openBtn = t.closest('#wm-reader [data-wml-open]');
         if (openBtn) {
           e.stopPropagation();

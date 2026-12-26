@@ -14,9 +14,9 @@
 
   var DEFAULT_CHUNK_MAX = 180;
   var DEFAULT_WPM = 172;
-  var DEFAULT_RATE = 1;
+  var DEFAULT_RATE = 6;
   var RATE_MIN = 0.5;
-  var RATE_MAX = 3;
+  var RATE_MAX = 6;
   var DEFAULT_SEARCH_LIMIT = 8;
   var MAX_TEXT_LINE_HITS = 2;
   var EXCERPT_LEN = 90;

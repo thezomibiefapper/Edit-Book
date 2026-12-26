@@ -38,8 +38,8 @@
   var AB_PAUSE_MS = 600;
   var CHOKE_SPAN_THRESHOLD = 24;
   var RATE_MIN = 0.5;
-  var RATE_MAX = 5.0;
-  var DEFAULT_RATE = 1.15;
+  var RATE_MAX = 6.0;
+  var DEFAULT_RATE = 6.0;
   var SLOTS = ['A', 'B', 'C'];
 
   var LOCKED_SECTIONS = {

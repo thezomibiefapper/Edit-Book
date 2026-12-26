@@ -1656,7 +1656,7 @@
     if (!clean) return;
     try {
       const utter = new root.SpeechSynthesisUtterance(clean);
-      utter.rate = 1.02;
+      utter.rate = 6.0;
       utter.pitch = 1.0;
       state.portal.speakingKey = key;
       utter.onend = () => {

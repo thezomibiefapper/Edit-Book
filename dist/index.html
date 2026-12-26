@@ -25019,7 +25019,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
   var DEFAULT_PREFS = {
     voiceURI: '',
-    rate: 1.05,
+    rate: 6.0,
     pitch: 1.0,
     volume: 1.0,
     minimized: false
@@ -25141,7 +25141,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         if (typeof parsed.voiceURI === 'string') out.voiceURI = parsed.voiceURI;
-        out.rate = clamp(parsed.rate, 0.5, 5.0, DEFAULT_PREFS.rate);
+        out.rate = clamp(parsed.rate, 0.5, 6.0, DEFAULT_PREFS.rate);
         out.pitch = clamp(parsed.pitch, 0.7, 1.3, DEFAULT_PREFS.pitch);
         out.volume = clamp(parsed.volume, 0.0, 1.0, DEFAULT_PREFS.volume);
         out.minimized = !!parsed.minimized;
@@ -25546,7 +25546,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       utter.voice = voice;
       if (voice.lang) utter.lang = voice.lang;
     }
-    utter.rate = clamp(state.prefs.rate, 0.5, 5.0, 1.05);
+    utter.rate = clamp(state.prefs.rate, 0.5, 6.0, 6.0);
     utter.pitch = clamp(state.prefs.pitch, 0.7, 1.3, 1.0);
     utter.volume = clamp(state.prefs.volume, 0.0, 1.0, 1.0);
 
@@ -25750,7 +25750,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   }
 
   function setRate(rate) {
-    state.prefs.rate = clamp(rate, 0.5, 5.0, 1.05);
+    state.prefs.rate = clamp(rate, 0.5, 6.0, 6.0);
     savePrefs();
     updateDockUI();
     if (state.isSpeaking && !state.isPaused) speakCurrentChunk();
@@ -38519,13 +38519,13 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   ];
 
   var RATE_MIN = 0.5;
-  var RATE_MAX = 5.0;
+  var RATE_MAX = 6.0;
   var RATE_STEP = 0.05;
   var RATE_KEY_STEP = 0.25;
-  var DEFAULT_RATE = 1.15;
+  var DEFAULT_RATE = 6.0;
   var CHUNK_MAX = 180;
   var EXCERPT_MAX = 600;
-  var PRESETS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
+  var PRESETS = [1.0, 1.5, 2.0, 3.0, 4.0, 6.0];
   var FONT_MIN = 16;
   var FONT_MAX = 27;
   var FONT_STEP = 1;
@@ -38803,6 +38803,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
           var fs = Number(p.fontSize);
           if (isFinite(fs) && fs > 0) state.prefs.fontSize = Math.round(clamp(fs, FONT_MIN, FONT_MAX) * 10) / 10;
         }
+      }
+      if (!storageGet('ap_tts_6x_migrated_v1')) {
+        state.prefs.rate = DEFAULT_RATE;
+        storageSet('ap_tts_6x_migrated_v1', '1');
+        savePrefs();
       }
     } catch (e) { /* ignore */ }
     var v = storageGet(VIEW_KEY);
@@ -39482,7 +39487,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       wmToast('Speech engine error.', true);
       return;
     }
-    u.rate = clamp(state.prefs.rate, RATE_MIN, 5);
+    u.rate = clamp(state.prefs.rate, RATE_MIN, 6);
     u.pitch = 1;
     u.volume = 1;
     if (state.prefs.voiceURI) {
@@ -39720,7 +39725,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
               '<div class="wm-tts-eta" id="wm-tts-eta"></div>' +
               '<div class="wm-rate-row">' +
                 '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x, or press [ for -0.25x)" aria-label="Slower">−</button>' +
-                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="5" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 5x)" />' +
+                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="6" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 6x)" />' +
                 '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x, or press ] for +0.25x)" aria-label="Faster">+</button>' +
                 '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate (0.5x to 5x)">1.15×</span>' +
               '</div>' +
@@ -42059,6 +42064,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     aiHistoryPid: '',
     aiRequestSeq: 0,
     aiLastModel: '',
+    paraSwaps: {},
     toastTimer: null,
     booted: false
   };
@@ -44786,6 +44792,22 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     done(legacyCopy(text));
   }
 
+  function getActiveTtsRate() {
+    try {
+      var sl = doc && doc.getElementById('wm-rate-slider');
+      if (sl && sl.value) {
+        var sv = Number(sl.value);
+        if (isFinite(sv) && sv > 0) return clamp(sv, 0.5, 6.0);
+      }
+      var raw = storageGet('ap_wm_tts_prefs') || storageGet('ap_v28_work_mode_tts_v1');
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && isFinite(Number(p.rate)) && Number(p.rate) > 0) return clamp(Number(p.rate), 0.5, 6.0);
+      }
+    } catch (e) { /* ignore */ }
+    return 6.0;
+  }
+
   function speakText(text) {
     var clean = normalizeSpace(text);
     if (!clean) { showToast('Nothing to read aloud.', true); return false; }
@@ -44797,7 +44819,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       }
       synth.cancel();
       var utt = new global.SpeechSynthesisUtterance(clean);
-      utt.rate = 1.02;
+      utt.rate = getActiveTtsRate();
       synth.speak(utt);
       showToast('Reading draft aloud\u2026');
       return true;
@@ -45364,6 +45386,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       '#work-mode .wml-ai-banner.is-err { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); color: #fecaca; }',
       '#work-mode .wml-vcard.is-ai-card { border-color: rgba(56,189,248,0.34); background: rgba(16,20,28,0.92); }',
       '#work-mode .wml-vcard.is-ai-card.is-latest { border-color: rgba(56,189,248,0.65); }',
+      '#work-mode .wm-para.is-wml-swapped { border-left: 3px solid #38bdf8 !important; background: rgba(56,189,248,0.04) !important; }',
+      '#work-mode .wml-swap-pill { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); letter-spacing: 0.04em; }',
+      '#work-mode .wml-para-btn.is-default { border-color: rgba(255,255,255,0.28); color: #e5e7eb; background: rgba(255,255,255,0.06); }',
+      '#work-mode .wml-para-btn.is-default:hover { border-color: #7dd3fc; color: #7dd3fc; }',
+      '#work-mode .wml-para-btn.is-default.is-hidden { display: none !important; }',
       '#work-mode .wml-act-btn.is-fire {',
       '  border-color: color-mix(in srgb, var(--accent-ember, #e07a5f) 60%, transparent);',
       '  background: color-mix(in srgb, var(--accent-ember, #e07a5f) 22%, transparent);',
@@ -45513,6 +45540,47 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   /* -------------------------------------------------------------------------- */
   /*  DOM Injection: Reader Slop Badges + Active Para Action Buttons            */
   /* -------------------------------------------------------------------------- */
+  function applyInlineSwap(pid, newText, num, model) {
+    if (!pid || !newText || !doc) return;
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    if (!wm) return;
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    var prev = state.paraSwaps[pid];
+    var origHtml = prev ? prev.originalHtml : (textEl ? textEl.innerHTML : '');
+    var origText = prev ? prev.originalText : (textEl ? normalizeSpace(textEl.textContent) : '');
+    state.paraSwaps[pid] = {
+      originalHtml: origHtml,
+      originalText: origText,
+      currentText: newText,
+      num: num || 1,
+      model: model || ''
+    };
+    if (paraEl && textEl) {
+      textEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(num || 1)) + (model ? (' · ' + esc(model)) : '') + ' · Preview Only</div><div>' + esc(newText) + '</div>';
+      paraEl.classList.add('is-wml-swapped');
+      var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
+      if (defBtn) defBtn.classList.remove('is-hidden');
+    }
+  }
+
+  function restoreInlineDefault(pid) {
+    if (!pid || !doc) return;
+    var rec = state.paraSwaps[pid];
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    var paraEl = wm ? wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]') : null;
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    if (rec && paraEl && textEl) {
+      textEl.innerHTML = rec.originalHtml;
+      paraEl.classList.remove('is-wml-swapped');
+      var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
+      if (defBtn) defBtn.classList.add('is-hidden');
+    }
+    delete state.paraSwaps[pid];
+    showToast('Restored original paragraph');
+    renderDrawer();
+  }
+
   function decorateReader() {
     var wm = state.wmRoot;
     if (!wm) return;
@@ -45558,6 +45626,13 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         vBtn.title = 'Create 5 distinct offline variations with diff & De-LLM Surgical (preview only)';
         vBtn.textContent = '\u2728 Create Variation';
 
+        var dBtn = doc.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = 'wml-para-btn is-default' + (state.paraSwaps[pid] ? '' : ' is-hidden');
+        dBtn.setAttribute('data-wml-default', pid);
+        dBtn.title = 'Restore original paragraph text';
+        dBtn.textContent = '\u21BA Default';
+
         var vbBtn = doc.createElement('button');
         vbBtn.type = 'button';
         vbBtn.className = 'wml-para-btn wm-voice-boost-btn';
@@ -45575,8 +45650,18 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         sBtn.textContent = '\uD83D\uDD25 Raw Stream';
 
         actionBar.appendChild(vBtn);
+        actionBar.appendChild(dBtn);
         actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
+      }
+
+      if (state.paraSwaps[pid] && !el.classList.contains('is-wml-swapped')) {
+        var sw = state.paraSwaps[pid];
+        var swTextEl = el.querySelector('.wm-para-text');
+        if (swTextEl) {
+          swTextEl.innerHTML = '<div class="wml-swap-pill">\u2728 AI Variation #' + esc(String(sw.num || 1)) + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div><div>' + esc(sw.currentText) + '</div>';
+          el.classList.add('is-wml-swapped');
+        }
       }
     }
 
@@ -45876,6 +45961,20 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       }
       if (t.closest('[data-wml-ai-gen]')) {
         triggerAiVariation();
+        return;
+      }
+      if (t.closest('[data-wml-restore-default]')) {
+        restoreInlineDefault(state.activePid);
+        return;
+      }
+      var useAi = t.closest('[data-wml-ai-use-idx]');
+      if (useAi) {
+        var uai = state.aiHistory[Number(useAi.getAttribute('data-wml-ai-use-idx'))];
+        if (uai) {
+          applyInlineSwap(state.activePid, uai.text, uai.num, uai.model);
+          showToast('Swapped AI Variation #' + uai.num + ' into paragraph box');
+          renderDrawer();
+        }
         return;
       }
       var copyAi = t.closest('[data-wml-ai-copy-idx]');
@@ -46247,7 +46346,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var vBefore = scoreVoiceMatch(orig).score;
       var vAfter = scoreVoiceMatch(clean).score;
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
-      state.aiHistory.unshift({
+      var entry = {
         num: state.aiHistory.length + 1,
         model: state.aiLastModel,
         provider: cfg.provider,
@@ -46262,8 +46361,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         voiceAfter: vAfter,
         emCount: emCount,
         diff: buildWordDiff(orig, clean)
-      });
+      };
+      state.aiHistory.unshift(entry);
       if (state.aiHistory.length > 12) state.aiHistory.length = 12;
+      applyInlineSwap(reqPid, clean, entry.num, entry.model);
+      showToast('AI Variation #' + entry.num + ' applied to paragraph box');
       renderDrawer();
     });
   }
@@ -46307,6 +46409,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         '<button type="button" class="wml-tb-btn is-ai-cta" data-wml-ai-gen="1"' + (state.aiLoading ? ' disabled' : '') + '>' +
           (state.aiLoading ? '\u23F3 Generating AI Variation\u2026' : (aiReady ? '\u2728 New AI Variation' : '\u2728 Connect AI Key')) +
         '</button>' +
+        (state.paraSwaps[pid] ? '<button type="button" class="wml-tb-btn" data-wml-restore-default="1">\u21BA Default (Original)</button>' : '') +
         '<button type="button" class="wml-tb-btn' + (aiReady ? ' is-ai-ready' : '') + '" data-wml-toggle-ai-cfg="1">' +
           '\u2699 ' + (aiReady ? esc(aiCfg.provider + ' · ' + aiCfg.model) : 'AI Settings') +
         '</button>' +
@@ -46379,9 +46482,10 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
               hDiffHtml +
               '<p class="wml-vcard-prose">' + esc(hv.text) + '</p>' +
               '<div class="wml-vcard-actions">' +
+                '<button type="button" class="wml-act-btn is-primary" data-wml-ai-use-idx="' + hi + '">Use in Para Box</button>' +
                 '<button type="button" class="wml-act-btn" data-wml-ai-copy-idx="' + hi + '">Copy</button>' +
                 '<button type="button" class="wml-act-btn" data-wml-ai-hear-idx="' + hi + '" title="Read aloud">\uD83D\uDD0A Hear</button>' +
-                '<button type="button" class="wml-act-btn is-primary" data-wml-ai-queue-idx="' + hi + '">Queue Command</button>' +
+                '<button type="button" class="wml-act-btn" data-wml-ai-queue-idx="' + hi + '">Queue Command</button>' +
               '</div>' +
             '</article>';
         }
@@ -46598,6 +46702,13 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
+        var defBtn = t.closest('#wm-reader [data-wml-default]');
+        if (defBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          restoreInlineDefault(defBtn.getAttribute('data-wml-default'));
+          return;
+        }
         var openBtn = t.closest('#wm-reader [data-wml-open]');
         if (openBtn) {
           e.stopPropagation();
@@ -48949,7 +49060,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   var RAIL_MIN = 310;
   var RAIL_MAX = 600;
   var READING_WPM = 235;
-  var RATE_CYCLE = [1, 1.25, 1.5, 2];
+  var RATE_CYCLE = [1, 1.5, 2, 3, 4, 6];
 
   var FILTERS = [
     { id: 'all', label: 'All' },
@@ -50353,8 +50464,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   var AB_PAUSE_MS = 600;
   var CHOKE_SPAN_THRESHOLD = 24;
   var RATE_MIN = 0.5;
-  var RATE_MAX = 5.0;
-  var DEFAULT_RATE = 1.15;
+  var RATE_MAX = 6.0;
+  var DEFAULT_RATE = 6.0;
   var SLOTS = ['A', 'B', 'C'];
 
   var LOCKED_SECTIONS = {
@@ -54947,7 +55058,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     if (!clean) return;
     try {
       const utter = new root.SpeechSynthesisUtterance(clean);
-      utter.rate = 1.02;
+      utter.rate = 6.0;
       utter.pitch = 1.0;
       state.portal.speakingKey = key;
       utter.onend = () => {
