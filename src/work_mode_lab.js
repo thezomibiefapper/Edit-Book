@@ -4389,14 +4389,14 @@
     if (!sys) {
       return buildAntiSlopPrompt(originalText, prevOutputs);
     }
-    var usr = 'SOURCE PARAGRAPH (apply ~20% Prabhat Voice-DNA calibration ONLY; keep ~80% of the exact meaning, facts, and structure intact; zero philosophy override; zero word-parroting):\n' + originalText;
+    var usr = 'SOURCE PARAGRAPH (re-voice ~25-35% in Prabhat Singh\'s authentic AN-CH03 voice; keep the exact core claim, facts, and philosophy intact; DO NOT be timid with a 2-word tweak; zero word-parroting):\n' + originalText;
     if (prevOutputs && prevOutputs.length) {
-      usr += '\n\nPREVIOUS ~20% PASSES (vary the micro-edits subtly so this pass reads slightly fresher than the last ones):\n';
+      usr += '\n\nPREVIOUS VOICE PASSES (take a noticeably fresher rhythm and phrasing angle than these):\n';
       for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
         usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
       }
     }
-    usr += '\nOutput ONLY the lightly voice-calibrated paragraph text now.';
+    usr += '\nOutput ONLY the re-voiced paragraph text now.';
     return { system: sys, user: usr };
   }
 
@@ -4620,7 +4620,7 @@
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
     var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
-    var callOpts = isMyv ? { temperature: 0.48 + (histMap[reqPid].length % 3) * 0.08 } : undefined;
+    var callOpts = isMyv ? { temperature: 0.78 + (histMap[reqPid].length % 3) * 0.06 } : undefined;
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq) return;
@@ -4645,10 +4645,19 @@
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
       if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
       var list = histMap[reqPid];
+      var diffOps = buildWordDiff(orig, clean);
+      var diffTotal = 0, diffChg = 0;
+      for (var di = 0; di < diffOps.length; di++) {
+        if (diffOps[di].type === 'same') { diffTotal += 1; }
+        else if (diffOps[di].type === 'add') { diffTotal += 1; diffChg += 1; }
+        else if (diffOps[di].type === 'del') { diffChg += 0.5; }
+      }
+      var pctChanged = diffTotal ? clamp(Math.round((diffChg / diffTotal) * 100), 0, 100) : 0;
       var entry = {
         num: list.length + 1,
         mode: mode,
         elapsed: elapsed,
+        pctChanged: pctChanged,
         model: state.aiLastModel,
         provider: cfg.provider,
         text: clean,
@@ -4661,7 +4670,7 @@
         voiceBefore: vBefore,
         voiceAfter: vAfter,
         emCount: emCount,
-        diff: buildWordDiff(orig, clean)
+        diff: diffOps
       };
       list.unshift(entry);
       if (list.length > 12) list.length = 12;
@@ -4669,9 +4678,10 @@
         state.aiHistory = list;
         state.aiHistoryPid = reqPid;
       }
-      applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed, mode);
+      var metaTag = entry.model + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · ' + elapsed;
+      applyInlineSwap(reqPid, clean, entry.num, metaTag, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
-      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + ' · DNA ' + entry.voiceAfter + '% (D Default)');
+      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · DNA ' + entry.voiceAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
     }, callOpts);

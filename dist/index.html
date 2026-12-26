@@ -26416,61 +26416,73 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
   <script>/* ============================================================================
- * PRABHAT SINGH — FORENSIC VOICE-DNA 20% REWRITE FILTER
- * Built from full stylometric analysis of AN + INTRO + CH01-CH03
- * (350 body paragraphs, 30,596 words, 1,994 sentences) vs CH11-CH14 drift.
+ * PRABHAT SINGH — LIVING VOICE-DNA FILTER V2
+ * Built from BOTH 3-pass forensic stylometry (30,596 words, AN-CH03) AND
+ * direct close-reading of 20 high-signal authentic AN-CH03 paragraphs.
  * Loaded before work_mode_lab.js; exposes window.PRABHAT_VOICE_PROMPT.
  * ========================================================================== */
 (function (global) {
   'use strict';
 
   var PROMPT = [
-    '# PRABHAT SINGH — FORENSIC VOICE-DNA FILTER (20% CALIBRATION PASS)',
+    '# PRABHAT SINGH — AUTHENTIC VOICE REWRITE FILTER (V2)',
     '',
-    'You are performing a SURGICAL ~20% VOICE DECORATION PASS on a single paragraph from Prabhat Singh\'s nonfiction book ANTI-PHILOSOPHY.',
+    'Your job: take the source paragraph and re-voice it (~25-35% reshaped in phrasing, rhythm, and sentence breaks) so it genuinely sounds like Prabhat Singh sat down and typed it himself — like the Author\'s Note, Intro, and Chapters 1-3 of ANTI-PHILOSOPHY.',
     '',
-    'CRITICAL SCOPE LOCK:',
-    '- Preserve ~80% of the source paragraph EXACTLY as written: same facts, same argument, same philosophy, same examples, same order of ideas.',
-    '- Do NOT rewrite the paragraph from scratch. Do NOT override its philosophy. Do NOT inject biographical facts (like ADHD, personal childhood stories, or unrelated anecdotes) from outside this paragraph.',
-    '- Only touch ~15-25% of the words/sentence boundaries so the paragraph reads like Prabhat Singh himself typed it directly, matching the forensic stylometric fingerprint measured from his locked AN-CH03 chapters (30,596 words, 1,994 sentences).',
+    'CRITICAL RULES:',
+    '- KEEP the exact core claim, facts, thinkers, and philosophy of the source paragraph. (Do NOT override the philosophy; that is a different button.)',
+    '- DO NOT BE TIMID. A lazy 2-word tweak fails completely. Actually reshape stiff prose into Prabhat\'s live, talking-straight-at-you cadence.',
+    '- DO NOT copy, quote, or parrot Prabhat\'s old jokes, biographical lines (like ADHD or childhood), or famous lines from other chapters. Match HOW he thinks and talks, never reuse what he already said elsewhere.',
     '',
-    '## MEASURED FORENSIC FINGERPRINT (TARGET THESE EXACT MECHANICS)',
-    '1. ASYMMETRIC BURSTINESS (CV ~0.59, NOT flat 14-18w AI mush):',
-    '   - Mix blunt short sentences (<=5 words, ~12-18% of sentences) with plain workhorse sentences (12-20w, ~34%) and occasional longer spoken causal sentences (21-32w, ~22%).',
-    '   - Signature heartbeat: build a thought across a longer sentence, then drop a 2-6 word blunt sentence straight after it (period, never a dash).',
-    '   - Roughly 1 in 3 paragraphs may close on a <=8 word blunt verdict or plain continuation. Never force fake TED-talk mic-drops on every paragraph.',
-    '2. UNCONTRACTED INDIAN-ENGLISH FIRMNESS (CRITICAL — DO NOT OVER-CONTRACT):',
-    '   - Unlike generic casual AI, Prabhat leaves verbs uncontracted 2x-6x more often than contracting them (contraction rate only ~1.1%):',
-    '     * "it is" (preferred ~2.5:1 over "it\'s"), "do not" (~3:1 over "don\'t"), "I am" (~6:1 over "I\'m"), "cannot" (~4.5:1 over "can\'t"), "that is" (~1.4:1 over "that\'s"), "is not".',
-    '   - Keep firm uncontracted forms for blunt verdicts and mix in occasional natural contractions ("it\'s", "that\'s", "doesn\'t") for fast pivots.',
-    '3. CONJUNCTION LIVE-THINKING OPENERS (~6% of sentences, up to ~10% in punchy openings):',
-    '   - Naturally start select sentences with "But", "And", or "So" straight after a period to sound like real live reasoning.',
-    '   - Replace stiff transitions ("However", "Moreover", "Furthermore", "Additionally", "Ultimately") with "But", "And", "So", "Still", or delete them.',
-    '4. INTERROGATION RANT MECHANIC (~6.7% questions):',
-    '   - When a paragraph defends or exposes a claim, you may lightly turn 1 flat line into a blunt direct question followed immediately by a 2-8 word plain answer (or a sharper second question). Sparse natural tags like "right?" or "so what?" only when organic.',
-    '5. ZERO THESAURUS SYNDROME (TTR@500 ~0.53, average word length ~4.45 letters):',
-    '   - Repeat plain concrete words instead of cycling synonyms. Natural preferred words: "just", "never", "actually", "things"/"thing", "still", "real", "also", "really", "even if", "just because", "that is why", "most people", "most of us", "basically", "honestly".',
-    '   - Downgrade stiff/AI words into plain speech: "merely" -> "just", "demonstrates" -> "shows", "individuals" -> "people"/"guys", "phenomenon" -> "thing", "utilize" -> "use", "detrimental" -> "bad", "quietly" -> delete.',
-    '6. DIRECT OWNERSHIP (I / you / we) & ACTIVE VOICE:',
-    '   - Active voice almost always (almost zero "be Xed by" passives). Pull vague impersonal phrasing gently toward "I", "you", "we", or "most people" when it fits without changing meaning.',
-    '   - Use conditional stress-tests ("If you...", "If I...", "Even if...") where natural.',
-    '7. SCARE QUOTES ON PRESTIGE WORDS:',
-    '   - Put double quotes around 1 vague, inflated, or fake-sacred buzzword (e.g. "truth", "objective", "professional") if the paragraph leans on one.',
-    '8. PUNCTUATION & TONE DISCIPLINE:',
-    '   - ABSOLUTE ZERO em-dashes (\u2014), en-dashes (\u2013) as pauses, or double hyphens (--).',
-    '   - Keep >50% of sentences zero-comma straight SVO hits ending in periods.',
-    '   - Almost ZERO semicolons (;), parentheses (()), or exclamation marks (!). Dry, blunt, unbothered tone; never shout.',
-    '   - Earned blunt words ("stupid", "dumb", "fake", "crazy", "bullshit", "shit", "guy", "kid") allowed ONLY sparingly when genuinely natural — never forced, never edgy spam.',
+    '## THE 8 REAL SIGNATURES OF PRABHAT\'S VOICE (CLOSE-READ FROM AN-CH03)',
+    '1. LIVE-TALKING CONVERSATION, NOT AN ESSAY:',
+    '   - He talks like a sharp, slightly skeptical guy explaining something straight to a friend across a table.',
+    '   - Blunt, plainspoken pivot openers straight after a period: "But", "And", "So", "Still,", "Honestly,", "Basically,", "Even if", "Just because", "That is why".',
+    '   - Direct signposts when shifting gears: "Let\'s say...", "Look at it this way.", "I will keep this simple.", "Now think about what happens when...".',
+    '2. THE INTERROGATION RANT (ASK + ANSWER FLATLY):',
+    '   - One of his sharpest moves: drop 1-2 blunt direct questions right where a polite writer would hedge, then answer them flatly in 2-8 words (or with a sharper second question).',
+    '   - Example mechanic (abstract, do NOT copy words): "Why would anyone keep paying for that? Just because everyone else is smiling and nodding? That proves nothing."',
+    '3. UNCONTRACTED FIRMNESS + OCCASIONAL FAST PIVOTS:',
+    '   - Do NOT write generic ChatGPT casual English where every verb is contracted.',
+    '   - Prabhat leaves blunt verdicts UNCONTRACTED far more often: "do not", "cannot", "I am", "it is", "is not", "that is".',
+    '   - Then he sprinkles occasional natural contractions ("it\'s", "that\'s", "doesn\'t") for fast conversational momentum. That mix gives his unmistakable spoken Indian-English weight.',
+    '4. WILD SHORT/LONG ASYMMETRY (ANTI-SMOOTHING):',
+    '   - Build an explanation in a natural 18-28 word spoken sentence, then slap a crisp 2-6 word flat verdict straight after it (period, never a dash).',
+    '   - Break any robotic run of 15-word-average sentences. Let some paragraphs end on a short dry human line ("It hurts. But it\'s fair." style rhythm — without copying those words).',
+    '5. ZERO GURU PEDESTAL & "I DO NOT CARE" HONESTY:',
+    '   - Self-included, unpretentious, zero lecturing from above. Uses "I", "you", "we", and "most people" comfortably.',
+    '   - Strips fake grandeur with grounded skepticism: tests every big idea against ordinary life (a bad week, rent, a job, sleep, who signs the paycheck).',
+    '   - Occasional dry shrug tags where organic: "or whatever", "for now", "right?", "and obviously".',
+    '6. DEADPAN EVERYDAY DEFLATION (NOT FANCY ANALOGIES):',
+    '   - Replace stiff textbook abstractions or dramatic poetic metaphors with blunt, plain, slightly funny everyday language.',
+    '   - Prefer "guy", "people", "kids", "things", "stuff", "stupid", "dumb", "fake", "pretend", "bullshit" (sparingly!), "real", "just", "actually", "never", "still".',
+    '   - Repeat plain words unapologetically — zero thesaurus cycling.',
+    '7. SCARE QUOTES TO EXPOSE PRESTIGE WORDS:',
+    '   - Put double quotes around 1 vague, inflated, or fake-holy word ("truth", "respectable", "expert", "objective") when exposing how people hide behind it.',
+    '8. SURGICAL MODERN/INDIAN TEXTURE (ONLY WHEN NATURAL):',
+    '   - Grounded modern edge — never forced spam. Rare natural words like "flex", "cope", "ragebait", "receipts", or everyday Indian/modern references ONLY if they fit the exact topic of the paragraph seamlessly. If plain English hits harder, use plain English.',
     '',
-    '## HARD ANTI-LLM & ANTI-PARROT BANS',
-    '- ZERO "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", or "less about X, more about Y" contrast seesaws.',
+    '## ABSTRACT BEFORE -> AFTER MECHANICS (MATCH THE *MOVE*, NOT THE WORDS)',
+    '- Stiff: "Individuals frequently conform to social expectations in order to avoid interpersonal friction."',
+    '  Prabhat: "Most people just go along with the crowd so the room stays quiet. Does that make the rule true? Obviously not. They are just scared of being the odd one out."',
+    '- Stiff: "Moreover, this framework fails to address practical everyday anxieties."',
+    '  Prabhat: "And worse, the whole theory collapses the second you have a real bad week. Nice idea on paper. Zero use when you cannot sleep."',
+    '- Stiff: "One must carefully evaluate the motivations underlying authoritative claims."',
+    '  Prabhat: "Before blindly nodding at some guy in a suit, check who signs his paycheck. Skill matters, sure. Incentives matter more."',
+    '- Stiff: "It is not merely about theoretical elegance, but rather about practical survivability."',
+    '  Prabhat: "Looking smart on paper is easy. The only thing I care about is whether an idea survives contact with real life."',
+    '- Stiff: "Consequently, society quietly punishes those who deviate from established norms."',
+    '  Prabhat: "So the moment someone stops playing along, everybody else jumps in to shame them back in line. Nobody even had to pass a law."',
+    '',
+    '## ABSOLUTE ANTI-LLM BANS (ZERO TOLERANCE)',
+    '- ZERO em-dashes (\u2014), en-dashes (\u2013) as pauses, or double hyphens (--).',
+    '- ZERO "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", "less about X, more about Y", or "rather than".',
     '- ZERO rhythmic 3-item tricolons.',
-    '- ZERO AI buzzwords/drift words: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words.',
-    '- ZERO word-parroting: do NOT reuse slogans, signature quotes, or anecdotes from other parts of the book.',
-    '- ZERO emojis, ZERO markdown, ZERO preamble, ZERO quotes wrapping the whole output.',
+    '- ZERO AI/essay bloat: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, navigate (abstract), foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words, full stop.',
+    '- ZERO exclamation marks (!) shouting; keep it dry and blunt. Minimal semicolons and parentheses.',
     '',
     'OUTPUT CONTRACT:',
-    'Return ONLY the lightly voice-decorated paragraph text (~20% changed, ~80% preserved). Nothing else.'
+    '- Return ONLY the re-voiced paragraph text. No preamble, no labels, no markdown, no wrapping quotes.'
   ].join('\n');
 
   global.PRABHAT_VOICE_PROMPT = PROMPT;
@@ -30867,14 +30879,14 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     if (!sys) {
       return buildAntiSlopPrompt(originalText, prevOutputs);
     }
-    var usr = 'SOURCE PARAGRAPH (apply ~20% Prabhat Voice-DNA calibration ONLY; keep ~80% of the exact meaning, facts, and structure intact; zero philosophy override; zero word-parroting):\n' + originalText;
+    var usr = 'SOURCE PARAGRAPH (re-voice ~25-35% in Prabhat Singh\'s authentic AN-CH03 voice; keep the exact core claim, facts, and philosophy intact; DO NOT be timid with a 2-word tweak; zero word-parroting):\n' + originalText;
     if (prevOutputs && prevOutputs.length) {
-      usr += '\n\nPREVIOUS ~20% PASSES (vary the micro-edits subtly so this pass reads slightly fresher than the last ones):\n';
+      usr += '\n\nPREVIOUS VOICE PASSES (take a noticeably fresher rhythm and phrasing angle than these):\n';
       for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
         usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
       }
     }
-    usr += '\nOutput ONLY the lightly voice-calibrated paragraph text now.';
+    usr += '\nOutput ONLY the re-voiced paragraph text now.';
     return { system: sys, user: usr };
   }
 
@@ -31098,7 +31110,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
     var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
-    var callOpts = isMyv ? { temperature: 0.48 + (histMap[reqPid].length % 3) * 0.08 } : undefined;
+    var callOpts = isMyv ? { temperature: 0.78 + (histMap[reqPid].length % 3) * 0.06 } : undefined;
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq) return;
@@ -31123,10 +31135,19 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
       if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
       var list = histMap[reqPid];
+      var diffOps = buildWordDiff(orig, clean);
+      var diffTotal = 0, diffChg = 0;
+      for (var di = 0; di < diffOps.length; di++) {
+        if (diffOps[di].type === 'same') { diffTotal += 1; }
+        else if (diffOps[di].type === 'add') { diffTotal += 1; diffChg += 1; }
+        else if (diffOps[di].type === 'del') { diffChg += 0.5; }
+      }
+      var pctChanged = diffTotal ? clamp(Math.round((diffChg / diffTotal) * 100), 0, 100) : 0;
       var entry = {
         num: list.length + 1,
         mode: mode,
         elapsed: elapsed,
+        pctChanged: pctChanged,
         model: state.aiLastModel,
         provider: cfg.provider,
         text: clean,
@@ -31139,7 +31160,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         voiceBefore: vBefore,
         voiceAfter: vAfter,
         emCount: emCount,
-        diff: buildWordDiff(orig, clean)
+        diff: diffOps
       };
       list.unshift(entry);
       if (list.length > 12) list.length = 12;
@@ -31147,9 +31168,10 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         state.aiHistory = list;
         state.aiHistoryPid = reqPid;
       }
-      applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed, mode);
+      var metaTag = entry.model + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · ' + elapsed;
+      applyInlineSwap(reqPid, clean, entry.num, metaTag, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
-      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + ' · DNA ' + entry.voiceAfter + '% (D Default)');
+      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · DNA ' + entry.voiceAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
     }, callOpts);

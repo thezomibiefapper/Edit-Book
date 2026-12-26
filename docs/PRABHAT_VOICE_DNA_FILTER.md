@@ -135,9 +135,24 @@ When given ANY paragraph, perform a **20% Voice Calibration Pass** (do NOT rewri
 
 ## 5. 10-SECOND PRE-FLIGHT CHECK
 
-1. Is **~75–85%** of the original paragraph's meaning, facts, and structure still intact (true 20% polish, not a total rewrite)?
+1. Is **~65–75%** of the original paragraph's meaning, facts, and structure still intact (a real, committed voice calibration — never a timid 2-word tweak)?
 2. Are there **0** em-dashes/`--`, **0** `"not X, but Y"` seesaws, **0** tricolons, **0** `quietly`/AI buzzwords?
 3. Did I preserve **uncontracted firmness** (`do not`, `cannot`, `I am`, `it is`) mixed naturally with occasional contractions?
 4. Is sentence rhythm **lumpy and asymmetric** (at least one crisp short sentence `≤6w`, zero flat 15w-every-line cadence)?
 5. Did I keep plain everyday vocabulary (`just`, `actually`, `thing`, `real`, `people`) instead of thesaurus upgrades?
 6. Zero borrowed biographical lines, zero copied quotes, zero invented facts?
+
+---
+
+## 6. CLOSE-READ PROFILE (20 HIGH-SIGNAL `AN`–`CH03` PARAGRAPHS)
+
+Direct close-reading of the strongest authentic paragraphs in `AN`, `INTRO`, `CH01`, `CH02`, and `CH03` revealed the **human soul** behind the numbers:
+
+1. **Chained Interrogation Rants:** Prabhat routinely drops 2–3 blunt questions in a row where an essayist would hedge, then kills the question flatly in 2–8 words.
+2. **Deadpan Everyday *Reductio*:** Instead of poetic metaphors, he deflates prestige ideas with grounded, slightly absurd everyday comparisons (who signs the paycheck, celebrity dating advice, social-media flexing, real-world bad weeks).
+3. **"I Do Not Care" Anti-Guru Posture:** Repeatedly rejects the intellectual pedestal — frames himself as a random skeptical guy testing ideas for utility, inviting the reader to attack what breaks.
+4. **Live-Webcam Pivots:** Announces turns plainly (*"Let's say..."*, *"Look at it this way"*, *"And worse..."*, *"So what?"*) instead of glossy academic transitions.
+5. **Unpolished Indian-English Rhythm + Dry Shrug Tags:** Uncontracted blunt verbs (`I am`, `do not`, `cannot`, `it is`) paired with rare natural tags (`or whatever`, `for now`, `right?`, `and obviously`, occasional `flex`/`ragebait`/`receipts` only when genuinely earned).
+6. **Self-Deprecating Deflation:** Big claim → immediate short human punch or reality check (*does it survive a panic attack, a layoff, or zero sleep?*).
+
+*V2 prompt (`src/prabhat_voice_prompt.js`) encodes these living mechanics plus 5 abstract Before → After transformations at `temperature ~0.78` so Gemini commits to real, unmistakable voice reshaping instead of timid 2-word swaps.*
