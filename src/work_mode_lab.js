@@ -4206,6 +4206,25 @@
   }
 
   function buildAntiSlopPrompt(originalText, prevOutputs) {
+    var ct = null;
+    try { ct = computeVoiceCentroid(); } catch (e) { ct = null; }
+    var voiceLines = [
+      'VOICE TARGET (ABSTRACT RHYTHM ONLY — zero examples given on purpose so you do NOT parrot or repeat any borrowed words):',
+      '- Direct, plainspoken, blunt, intellectually serious, zero fluff. Never invent facts, examples, or citations.',
+      '- Keep the active paragraph\'s own topic, terms, and core claim. Never inject catchphrases, slogans, or vocabulary from outside this paragraph.'
+    ];
+    if (ct) {
+      voiceLines.push('- Measured cadence targets from Prabhat Singh\'s authentic voice:');
+      voiceLines.push('  * Average sentence length: ~' + ct.meanSentLen + ' words per sentence.');
+      voiceLines.push('  * Burstiness (sentence length variation CV): ~' + ct.burstinessCV + ' — mix short punchy sentences with longer plainspoken ones, never uniform robotic cadence.');
+      voiceLines.push('  * Contractions rate: ~' + ct.contractionRate + '% (use natural contractions like don\'t, can\'t, isn\'t where they fit spoken thought, not forced).');
+      voiceLines.push('  * First/second-person directness (I/you/we): ~' + ct.directnessRate + '% — preserve directness without turning it into preachy advice.');
+      voiceLines.push('  * Nominalization ceiling: keep heavy -tion/-ment/-ness/-ity abstract nouns at or below ~' + ct.nomRate + '%; prefer plain concrete verbs.');
+    } else {
+      voiceLines.push('- Natural mix of short and medium sentences with high length variation.');
+    }
+    voiceLines.push('- Output ONLY the rewritten paragraph text. No preamble, no explanation, no quotes, no markdown.');
+
     var sys = [
       'You rewrite a single manuscript paragraph for Prabhat Singh\'s book ANTI-PHILOSOPHY.',
       'Your ONLY job: strip all cringe, melodrama, analogies, and LLM writing tells while keeping the exact meaning, facts, and argument intact.',
@@ -4218,12 +4237,8 @@
       '5. NO cringe phrasing, faux-poetic tone, dramatic fragments, or AI buzzwords (delve, tapestry, testament, quietly, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, profound, resonant, beneath the surface, rings hollow, hits different, quiet tragedy, feature not a bug).',
       '6. NO self-help imperatives or AI transitions ("here\'s the thing", "let\'s be clear", "let\'s unpack", "the truth is", "in other words", "put simply", "think about it", "read that again", "at its core", "moreover", "furthermore", "additionally", "ultimately", "in the end").',
       '7. NO neat TED-talk closing punchlines.',
-      '',
-      'VOICE TARGET:',
-      '- Direct, plainspoken, blunt, intellectually serious, slightly conversational, zero fluff.',
-      '- Natural mix of short and medium sentences. Never invent facts, examples, or citations.',
-      '- Output ONLY the rewritten paragraph text. No preamble, no explanation, no quotes, no markdown.'
-    ].join('\n');
+      ''
+    ].concat(voiceLines).join('\n');
 
     var usr = 'ORIGINAL PARAGRAPH:\n' + originalText;
     if (prevOutputs && prevOutputs.length) {
@@ -4325,18 +4340,45 @@
     }
   }
 
-  function triggerAiVariation() {
+  function setInlineLoading(pid, on) {
+    if (!pid || !doc) return;
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    if (!wm) return;
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    if (!paraEl) return;
+    var old = paraEl.querySelector('.wml-loading-pill');
+    if (on) {
+      var textEl = paraEl.querySelector('.wm-para-text');
+      if (textEl && !old) {
+        var pill = doc.createElement('div');
+        pill.className = 'wml-swap-pill wml-loading-pill';
+        pill.textContent = '\u23F3 Generating AI Variation\u2026';
+        textEl.insertBefore(pill, textEl.firstChild);
+      }
+    } else if (old && old.parentNode) {
+      old.parentNode.removeChild(old);
+    }
+  }
+
+  function triggerAiVariation(opts) {
+    opts = opts || {};
+    var autoSpeak = !!opts.autoSpeak;
+    var silentDrawer = !!opts.silentDrawer;
     var cfg = getAiConfig();
     if (!cfg.apiKey) {
       state.aiConfigOpen = true;
       state.aiError = 'Paste a free Gemini (or Groq / OpenRouter) API key below to generate live AI variations.';
+      if (!state.drawerOpen) {
+        state.drawerMode = 'variety';
+        state.drawerOpen = true;
+      }
       renderDrawer();
       return;
     }
     var orig = normalizeSpace(state.activeText);
     if (!orig) {
       state.aiError = 'No active paragraph selected.';
-      renderDrawer();
+      if (state.drawerOpen) renderDrawer();
       return;
     }
     if (state.aiHistoryPid !== state.activePid) {
@@ -4348,7 +4390,8 @@
     state.aiLoading = true;
     state.aiError = '';
     state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile');
-    renderDrawer();
+    setInlineLoading(reqPid, true);
+    if (!silentDrawer || state.drawerOpen) renderDrawer();
 
     var prev = [];
     for (var i = 0; i < state.aiHistory.length; i++) prev.push(state.aiHistory[i].text);
@@ -4357,9 +4400,11 @@
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq || reqPid !== state.activePid) return;
       state.aiLoading = false;
+      setInlineLoading(reqPid, false);
       if (err) {
         state.aiError = String(err.message || err);
-        renderDrawer();
+        showToast('AI error: ' + state.aiError, true);
+        if (state.drawerOpen) renderDrawer();
         return;
       }
       var clean = sanitizeAiOutput(rawText);
@@ -4391,9 +4436,55 @@
       state.aiHistory.unshift(entry);
       if (state.aiHistory.length > 12) state.aiHistory.length = 12;
       applyInlineSwap(reqPid, clean, entry.num, entry.model);
-      showToast('AI Variation #' + entry.num + ' applied to paragraph box');
-      renderDrawer();
+      showToast('AI Variation #' + entry.num + ' · Slop ' + entry.slopAfter + '% (press F for another, D for Default)');
+      if (autoSpeak) speakText(clean);
+      if (state.drawerOpen) renderDrawer();
     });
+  }
+
+  function quickVariation(opts) {
+    opts = opts || {};
+    var wm = doc.getElementById('work-mode');
+    if (wm && !wm.classList.contains('is-open') && global.WorkMode && typeof global.WorkMode.open === 'function') {
+      global.WorkMode.open();
+    }
+    state.wmRoot = wm || state.wmRoot;
+    if (state.wmRoot) {
+      injectStyles();
+      attachWmObserver(state.wmRoot);
+    }
+    if (opts.p_id) {
+      var p = opts.para || findPara(opts.p_id);
+      if (p) {
+        state.activePid = String(opts.p_id);
+        state.activePara = p;
+        // Always rewrite from the ORIGINAL para text, never compound-drift a previous variation!
+        state.activeText = paraTextFromObj(p);
+      } else if (opts.text) {
+        state.activePid = String(opts.p_id);
+        state.activeText = String(opts.text);
+      }
+    } else if (state.wmRoot) {
+      var live = readActiveFromDom();
+      if (live && live.pid) {
+        state.activePid = live.pid;
+        state.activePara = live.para;
+        state.activeText = live.para ? paraTextFromObj(live.para) : live.text;
+      }
+    }
+    triggerAiVariation({ autoSpeak: true, silentDrawer: true });
+  }
+
+  function restoreDefault(pid) {
+    var targetPid = pid || state.activePid;
+    if (!targetPid) return false;
+    try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    if (!state.paraSwaps[targetPid]) {
+      showToast('Already showing original paragraph');
+      return false;
+    }
+    restoreInlineDefault(targetPid);
+    return true;
   }
 
   function renderDrawer() {
@@ -4751,7 +4842,11 @@
             state.lastStream = null;
             renderRailCard();
           }
-          open(mode);
+          if (mode === 'variety' && hasAiKey()) {
+            quickVariation({ p_id: pid });
+          } else {
+            open(mode);
+          }
           return;
         }
         var badge = t.closest('#wm-reader .wml-mini-slop');
@@ -4860,6 +4955,8 @@
   global.WorkModeLab = {
     open: open,
     close: close,
+    quickVariation: quickVariation,
+    restoreDefault: restoreDefault,
     analyzeSlop: analyzeSlop,
     generateVarieties: generateVarieties,
     generateRawStream: generateRawStream,

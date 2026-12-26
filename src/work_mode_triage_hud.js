@@ -683,14 +683,19 @@
     var pid = live.pid || state.activePid;
     var text = live.text || state.activeText;
     var para = live.para || state.activePara;
+    if (global.WorkModeLab && typeof global.WorkModeLab.quickVariation === 'function') {
+      state.session.variations += 1;
+      saveSession();
+      global.WorkModeLab.quickVariation({ p_id: pid, text: text, para: para });
+      return true;
+    }
     if (global.WorkModeLab && typeof global.WorkModeLab.open === 'function') {
       state.session.variations += 1;
       saveSession();
       global.WorkModeLab.open('variety', { p_id: pid, text: text, para: para });
-      showToast('\u2728 Opened Variations for ' + (pid || 'active paragraph'), 'ok');
       return true;
     }
-    showToast('WorkModeLab not loaded — cannot open Variation Forge.', 'warn');
+    showToast('WorkModeLab not loaded — cannot create variation.', 'warn');
     return false;
   }
 
@@ -1017,10 +1022,23 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       boostVoice();
+    } else if (key === 'f' && e.shiftKey) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.open === 'function') {
+        var lv = readActiveFromDom();
+        global.WorkModeLab.open('variety', { p_id: lv.pid || state.activePid, text: lv.text || state.activeText, para: lv.para || state.activePara });
+      }
     } else if (key === 'f') {
       e.preventDefault();
       e.stopImmediatePropagation();
       createVariation();
+    } else if (key === 'd') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.restoreDefault === 'function') {
+        global.WorkModeLab.restoreDefault();
+      }
     } else if (key === 'b') {
       e.preventDefault();
       e.stopImmediatePropagation();
