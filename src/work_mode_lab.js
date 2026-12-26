@@ -4147,6 +4147,18 @@
       onDone(new Error('Browser fetch() unavailable.'), '');
       return;
     }
+    var ctrl = (typeof global.AbortController === 'function') ? new global.AbortController() : null;
+    var settled = false;
+    var finish = function (err, txt) {
+      if (settled) return;
+      settled = true;
+      if (timer) global.clearTimeout(timer);
+      onDone(err, txt);
+    };
+    var timer = global.setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } }
+      finish(new Error('Request timed out after 25s. Try clicking New AI Variation again or switching models in AI Settings.'), '');
+    }, 25000);
     var temp = clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
     if (cfg.provider === 'gemini') {
       var model = cfg.model || 'gemini-3.5-flash-lite';
@@ -4156,11 +4168,13 @@
         contents: [{ role: 'user', parts: [{ text: promptObj.user }] }],
         generationConfig: { temperature: temp, maxOutputTokens: 1024 }
       };
-      global.fetch(endpoint, {
+      var gOpts = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).then(function (res) {
+      };
+      if (ctrl) gOpts.signal = ctrl.signal;
+      global.fetch(endpoint, gOpts).then(function (res) {
         return res.json().then(function (data) {
           if (!res.ok) {
             var msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
@@ -4174,16 +4188,16 @@
             }
           }
           if (!txt.trim()) throw new Error('Gemini returned empty output.');
-          onDone(null, txt);
+          finish(null, txt);
         });
       }).catch(function (err) {
-        onDone(err || new Error('Gemini request failed.'), '');
+        finish(err || new Error('Gemini request failed.'), '');
       });
     } else {
       var base = (cfg.baseUrl || 'https://api.groq.com/openai/v1').replace(/\/+$/, '');
       var url = /\/chat\/completions$/i.test(base) ? base : (base + '/chat/completions');
       var oaiModel = cfg.model || 'llama-3.3-70b-versatile';
-      global.fetch(url, {
+      var oOpts = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -4198,7 +4212,9 @@
             { role: 'user', content: promptObj.user }
           ]
         })
-      }).then(function (res) {
+      };
+      if (ctrl) oOpts.signal = ctrl.signal;
+      global.fetch(url, oOpts).then(function (res) {
         return res.json().then(function (data) {
           if (!res.ok) {
             var emsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
@@ -4207,10 +4223,10 @@
           var choice = data && data.choices && data.choices[0];
           var otxt = choice && choice.message && choice.message.content ? choice.message.content : '';
           if (!String(otxt).trim()) throw new Error('Provider returned empty output.');
-          onDone(null, otxt);
+          finish(null, otxt);
         });
       }).catch(function (err) {
-        onDone(err || new Error('OpenAI-compatible request failed.'), '');
+        finish(err || new Error('OpenAI-compatible request failed.'), '');
       });
     }
   }
