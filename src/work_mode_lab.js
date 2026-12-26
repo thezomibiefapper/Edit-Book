@@ -27,6 +27,7 @@
   var TOAST_ID = 'wml-toast';
   var FALLBACK_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
   var RADAR_COLLAPSE_KEY = 'ap_wml_radar_collapsed_v1';
+  var AI_CONFIG_KEY = 'ap_wml_ai_config_v1';
   var EM_DASH = '\u2014';
   var EN_DASH = '\u2013';
   var ELLIPSIS = '\u2026';
@@ -82,6 +83,13 @@
     lastStream: null,
     lastAnalysis: null,
     slopCache: {},
+    aiConfigOpen: false,
+    aiLoading: false,
+    aiError: '',
+    aiHistory: [],
+    aiHistoryPid: '',
+    aiRequestSeq: 0,
+    aiLastModel: '',
     toastTimer: null,
     booted: false
   };
@@ -3360,6 +3368,33 @@
       '  background: color-mix(in srgb, var(--accent-gold, #d4af6a) 18%, transparent);',
       '  color: var(--accent-gold, #d4af6a);',
       '}',
+      '#work-mode .wml-tb-btn.is-ai-ready { border-color: rgba(56,189,248,0.5); color: #7dd3fc; background: rgba(56,189,248,0.08); }',
+      '#work-mode .wml-tb-btn.is-ai-cta { border-color: rgba(56,189,248,0.65); color: #0a0b0e; background: #7dd3fc; }',
+      '#work-mode .wml-tb-btn.is-ai-cta:hover { background: #bae6fd; border-color: #bae6fd; }',
+      '#work-mode .wml-tb-btn[disabled] { opacity: 0.55; cursor: wait; transform: none; }',
+      '#work-mode .wml-ai-panel {',
+      '  margin-bottom: 12px; padding: 12px 14px; border-radius: 10px;',
+      '  border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03);',
+      '  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; align-items: end;',
+      '}',
+      '#work-mode .wml-ai-field { display: flex; flex-direction: column; gap: 4px; }',
+      '#work-mode .wml-ai-field.is-wide { grid-column: span 2; }',
+      '@media (max-width: 720px) { #work-mode .wml-ai-field.is-wide { grid-column: span 1; } }',
+      '#work-mode .wml-ai-label { font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted, #9aa0ab); }',
+      '#work-mode .wml-ai-input {',
+      '  height: 31px; padding: 0 9px; border-radius: 7px;',
+      '  border: 1px solid rgba(255,255,255,0.18); background: #0c0e13; color: #f2f4f8;',
+      '  font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px;',
+      '}',
+      '#work-mode .wml-ai-note { grid-column: 1 / -1; font-size: 11px; color: var(--ink-muted, #9aa0ab); line-height: 1.45; }',
+      '#work-mode .wml-ai-banner {',
+      '  margin-bottom: 12px; padding: 10px 12px; border-radius: 9px;',
+      '  border: 1px solid rgba(56,189,248,0.28); background: rgba(56,189,248,0.07);',
+      '  color: #dbeafe; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;',
+      '}',
+      '#work-mode .wml-ai-banner.is-err { border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); color: #fecaca; }',
+      '#work-mode .wml-vcard.is-ai-card { border-color: rgba(56,189,248,0.34); background: rgba(16,20,28,0.92); }',
+      '#work-mode .wml-vcard.is-ai-card.is-latest { border-color: rgba(56,189,248,0.65); }',
       '#work-mode .wml-act-btn.is-fire {',
       '  border-color: color-mix(in srgb, var(--accent-ember, #e07a5f) 60%, transparent);',
       '  background: color-mix(in srgb, var(--accent-ember, #e07a5f) 22%, transparent);',
@@ -3833,6 +3868,78 @@
         renderDrawer();
         return;
       }
+      if (t.closest('[data-wml-toggle-ai-cfg]')) {
+        state.aiConfigOpen = !state.aiConfigOpen;
+        renderDrawer();
+        return;
+      }
+      if (t.closest('[data-wml-ai-save]')) {
+        var provEl = wrap.querySelector('#wml-ai-provider');
+        var modelEl = wrap.querySelector('#wml-ai-model');
+        var urlEl = wrap.querySelector('#wml-ai-baseurl');
+        var keyEl = wrap.querySelector('#wml-ai-key');
+        var nextCfg = {
+          provider: provEl ? provEl.value : 'gemini',
+          model: modelEl ? modelEl.value.trim() : '',
+          baseUrl: urlEl ? urlEl.value.trim() : '',
+          apiKey: keyEl ? keyEl.value.trim() : getAiConfig().apiKey
+        };
+        if (!nextCfg.model) {
+          nextCfg.model = nextCfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile';
+        }
+        saveAiConfig(nextCfg);
+        state.aiConfigOpen = false;
+        state.aiError = '';
+        showToast(nextCfg.apiKey ? ('AI connected: ' + nextCfg.provider + ' · ' + nextCfg.model) : 'API key cleared (offline fallback active)');
+        renderDrawer();
+        if (nextCfg.apiKey && state.drawerMode === 'variety' && state.activeText) {
+          triggerAiVariation();
+        }
+        return;
+      }
+      if (t.closest('[data-wml-ai-clear]')) {
+        saveAiConfig({ provider: 'gemini', model: 'gemini-2.5-flash', baseUrl: '', apiKey: '' });
+        state.aiError = '';
+        state.aiConfigOpen = false;
+        showToast('Saved API key cleared from browser');
+        renderDrawer();
+        return;
+      }
+      if (t.closest('[data-wml-ai-gen]')) {
+        triggerAiVariation();
+        return;
+      }
+      var copyAi = t.closest('[data-wml-ai-copy-idx]');
+      if (copyAi) {
+        var cai = state.aiHistory[Number(copyAi.getAttribute('data-wml-ai-copy-idx'))];
+        if (cai) {
+          copyText(cai.text, function (ok) {
+            if (ok) {
+              copyAi.textContent = '\u2713 Copied';
+              global.setTimeout(function () { copyAi.textContent = 'Copy'; }, 1200);
+            } else {
+              showToast('Clipboard copy blocked', true);
+            }
+          });
+        }
+        return;
+      }
+      var hearAi = t.closest('[data-wml-ai-hear-idx]');
+      if (hearAi) {
+        var hai = state.aiHistory[Number(hearAi.getAttribute('data-wml-ai-hear-idx'))];
+        if (hai) speakText(hai.text);
+        return;
+      }
+      var queueAi = t.closest('[data-wml-ai-queue-idx]');
+      if (queueAi) {
+        var qai = state.aiHistory[Number(queueAi.getAttribute('data-wml-ai-queue-idx'))];
+        if (qai) {
+          var selAi = wrap.querySelector('#wml-action-select');
+          var actAi = selAi ? selAi.value : state.selectedAction;
+          queueDraftCommand('AI Variation #' + qai.num + ' (' + qai.model + ')', qai.text, actAi);
+        }
+        return;
+      }
       var dial = t.closest('[data-wml-level]');
       if (dial) {
         state.streamLevel = clamp(Number(dial.getAttribute('data-wml-level')) || 2, 1, 3);
@@ -3936,8 +4043,19 @@
     });
 
     wrap.addEventListener('change', function (e) {
-      if (e.target && e.target.id === 'wml-action-select') {
+      if (!e.target) return;
+      if (e.target.id === 'wml-action-select') {
         state.selectedAction = e.target.value;
+      } else if (e.target.id === 'wml-ai-provider') {
+        var mEl = wrap.querySelector('#wml-ai-model');
+        var uEl = wrap.querySelector('#wml-ai-baseurl');
+        if (e.target.value === 'gemini') {
+          if (mEl && (!mEl.value || /llama|gpt|claude|qwen/i.test(mEl.value))) mEl.value = 'gemini-2.5-flash';
+          if (uEl) uEl.value = '';
+        } else {
+          if (mEl && (!mEl.value || /gemini/i.test(mEl.value))) mEl.value = 'llama-3.3-70b-versatile';
+          if (uEl && !uEl.value) uEl.value = 'https://api.groq.com/openai/v1';
+        }
       }
     });
 
@@ -3948,6 +4066,221 @@
     if (delta === 0) return '0w';
     var sign = delta > 0 ? '+' : '\u2212';
     return sign + Math.abs(delta) + 'w (' + sign + Math.abs(pct) + '%)';
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  BYOK AI Variation Engine (Gemini native + OpenAI-compatible)              */
+  /* -------------------------------------------------------------------------- */
+  function getAiConfig() {
+    var raw = storageGet(AI_CONFIG_KEY);
+    var cfg = { provider: 'gemini', model: 'gemini-2.5-flash', baseUrl: '', apiKey: '' };
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          cfg.provider = parsed.provider === 'openai' ? 'openai' : 'gemini';
+          cfg.model = String(parsed.model || (cfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile')).trim();
+          cfg.baseUrl = String(parsed.baseUrl || '').trim();
+          cfg.apiKey = String(parsed.apiKey || '').trim();
+        }
+      } catch (e) { /* ignore bad json */ }
+    }
+    return cfg;
+  }
+
+  function saveAiConfig(cfg) {
+    storageSet(AI_CONFIG_KEY, JSON.stringify({
+      provider: cfg.provider === 'openai' ? 'openai' : 'gemini',
+      model: String(cfg.model || '').trim(),
+      baseUrl: String(cfg.baseUrl || '').trim(),
+      apiKey: String(cfg.apiKey || '').trim()
+    }));
+  }
+
+  function hasAiKey() {
+    return !!getAiConfig().apiKey;
+  }
+
+  function sanitizeAiOutput(text) {
+    var s = String(text || '').trim();
+    s = s.replace(/^```[a-z]*\s*/i, '').replace(/\s*```$/i, '').trim();
+    if ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') || (s.charAt(0) === '\u201c' && s.charAt(s.length - 1) === '\u201d')) {
+      s = s.slice(1, -1).trim();
+    }
+    s = scrubEmDash(s);
+    return normalizeSpace(s);
+  }
+
+  function buildAntiSlopPrompt(originalText, prevOutputs) {
+    var sys = [
+      'You rewrite a single manuscript paragraph for Prabhat Singh\'s book ANTI-PHILOSOPHY.',
+      'Your ONLY job: strip all cringe, melodrama, analogies, and LLM writing tells while keeping the exact meaning, facts, and argument intact.',
+      '',
+      'HARD BANS (zero tolerance):',
+      '1. NO em-dashes (\u2014), NO en-dashes (\u2013) used as pauses, NO double hyphens (--). Use periods, commas, or colons.',
+      '2. NO "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", "less about X, more about Y", or any binary contrast negation formula.',
+      '3. NO tricolons or rhythmic rule-of-three lists (like "fast, cheap, and reliable" or three parallel clauses in a row).',
+      '4. NO analogies, metaphors, or similes ("like a...", "as if...", "think of it as...", "a weapon", "a mirror", "currency", "architecture", "scaffolding"). Say the literal thing.',
+      '5. NO cringe phrasing, faux-poetic tone, dramatic fragments, or AI buzzwords (delve, tapestry, testament, quietly, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, profound, resonant, beneath the surface, rings hollow, hits different, quiet tragedy, feature not a bug).',
+      '6. NO self-help imperatives or AI transitions ("here\'s the thing", "let\'s be clear", "let\'s unpack", "the truth is", "in other words", "put simply", "think about it", "read that again", "at its core", "moreover", "furthermore", "additionally", "ultimately", "in the end").',
+      '7. NO neat TED-talk closing punchlines.',
+      '',
+      'VOICE TARGET:',
+      '- Direct, plainspoken, blunt, intellectually serious, slightly conversational, zero fluff.',
+      '- Natural mix of short and medium sentences. Never invent facts, examples, or citations.',
+      '- Output ONLY the rewritten paragraph text. No preamble, no explanation, no quotes, no markdown.'
+    ].join('\n');
+
+    var usr = 'ORIGINAL PARAGRAPH:\n' + originalText;
+    if (prevOutputs && prevOutputs.length) {
+      usr += '\n\nPREVIOUS VARIATIONS (do NOT repeat their wording or sentence openings; take a fresh, distinct phrasing angle):\n';
+      for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
+        usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
+      }
+    }
+    usr += '\nRewrite the original paragraph cleanly now.';
+    return { system: sys, user: usr };
+  }
+
+  function callAiProvider(promptObj, cfg, onDone) {
+    if (typeof global.fetch !== 'function') {
+      onDone(new Error('Browser fetch() unavailable.'), '');
+      return;
+    }
+    var temp = clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
+    if (cfg.provider === 'gemini') {
+      var model = cfg.model || 'gemini-2.5-flash';
+      var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey);
+      var payload = {
+        systemInstruction: { parts: [{ text: promptObj.system }] },
+        contents: [{ role: 'user', parts: [{ text: promptObj.user }] }],
+        generationConfig: { temperature: temp, maxOutputTokens: 1024 }
+      };
+      global.fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok) {
+            var msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+            throw new Error(msg);
+          }
+          var txt = '';
+          var cands = data && data.candidates;
+          if (cands && cands[0] && cands[0].content && Array.isArray(cands[0].content.parts)) {
+            for (var i = 0; i < cands[0].content.parts.length; i++) {
+              if (cands[0].content.parts[i].text) txt += cands[0].content.parts[i].text;
+            }
+          }
+          if (!txt.trim()) throw new Error('Gemini returned empty output.');
+          onDone(null, txt);
+        });
+      }).catch(function (err) {
+        onDone(err || new Error('Gemini request failed.'), '');
+      });
+    } else {
+      var base = (cfg.baseUrl || 'https://api.groq.com/openai/v1').replace(/\/+$/, '');
+      var url = /\/chat\/completions$/i.test(base) ? base : (base + '/chat/completions');
+      var oaiModel = cfg.model || 'llama-3.3-70b-versatile';
+      global.fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + cfg.apiKey
+        },
+        body: JSON.stringify({
+          model: oaiModel,
+          temperature: temp,
+          max_tokens: 1024,
+          messages: [
+            { role: 'system', content: promptObj.system },
+            { role: 'user', content: promptObj.user }
+          ]
+        })
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok) {
+            var emsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+            throw new Error(emsg);
+          }
+          var choice = data && data.choices && data.choices[0];
+          var otxt = choice && choice.message && choice.message.content ? choice.message.content : '';
+          if (!String(otxt).trim()) throw new Error('Provider returned empty output.');
+          onDone(null, otxt);
+        });
+      }).catch(function (err) {
+        onDone(err || new Error('OpenAI-compatible request failed.'), '');
+      });
+    }
+  }
+
+  function triggerAiVariation() {
+    var cfg = getAiConfig();
+    if (!cfg.apiKey) {
+      state.aiConfigOpen = true;
+      state.aiError = 'Paste a free Gemini (or Groq / OpenRouter) API key below to generate live AI variations.';
+      renderDrawer();
+      return;
+    }
+    var orig = normalizeSpace(state.activeText);
+    if (!orig) {
+      state.aiError = 'No active paragraph selected.';
+      renderDrawer();
+      return;
+    }
+    if (state.aiHistoryPid !== state.activePid) {
+      state.aiHistory = [];
+      state.aiHistoryPid = state.activePid;
+    }
+    var seq = ++state.aiRequestSeq;
+    var reqPid = state.activePid;
+    state.aiLoading = true;
+    state.aiError = '';
+    state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-2.5-flash' : 'llama-3.3-70b-versatile');
+    renderDrawer();
+
+    var prev = [];
+    for (var i = 0; i < state.aiHistory.length; i++) prev.push(state.aiHistory[i].text);
+    var promptObj = buildAntiSlopPrompt(orig, prev);
+
+    callAiProvider(promptObj, cfg, function (err, rawText) {
+      if (seq !== state.aiRequestSeq || reqPid !== state.activePid) return;
+      state.aiLoading = false;
+      if (err) {
+        state.aiError = String(err.message || err);
+        renderDrawer();
+        return;
+      }
+      var clean = sanitizeAiOutput(rawText);
+      var beforeSlop = analyzeSlop(orig);
+      var afterSlop = analyzeSlop(clean);
+      var beforeWords = countWords(orig);
+      var afterWords = countWords(clean);
+      var wordDelta = afterWords - beforeWords;
+      var wordDeltaPct = beforeWords ? Math.round((wordDelta / beforeWords) * 100) : 0;
+      var vBefore = scoreVoiceMatch(orig).score;
+      var vAfter = scoreVoiceMatch(clean).score;
+      var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
+      state.aiHistory.unshift({
+        num: state.aiHistory.length + 1,
+        model: state.aiLastModel,
+        provider: cfg.provider,
+        text: clean,
+        slopBefore: beforeSlop.score,
+        slopAfter: afterSlop.score,
+        slopDelta: afterSlop.score - beforeSlop.score,
+        words: afterWords,
+        wordDelta: wordDelta,
+        wordDeltaPct: wordDeltaPct,
+        voiceBefore: vBefore,
+        voiceAfter: vAfter,
+        emCount: emCount,
+        diff: buildWordDiff(orig, clean)
+      });
+      if (state.aiHistory.length > 12) state.aiHistory.length = 12;
+      renderDrawer();
+    });
   }
 
   function renderDrawer() {
@@ -3983,14 +4316,94 @@
       if (!state.lastVarieties || !state.lastVarieties.length) {
         state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
       }
+      var aiCfg = getAiConfig();
+      var aiReady = !!aiCfg.apiKey;
       toolbarHtml =
-        '<button type="button" class="wml-tb-btn" data-wml-regen="1">\u21BB Regenerate (Seed #' + state.varietySeed + ')</button>' +
+        '<button type="button" class="wml-tb-btn is-ai-cta" data-wml-ai-gen="1"' + (state.aiLoading ? ' disabled' : '') + '>' +
+          (state.aiLoading ? '\u23F3 Generating AI Variation\u2026' : (aiReady ? '\u2728 New AI Variation' : '\u2728 Connect AI Key')) +
+        '</button>' +
+        '<button type="button" class="wml-tb-btn' + (aiReady ? ' is-ai-ready' : '') + '" data-wml-toggle-ai-cfg="1">' +
+          '\u2699 ' + (aiReady ? esc(aiCfg.provider + ' · ' + aiCfg.model) : 'AI Settings') +
+        '</button>' +
+        '<button type="button" class="wml-tb-btn" data-wml-regen="1">\u21BB Offline (Seed #' + state.varietySeed + ')</button>' +
         '<button type="button" class="wml-tb-btn" data-wml-toggle-diff="1">' + (state.showDiff ? 'Hide Diff' : 'Show Red/Green Diff') + '</button>' +
-        '<button type="button" class="wml-tb-btn" data-wml-copy-all="1">Copy All 5</button>' +
+        '<button type="button" class="wml-tb-btn" data-wml-copy-all="1">Copy Offline 5</button>' +
         '<span class="wml-tb-label" style="margin-left:auto;">Queue as</span>' +
         '<select id="wml-action-select" class="wml-tb-select" aria-label="Command action for queuing">' + actionOpts + '</select>';
 
-      bodyHtml = '<div class="wml-grid">';
+      var aiPanelHtml = '';
+      if (state.aiConfigOpen) {
+        aiPanelHtml =
+          '<div class="wml-ai-panel">' +
+            '<div class="wml-ai-field">' +
+              '<label class="wml-ai-label" for="wml-ai-provider">Provider</label>' +
+              '<select id="wml-ai-provider" class="wml-ai-input">' +
+                '<option value="gemini"' + (aiCfg.provider === 'gemini' ? ' selected' : '') + '>Google Gemini (Free Tier)</option>' +
+                '<option value="openai"' + (aiCfg.provider === 'openai' ? ' selected' : '') + '>OpenAI-Compatible (Groq / OpenRouter)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="wml-ai-field">' +
+              '<label class="wml-ai-label" for="wml-ai-model">Model</label>' +
+              '<input id="wml-ai-model" class="wml-ai-input" type="text" value="' + esc(aiCfg.model) + '" placeholder="gemini-2.5-flash" />' +
+            '</div>' +
+            '<div class="wml-ai-field">' +
+              '<label class="wml-ai-label" for="wml-ai-baseurl">Base URL (OpenAI mode)</label>' +
+              '<input id="wml-ai-baseurl" class="wml-ai-input" type="text" value="' + esc(aiCfg.baseUrl) + '" placeholder="https://api.groq.com/openai/v1" />' +
+            '</div>' +
+            '<div class="wml-ai-field is-wide">' +
+              '<label class="wml-ai-label" for="wml-ai-key">API Key (stored locally in browser only)</label>' +
+              '<input id="wml-ai-key" class="wml-ai-input" type="password" value="' + esc(aiCfg.apiKey) + '" placeholder="Paste API key here" autocomplete="off" />' +
+            '</div>' +
+            '<div class="wml-ai-field" style="flex-direction:row; gap:6px; align-items:center;">' +
+              '<button type="button" class="wml-tb-btn is-ai-cta" data-wml-ai-save="1">Save &amp; Run</button>' +
+              (aiReady ? '<button type="button" class="wml-tb-btn" data-wml-ai-clear="1">Clear</button>' : '') +
+            '</div>' +
+            '<div class="wml-ai-note">Your key stays strictly in this browser\'s localStorage and is never committed or sent anywhere except the selected provider. Every click generates a fresh anti-LLM, anti-cringe variation in your voice (no em dashes, no "not X, but Y", no tricolons, no analogies).</div>' +
+          '</div>';
+      }
+
+      var aiBannerHtml = '';
+      if (state.aiError) {
+        aiBannerHtml = '<div class="wml-ai-banner is-err"><span>' + esc(state.aiError) + '</span><button type="button" class="wml-tb-btn" data-wml-toggle-ai-cfg="1">Open AI Settings</button></div>';
+      } else if (state.aiLoading) {
+        aiBannerHtml = '<div class="wml-ai-banner"><span>Calling ' + esc(aiCfg.provider + ' · ' + aiCfg.model) + ' to rewrite without cringe, em dashes, "not X but Y", tricolons, or analogies\u2026</span></div>';
+      } else if (!aiReady && !state.aiConfigOpen) {
+        aiBannerHtml = '<div class="wml-ai-banner"><span><strong>Offline rule-based fallback active.</strong> Connect your free Gemini key for real AI rewrites on every click.</span><button type="button" class="wml-tb-btn is-ai-cta" data-wml-toggle-ai-cfg="1">Paste API Key</button></div>';
+      }
+
+      var aiCardsHtml = '';
+      if (state.aiHistory && state.aiHistory.length) {
+        aiCardsHtml = '<div class="wml-grid" style="margin-bottom:16px;">';
+        for (var hi = 0; hi < state.aiHistory.length; hi++) {
+          var hv = state.aiHistory[hi];
+          var hDropCls = hv.slopAfter <= hv.slopBefore ? 'is-drop' : 'is-warn';
+          var hDeltaTxt = hv.slopDelta < 0 ? ('\u2212' + Math.abs(hv.slopDelta) + ' pts') : (hv.slopDelta > 0 ? ('+' + hv.slopDelta + ' pts') : 'same');
+          var hDiffHtml = state.showDiff && hv.diff && hv.diff.length ? ('<div class="wml-diff" aria-label="Word-level diff">' + renderDiffHtml(hv.diff) + '</div>') : '';
+          aiCardsHtml +=
+            '<article class="wml-vcard is-ai-card' + (hi === 0 ? ' is-latest' : '') + '">' +
+              '<div class="wml-vcard-head">' +
+                '<span class="wml-vcard-title">AI Variation #' + hv.num + (hi === 0 ? ' (Latest)' : '') + '</span>' +
+                '<span class="wml-vcard-tag">' + esc(hv.model) + '</span>' +
+              '</div>' +
+              '<div class="wml-vcard-metrics">' +
+                '<span class="wml-metric-pill ' + hDropCls + '">Slop ' + hv.slopBefore + '% \u2192 ' + hv.slopAfter + '% (' + hDeltaTxt + ')</span>' +
+                '<span class="wml-metric-pill">' + hv.words + 'w · ' + esc(formatWordDelta(hv.wordDelta, hv.wordDeltaPct)) + '</span>' +
+                '<span class="wml-metric-pill ' + (hv.emCount === 0 ? 'is-drop' : 'is-warn') + '">' + hv.emCount + ' dashes</span>' +
+                '<span class="wml-metric-pill">DNA ' + hv.voiceBefore + '% \u2192 ' + hv.voiceAfter + '%</span>' +
+              '</div>' +
+              hDiffHtml +
+              '<p class="wml-vcard-prose">' + esc(hv.text) + '</p>' +
+              '<div class="wml-vcard-actions">' +
+                '<button type="button" class="wml-act-btn" data-wml-ai-copy-idx="' + hi + '">Copy</button>' +
+                '<button type="button" class="wml-act-btn" data-wml-ai-hear-idx="' + hi + '" title="Read aloud">\uD83D\uDD0A Hear</button>' +
+                '<button type="button" class="wml-act-btn is-primary" data-wml-ai-queue-idx="' + hi + '">Queue Command</button>' +
+              '</div>' +
+            '</article>';
+        }
+        aiCardsHtml += '</div>';
+      }
+
+      bodyHtml = aiPanelHtml + aiBannerHtml + aiCardsHtml + '<div class="wml-grid">';
       for (var i = 0; i < state.lastVarieties.length; i++) {
         var v = state.lastVarieties[i];
         var dropCls = v.slopAfter <= v.slopBefore ? 'is-drop' : 'is-warn';
@@ -4143,6 +4556,12 @@
       state.lastVarieties = [];
       state.lastVoiceBoost = null;
       state.lastStream = null;
+      if (state.aiHistoryPid !== state.activePid) {
+        state.aiHistory = [];
+        state.aiHistoryPid = state.activePid;
+        state.aiError = '';
+        state.aiLoading = false;
+      }
       if (state.drawerOpen) {
         state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
         state.lastVoiceBoost = boostVoice(state.activeText);
@@ -4265,11 +4684,19 @@
     }
     state.drawerMode = (mode === 'stream' || mode === 'voice') ? mode : 'variety';
     state.drawerOpen = true;
+    if (state.aiHistoryPid !== state.activePid) {
+      state.aiHistory = [];
+      state.aiHistoryPid = state.activePid;
+      state.aiError = '';
+    }
     state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
     state.lastVoiceBoost = boostVoice(state.activeText);
     state.lastStream = generateRawStream(state.activeText, state.streamLevel, state.streamSeed);
     renderDrawer();
     renderRailCard();
+    if (state.drawerMode === 'variety' && hasAiKey() && state.activeText) {
+      triggerAiVariation();
+    }
   }
 
   function close() {
