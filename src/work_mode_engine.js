@@ -3355,6 +3355,15 @@
     }
     if (key === 'Tab' || /^F\d+$/.test(key)) return;
 
+    // Prabhat Forensic Voice-DNA (~20% calibration pass): Shift+, (<)
+    if (e.shiftKey && (key === '<' || key === ',' || e.code === 'Comma')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.quickMyVoice === 'function') {
+        global.WorkModeLab.quickMyVoice();
+      }
+      return;
+    }
     // Sovereign Finitude Philosophy Override: Shift+. (>)
     if (e.shiftKey && (key === '>' || key === '.' || e.code === 'Period')) {
       e.preventDefault();

@@ -90,6 +90,7 @@
     aiHistoryPid: '',
     aiHistoryByPid: {},
     sovHistoryByPid: {},
+    myVoiceHistoryByPid: {},
     aiRequestSeq: 0,
     aiLastModel: '',
     aiTimerHandle: null,
@@ -3590,7 +3591,7 @@
     try { dna = scoreVoiceMatch(text).score; } catch (e) { dna = 0; }
     var slopCls = analysis.score >= 25 ? 'is-bad' : (analysis.score >= 15 ? 'is-warn' : 'is-ok');
     var triageTxt = locked ? 'VOICE-LOCKED' : (analysis.score >= 25 ? 'SURGERY' : (analysis.score >= 15 ? 'TIGHTEN' : 'CLEAN'));
-    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : 'VAR #') + swapped.num) : triageTxt;
+    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : (swapped.mode === 'myvoice' ? 'VOICE #' : 'VAR #')) + swapped.num) : triageTxt;
     var triggerTxt = '';
     if (analysis.topTriggers && analysis.topTriggers.length && analysis.score >= 6) {
       triggerTxt = analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(' · ');
@@ -3613,8 +3614,9 @@
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
-        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-myv" data-wml-myvoice="' + esc(pid) + '" title="Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)">\uD83E\uDDEC Voice <kbd>\u21E7,</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
         '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
       '</div>';
@@ -3635,9 +3637,11 @@
   }
 
   function swapPillHtml(sw) {
-    var isSov = sw && sw.mode === 'sovereign';
-    var cls = isSov ? 'wml-swap-pill is-sov' : 'wml-swap-pill';
-    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1)));
+    var mode = (sw && sw.mode) || 'variety';
+    var isSov = mode === 'sovereign';
+    var isMyv = mode === 'myvoice';
+    var cls = isSov ? 'wml-swap-pill is-sov' : (isMyv ? 'wml-swap-pill is-myv' : 'wml-swap-pill');
+    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : (isMyv ? ('\uD83E\uDDEC My Voice #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1))));
     return '<div class="' + cls + '">' + lbl + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div>';
   }
 
@@ -3663,6 +3667,7 @@
       textEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(newText) + '</div>';
       paraEl.classList.add('is-wml-swapped');
       paraEl.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
+      paraEl.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.remove('is-hidden');
       refreshInlineInfo(pid);
@@ -3679,6 +3684,7 @@
       textEl.innerHTML = rec.originalHtml;
       paraEl.classList.remove('is-wml-swapped');
       paraEl.classList.remove('is-wml-sov');
+      paraEl.classList.remove('is-wml-myv');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.add('is-hidden');
     }
@@ -3763,8 +3769,16 @@
         sovBtn.title = 'Rewrite with Sovereign Finitude Philosophy Override + read aloud (Shift+.)';
         sovBtn.textContent = '\u2694 Sovereign';
 
-        actionBar.appendChild(vBtn);
+        var myvBtn = doc.createElement('button');
+        myvBtn.type = 'button';
+        myvBtn.className = 'wml-para-btn is-myvoice';
+        myvBtn.setAttribute('data-wml-myvoice', pid);
+        myvBtn.title = 'Apply Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)';
+        myvBtn.textContent = '\uD83E\uDDEC My Voice';
+
+        actionBar.appendChild(myvBtn);
         actionBar.appendChild(sovBtn);
+        actionBar.appendChild(vBtn);
         actionBar.appendChild(dBtn);
         actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
@@ -3777,6 +3791,7 @@
           swTextEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(sw.currentText) + '</div>';
           el.classList.add('is-wml-swapped');
           el.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
+          el.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
         }
       }
 
@@ -4369,7 +4384,24 @@
     return { system: sys, user: usr };
   }
 
-  function callAiProvider(promptObj, cfg, onDone) {
+  function buildMyVoicePrompt(originalText, prevOutputs) {
+    var sys = String(global.PRABHAT_VOICE_PROMPT || '').trim();
+    if (!sys) {
+      return buildAntiSlopPrompt(originalText, prevOutputs);
+    }
+    var usr = 'SOURCE PARAGRAPH (apply ~20% Prabhat Voice-DNA calibration ONLY; keep ~80% of the exact meaning, facts, and structure intact; zero philosophy override; zero word-parroting):\n' + originalText;
+    if (prevOutputs && prevOutputs.length) {
+      usr += '\n\nPREVIOUS ~20% PASSES (vary the micro-edits subtly so this pass reads slightly fresher than the last ones):\n';
+      for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
+        usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
+      }
+    }
+    usr += '\nOutput ONLY the lightly voice-calibrated paragraph text now.';
+    return { system: sys, user: usr };
+  }
+
+  function callAiProvider(promptObj, cfg, onDone, opts) {
+    opts = opts || {};
     if (typeof global.fetch !== 'function') {
       onDone(new Error('Browser fetch() unavailable.'), '');
       return;
@@ -4384,9 +4416,9 @@
     };
     var timer = global.setTimeout(function () {
       if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } }
-      finish(new Error('Request timed out after 25s. Try clicking New AI Variation again or switching models in AI Settings.'), '');
+      finish(new Error('Request timed out after 25s. Try clicking again or switching models in AI Settings.'), '');
     }, 25000);
-    var temp = clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
+    var temp = typeof opts.temperature === 'number' ? clamp(opts.temperature, 0.2, 1.0) : clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
     if (cfg.provider === 'gemini') {
       var model = cfg.model || 'gemini-3.5-flash-lite';
       var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey);
@@ -4471,7 +4503,8 @@
 
     var activeMode = mode || state.aiLoadingMode || 'variety';
     var isSov = activeMode === 'sovereign';
-    var sel = isSov ? '[data-wml-sovereign]' : '[data-wml-open="variety"]';
+    var isMyv = activeMode === 'myvoice';
+    var sel = isSov ? '[data-wml-sovereign]' : (isMyv ? '[data-wml-myvoice]' : '[data-wml-open="variety"]');
     var varBtns = paraEl.querySelectorAll(sel);
     var oldPill = paraEl.querySelector('.wml-loading-pill');
 
@@ -4479,6 +4512,8 @@
       var small = b.classList.contains('wml-ii-btn');
       if (b.hasAttribute('data-wml-sovereign')) {
         b.innerHTML = small ? '\u2694 Sov <kbd>\u21E7.</kbd>' : '\u2694 Sovereign';
+      } else if (b.hasAttribute('data-wml-myvoice')) {
+        b.innerHTML = small ? '\uD83E\uDDEC Voice <kbd>\u21E7,</kbd>' : '\uD83E\uDDEC My Voice';
       } else {
         b.innerHTML = small ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
       }
@@ -4491,8 +4526,8 @@
       var textEl = paraEl.querySelector('.wm-para-text');
       if (textEl && !oldPill) {
         var pill = doc.createElement('div');
-        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : 'wml-swap-pill wml-loading-pill';
-        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s');
+        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : (isMyv ? 'wml-swap-pill is-myv wml-loading-pill' : 'wml-swap-pill wml-loading-pill');
+        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (20%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
         textEl.insertBefore(pill, textEl.firstChild);
       }
       var paintElapsed = function () {
@@ -4500,7 +4535,7 @@
         var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
         if (!liveEl) return;
         var p = liveEl.querySelector('.wml-loading-pill');
-        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : '\u23F3 Generating AI Variation\u2026 ') + sec;
+        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : (isMyv ? '\u23F3 My Voice (20%)\u2026 ' : '\u23F3 Generating AI Variation\u2026 ')) + sec;
         var btns = liveEl.querySelectorAll(sel);
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.remove('wml-is-done');
@@ -4542,8 +4577,9 @@
     opts = opts || {};
     var autoSpeak = !!opts.autoSpeak;
     var silentDrawer = !!opts.silentDrawer;
-    var mode = opts.mode === 'sovereign' ? 'sovereign' : 'variety';
+    var mode = (opts.mode === 'sovereign' || opts.mode === 'myvoice') ? opts.mode : 'variety';
     var isSov = mode === 'sovereign';
+    var isMyv = mode === 'myvoice';
     var cfg = getAiConfig();
     if (!cfg.apiKey) {
       state.aiConfigOpen = true;
@@ -4564,9 +4600,11 @@
       if (state.drawerOpen) renderDrawer();
       return;
     }
-    var histMap = isSov ? (state.sovHistoryByPid || (state.sovHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {}));
+    var histMap = isSov
+      ? (state.sovHistoryByPid || (state.sovHistoryByPid = {}))
+      : (isMyv ? (state.myVoiceHistoryByPid || (state.myVoiceHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {})));
     if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
-    if (!isSov) {
+    if (!isSov && !isMyv) {
       state.aiHistory = histMap[reqPid];
       state.aiHistoryPid = reqPid;
     }
@@ -4581,7 +4619,8 @@
 
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
-    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : buildAntiSlopPrompt(orig, prev);
+    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
+    var callOpts = isMyv ? { temperature: 0.48 + (histMap[reqPid].length % 3) * 0.08 } : undefined;
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq) return;
@@ -4626,16 +4665,16 @@
       };
       list.unshift(entry);
       if (list.length > 12) list.length = 12;
-      if (!isSov) {
+      if (!isSov && !isMyv) {
         state.aiHistory = list;
         state.aiHistoryPid = reqPid;
       }
       applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
-      showToast((isSov ? 'Sovereign #' : 'AI Variation #') + entry.num + ' ready in ' + elapsed + ' · Slop ' + entry.slopAfter + '% (D Default)');
+      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + ' · DNA ' + entry.voiceAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
-    });
+    }, callOpts);
   }
 
   function quickVariation(opts, forcedMode) {
@@ -4674,6 +4713,10 @@
 
   function quickSovereign(opts) {
     return quickVariation(opts, 'sovereign');
+  }
+
+  function quickMyVoice(opts) {
+    return quickVariation(opts, 'myvoice');
   }
 
   function restoreDefault(pid) {
@@ -5035,6 +5078,14 @@
           }, 0);
           return;
         }
+        var myvClick = t.closest('#wm-reader [data-wml-myvoice]');
+        if (myvClick) {
+          e.stopPropagation();
+          e.preventDefault();
+          var mpid = myvClick.getAttribute('data-wml-myvoice');
+          quickMyVoice({ p_id: mpid });
+          return;
+        }
         var sovClick = t.closest('#wm-reader [data-wml-sovereign]');
         if (sovClick) {
           e.stopPropagation();
@@ -5181,6 +5232,7 @@
     close: close,
     quickVariation: quickVariation,
     quickSovereign: quickSovereign,
+    quickMyVoice: quickMyVoice,
     restoreDefault: restoreDefault,
     analyzeSlop: analyzeSlop,
     generateVarieties: generateVarieties,

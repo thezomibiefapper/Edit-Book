@@ -2502,6 +2502,34 @@ html body #work-mode .wml-swap-pill.is-sov {
   border-color: rgba(251, 191, 36, 0.45) !important;
   background: rgba(251, 191, 36, 0.11) !important;
 }
+html body #work-mode .wml-ii-btn.is-myv {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+html body #work-mode .wml-ii-btn.is-myv:hover {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  background: rgba(52, 211, 153, 0.16) !important;
+  color: #d1fae5 !important;
+}
+html body #work-mode .wml-para-btn.is-myvoice {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+html body #work-mode .wml-para-btn.is-myvoice:hover {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  background: rgba(52, 211, 153, 0.18) !important;
+}
+html body #work-mode .wm-para.is-wml-swapped.is-wml-myv {
+  border-left: 3px solid #10b981 !important;
+  background: rgba(16, 185, 129, 0.035) !important;
+}
+html body #work-mode .wml-swap-pill.is-myv {
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
 html body #work-mode .wml-ii-btn kbd {
   font-family: var(--wm-font-mono-modern, ui-monospace, monospace) !important;
   font-size: 8.5px !important;

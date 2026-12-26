@@ -8592,6 +8592,34 @@ html body #work-mode .wml-swap-pill.is-sov {
   border-color: rgba(251, 191, 36, 0.45) !important;
   background: rgba(251, 191, 36, 0.11) !important;
 }
+html body #work-mode .wml-ii-btn.is-myv {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+html body #work-mode .wml-ii-btn.is-myv:hover {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  background: rgba(52, 211, 153, 0.16) !important;
+  color: #d1fae5 !important;
+}
+html body #work-mode .wml-para-btn.is-myvoice {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+  background: rgba(52, 211, 153, 0.08) !important;
+}
+html body #work-mode .wml-para-btn.is-myvoice:hover {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  background: rgba(52, 211, 153, 0.18) !important;
+}
+html body #work-mode .wm-para.is-wml-swapped.is-wml-myv {
+  border-left: 3px solid #10b981 !important;
+  background: rgba(16, 185, 129, 0.035) !important;
+}
+html body #work-mode .wml-swap-pill.is-myv {
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
 html body #work-mode .wml-ii-btn kbd {
   font-family: var(--wm-font-mono-modern, ui-monospace, monospace) !important;
   font-size: 8.5px !important;
@@ -26053,6 +26081,15 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     }
     if (key === 'Tab' || /^F\d+$/.test(key)) return;
 
+    // Prabhat Forensic Voice-DNA (~20% calibration pass): Shift+, (<)
+    if (e.shiftKey && (key === '<' || key === ',' || e.code === 'Comma')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.quickMyVoice === 'function') {
+        global.WorkModeLab.quickMyVoice();
+      }
+      return;
+    }
     // Sovereign Finitude Philosophy Override: Shift+. (>)
     if (e.shiftKey && (key === '>' || key === '.' || e.code === 'Period')) {
       e.preventDefault();
@@ -26379,6 +26416,67 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
   <script>/* ============================================================================
+ * PRABHAT SINGH — FORENSIC VOICE-DNA 20% REWRITE FILTER
+ * Built from full stylometric analysis of AN + INTRO + CH01-CH03
+ * (350 body paragraphs, 30,596 words, 1,994 sentences) vs CH11-CH14 drift.
+ * Loaded before work_mode_lab.js; exposes window.PRABHAT_VOICE_PROMPT.
+ * ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var PROMPT = [
+    '# PRABHAT SINGH — FORENSIC VOICE-DNA FILTER (20% CALIBRATION PASS)',
+    '',
+    'You are performing a SURGICAL ~20% VOICE DECORATION PASS on a single paragraph from Prabhat Singh\'s nonfiction book ANTI-PHILOSOPHY.',
+    '',
+    'CRITICAL SCOPE LOCK:',
+    '- Preserve ~80% of the source paragraph EXACTLY as written: same facts, same argument, same philosophy, same examples, same order of ideas.',
+    '- Do NOT rewrite the paragraph from scratch. Do NOT override its philosophy. Do NOT inject biographical facts (like ADHD, personal childhood stories, or unrelated anecdotes) from outside this paragraph.',
+    '- Only touch ~15-25% of the words/sentence boundaries so the paragraph reads like Prabhat Singh himself typed it directly, matching the forensic stylometric fingerprint measured from his locked AN-CH03 chapters (30,596 words, 1,994 sentences).',
+    '',
+    '## MEASURED FORENSIC FINGERPRINT (TARGET THESE EXACT MECHANICS)',
+    '1. ASYMMETRIC BURSTINESS (CV ~0.59, NOT flat 14-18w AI mush):',
+    '   - Mix blunt short sentences (<=5 words, ~12-18% of sentences) with plain workhorse sentences (12-20w, ~34%) and occasional longer spoken causal sentences (21-32w, ~22%).',
+    '   - Signature heartbeat: build a thought across a longer sentence, then drop a 2-6 word blunt sentence straight after it (period, never a dash).',
+    '   - Roughly 1 in 3 paragraphs may close on a <=8 word blunt verdict or plain continuation. Never force fake TED-talk mic-drops on every paragraph.',
+    '2. UNCONTRACTED INDIAN-ENGLISH FIRMNESS (CRITICAL — DO NOT OVER-CONTRACT):',
+    '   - Unlike generic casual AI, Prabhat leaves verbs uncontracted 2x-6x more often than contracting them (contraction rate only ~1.1%):',
+    '     * "it is" (preferred ~2.5:1 over "it\'s"), "do not" (~3:1 over "don\'t"), "I am" (~6:1 over "I\'m"), "cannot" (~4.5:1 over "can\'t"), "that is" (~1.4:1 over "that\'s"), "is not".',
+    '   - Keep firm uncontracted forms for blunt verdicts and mix in occasional natural contractions ("it\'s", "that\'s", "doesn\'t") for fast pivots.',
+    '3. CONJUNCTION LIVE-THINKING OPENERS (~6% of sentences, up to ~10% in punchy openings):',
+    '   - Naturally start select sentences with "But", "And", or "So" straight after a period to sound like real live reasoning.',
+    '   - Replace stiff transitions ("However", "Moreover", "Furthermore", "Additionally", "Ultimately") with "But", "And", "So", "Still", or delete them.',
+    '4. INTERROGATION RANT MECHANIC (~6.7% questions):',
+    '   - When a paragraph defends or exposes a claim, you may lightly turn 1 flat line into a blunt direct question followed immediately by a 2-8 word plain answer (or a sharper second question). Sparse natural tags like "right?" or "so what?" only when organic.',
+    '5. ZERO THESAURUS SYNDROME (TTR@500 ~0.53, average word length ~4.45 letters):',
+    '   - Repeat plain concrete words instead of cycling synonyms. Natural preferred words: "just", "never", "actually", "things"/"thing", "still", "real", "also", "really", "even if", "just because", "that is why", "most people", "most of us", "basically", "honestly".',
+    '   - Downgrade stiff/AI words into plain speech: "merely" -> "just", "demonstrates" -> "shows", "individuals" -> "people"/"guys", "phenomenon" -> "thing", "utilize" -> "use", "detrimental" -> "bad", "quietly" -> delete.',
+    '6. DIRECT OWNERSHIP (I / you / we) & ACTIVE VOICE:',
+    '   - Active voice almost always (almost zero "be Xed by" passives). Pull vague impersonal phrasing gently toward "I", "you", "we", or "most people" when it fits without changing meaning.',
+    '   - Use conditional stress-tests ("If you...", "If I...", "Even if...") where natural.',
+    '7. SCARE QUOTES ON PRESTIGE WORDS:',
+    '   - Put double quotes around 1 vague, inflated, or fake-sacred buzzword (e.g. "truth", "objective", "professional") if the paragraph leans on one.',
+    '8. PUNCTUATION & TONE DISCIPLINE:',
+    '   - ABSOLUTE ZERO em-dashes (\u2014), en-dashes (\u2013) as pauses, or double hyphens (--).',
+    '   - Keep >50% of sentences zero-comma straight SVO hits ending in periods.',
+    '   - Almost ZERO semicolons (;), parentheses (()), or exclamation marks (!). Dry, blunt, unbothered tone; never shout.',
+    '   - Earned blunt words ("stupid", "dumb", "fake", "crazy", "bullshit", "shit", "guy", "kid") allowed ONLY sparingly when genuinely natural — never forced, never edgy spam.',
+    '',
+    '## HARD ANTI-LLM & ANTI-PARROT BANS',
+    '- ZERO "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", or "less about X, more about Y" contrast seesaws.',
+    '- ZERO rhythmic 3-item tricolons.',
+    '- ZERO AI buzzwords/drift words: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words.',
+    '- ZERO word-parroting: do NOT reuse slogans, signature quotes, or anecdotes from other parts of the book.',
+    '- ZERO emojis, ZERO markdown, ZERO preamble, ZERO quotes wrapping the whole output.',
+    '',
+    'OUTPUT CONTRACT:',
+    'Return ONLY the lightly voice-decorated paragraph text (~20% changed, ~80% preserved). Nothing else.'
+  ].join('\n');
+
+  global.PRABHAT_VOICE_PROMPT = PROMPT;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script>/* ============================================================================
  * ANTI-PHILOSOPHY - Work Mode Lab (window.WorkModeLab)
  *
  * Non-destructive, 100% offline 16-Axis Deep Structural & Rhetorical
@@ -26470,6 +26568,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     aiHistoryPid: '',
     aiHistoryByPid: {},
     sovHistoryByPid: {},
+    myVoiceHistoryByPid: {},
     aiRequestSeq: 0,
     aiLastModel: '',
     aiTimerHandle: null,
@@ -29970,7 +30069,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     try { dna = scoreVoiceMatch(text).score; } catch (e) { dna = 0; }
     var slopCls = analysis.score >= 25 ? 'is-bad' : (analysis.score >= 15 ? 'is-warn' : 'is-ok');
     var triageTxt = locked ? 'VOICE-LOCKED' : (analysis.score >= 25 ? 'SURGERY' : (analysis.score >= 15 ? 'TIGHTEN' : 'CLEAN'));
-    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : 'VAR #') + swapped.num) : triageTxt;
+    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : (swapped.mode === 'myvoice' ? 'VOICE #' : 'VAR #')) + swapped.num) : triageTxt;
     var triggerTxt = '';
     if (analysis.topTriggers && analysis.topTriggers.length && analysis.score >= 6) {
       triggerTxt = analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(' · ');
@@ -29993,8 +30092,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
-        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-myv" data-wml-myvoice="' + esc(pid) + '" title="Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)">\uD83E\uDDEC Voice <kbd>\u21E7,</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
+        '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
         '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
       '</div>';
@@ -30015,9 +30115,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   }
 
   function swapPillHtml(sw) {
-    var isSov = sw && sw.mode === 'sovereign';
-    var cls = isSov ? 'wml-swap-pill is-sov' : 'wml-swap-pill';
-    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1)));
+    var mode = (sw && sw.mode) || 'variety';
+    var isSov = mode === 'sovereign';
+    var isMyv = mode === 'myvoice';
+    var cls = isSov ? 'wml-swap-pill is-sov' : (isMyv ? 'wml-swap-pill is-myv' : 'wml-swap-pill');
+    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : (isMyv ? ('\uD83E\uDDEC My Voice #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1))));
     return '<div class="' + cls + '">' + lbl + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div>';
   }
 
@@ -30043,6 +30145,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       textEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(newText) + '</div>';
       paraEl.classList.add('is-wml-swapped');
       paraEl.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
+      paraEl.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.remove('is-hidden');
       refreshInlineInfo(pid);
@@ -30059,6 +30162,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       textEl.innerHTML = rec.originalHtml;
       paraEl.classList.remove('is-wml-swapped');
       paraEl.classList.remove('is-wml-sov');
+      paraEl.classList.remove('is-wml-myv');
       var defBtn = paraEl.querySelector('.wml-para-btn.is-default');
       if (defBtn) defBtn.classList.add('is-hidden');
     }
@@ -30143,8 +30247,16 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         sovBtn.title = 'Rewrite with Sovereign Finitude Philosophy Override + read aloud (Shift+.)';
         sovBtn.textContent = '\u2694 Sovereign';
 
-        actionBar.appendChild(vBtn);
+        var myvBtn = doc.createElement('button');
+        myvBtn.type = 'button';
+        myvBtn.className = 'wml-para-btn is-myvoice';
+        myvBtn.setAttribute('data-wml-myvoice', pid);
+        myvBtn.title = 'Apply Prabhat Voice-DNA ~20% pass + read aloud (Shift+,)';
+        myvBtn.textContent = '\uD83E\uDDEC My Voice';
+
+        actionBar.appendChild(myvBtn);
         actionBar.appendChild(sovBtn);
+        actionBar.appendChild(vBtn);
         actionBar.appendChild(dBtn);
         actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
@@ -30157,6 +30269,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
           swTextEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(sw.currentText) + '</div>';
           el.classList.add('is-wml-swapped');
           el.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
+          el.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
         }
       }
 
@@ -30749,7 +30862,24 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     return { system: sys, user: usr };
   }
 
-  function callAiProvider(promptObj, cfg, onDone) {
+  function buildMyVoicePrompt(originalText, prevOutputs) {
+    var sys = String(global.PRABHAT_VOICE_PROMPT || '').trim();
+    if (!sys) {
+      return buildAntiSlopPrompt(originalText, prevOutputs);
+    }
+    var usr = 'SOURCE PARAGRAPH (apply ~20% Prabhat Voice-DNA calibration ONLY; keep ~80% of the exact meaning, facts, and structure intact; zero philosophy override; zero word-parroting):\n' + originalText;
+    if (prevOutputs && prevOutputs.length) {
+      usr += '\n\nPREVIOUS ~20% PASSES (vary the micro-edits subtly so this pass reads slightly fresher than the last ones):\n';
+      for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
+        usr += '- ' + prevOutputs[i].slice(0, 260) + '\n';
+      }
+    }
+    usr += '\nOutput ONLY the lightly voice-calibrated paragraph text now.';
+    return { system: sys, user: usr };
+  }
+
+  function callAiProvider(promptObj, cfg, onDone, opts) {
+    opts = opts || {};
     if (typeof global.fetch !== 'function') {
       onDone(new Error('Browser fetch() unavailable.'), '');
       return;
@@ -30764,9 +30894,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     };
     var timer = global.setTimeout(function () {
       if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } }
-      finish(new Error('Request timed out after 25s. Try clicking New AI Variation again or switching models in AI Settings.'), '');
+      finish(new Error('Request timed out after 25s. Try clicking again or switching models in AI Settings.'), '');
     }, 25000);
-    var temp = clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
+    var temp = typeof opts.temperature === 'number' ? clamp(opts.temperature, 0.2, 1.0) : clamp(0.65 + (state.aiHistory.length % 4) * 0.1, 0.5, 1.0);
     if (cfg.provider === 'gemini') {
       var model = cfg.model || 'gemini-3.5-flash-lite';
       var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey);
@@ -30851,7 +30981,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
     var activeMode = mode || state.aiLoadingMode || 'variety';
     var isSov = activeMode === 'sovereign';
-    var sel = isSov ? '[data-wml-sovereign]' : '[data-wml-open="variety"]';
+    var isMyv = activeMode === 'myvoice';
+    var sel = isSov ? '[data-wml-sovereign]' : (isMyv ? '[data-wml-myvoice]' : '[data-wml-open="variety"]');
     var varBtns = paraEl.querySelectorAll(sel);
     var oldPill = paraEl.querySelector('.wml-loading-pill');
 
@@ -30859,6 +30990,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var small = b.classList.contains('wml-ii-btn');
       if (b.hasAttribute('data-wml-sovereign')) {
         b.innerHTML = small ? '\u2694 Sov <kbd>\u21E7.</kbd>' : '\u2694 Sovereign';
+      } else if (b.hasAttribute('data-wml-myvoice')) {
+        b.innerHTML = small ? '\uD83E\uDDEC Voice <kbd>\u21E7,</kbd>' : '\uD83E\uDDEC My Voice';
       } else {
         b.innerHTML = small ? '\u2728 Var <kbd>\u21E7/</kbd>' : '\u2728 Create Variation';
       }
@@ -30871,8 +31004,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var textEl = paraEl.querySelector('.wm-para-text');
       if (textEl && !oldPill) {
         var pill = doc.createElement('div');
-        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : 'wml-swap-pill wml-loading-pill';
-        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s');
+        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : (isMyv ? 'wml-swap-pill is-myv wml-loading-pill' : 'wml-swap-pill wml-loading-pill');
+        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (20%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
         textEl.insertBefore(pill, textEl.firstChild);
       }
       var paintElapsed = function () {
@@ -30880,7 +31013,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
         if (!liveEl) return;
         var p = liveEl.querySelector('.wml-loading-pill');
-        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : '\u23F3 Generating AI Variation\u2026 ') + sec;
+        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : (isMyv ? '\u23F3 My Voice (20%)\u2026 ' : '\u23F3 Generating AI Variation\u2026 ')) + sec;
         var btns = liveEl.querySelectorAll(sel);
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.remove('wml-is-done');
@@ -30922,8 +31055,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     opts = opts || {};
     var autoSpeak = !!opts.autoSpeak;
     var silentDrawer = !!opts.silentDrawer;
-    var mode = opts.mode === 'sovereign' ? 'sovereign' : 'variety';
+    var mode = (opts.mode === 'sovereign' || opts.mode === 'myvoice') ? opts.mode : 'variety';
     var isSov = mode === 'sovereign';
+    var isMyv = mode === 'myvoice';
     var cfg = getAiConfig();
     if (!cfg.apiKey) {
       state.aiConfigOpen = true;
@@ -30944,9 +31078,11 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       if (state.drawerOpen) renderDrawer();
       return;
     }
-    var histMap = isSov ? (state.sovHistoryByPid || (state.sovHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {}));
+    var histMap = isSov
+      ? (state.sovHistoryByPid || (state.sovHistoryByPid = {}))
+      : (isMyv ? (state.myVoiceHistoryByPid || (state.myVoiceHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {})));
     if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
-    if (!isSov) {
+    if (!isSov && !isMyv) {
       state.aiHistory = histMap[reqPid];
       state.aiHistoryPid = reqPid;
     }
@@ -30961,7 +31097,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
-    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : buildAntiSlopPrompt(orig, prev);
+    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
+    var callOpts = isMyv ? { temperature: 0.48 + (histMap[reqPid].length % 3) * 0.08 } : undefined;
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
       if (seq !== state.aiRequestSeq) return;
@@ -31006,16 +31143,16 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       };
       list.unshift(entry);
       if (list.length > 12) list.length = 12;
-      if (!isSov) {
+      if (!isSov && !isMyv) {
         state.aiHistory = list;
         state.aiHistoryPid = reqPid;
       }
       applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
-      showToast((isSov ? 'Sovereign #' : 'AI Variation #') + entry.num + ' ready in ' + elapsed + ' · Slop ' + entry.slopAfter + '% (D Default)');
+      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + ' · DNA ' + entry.voiceAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
-    });
+    }, callOpts);
   }
 
   function quickVariation(opts, forcedMode) {
@@ -31054,6 +31191,10 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
   function quickSovereign(opts) {
     return quickVariation(opts, 'sovereign');
+  }
+
+  function quickMyVoice(opts) {
+    return quickVariation(opts, 'myvoice');
   }
 
   function restoreDefault(pid) {
@@ -31415,6 +31556,14 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
           }, 0);
           return;
         }
+        var myvClick = t.closest('#wm-reader [data-wml-myvoice]');
+        if (myvClick) {
+          e.stopPropagation();
+          e.preventDefault();
+          var mpid = myvClick.getAttribute('data-wml-myvoice');
+          quickMyVoice({ p_id: mpid });
+          return;
+        }
         var sovClick = t.closest('#wm-reader [data-wml-sovereign]');
         if (sovClick) {
           e.stopPropagation();
@@ -31561,6 +31710,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     close: close,
     quickVariation: quickVariation,
     quickSovereign: quickSovereign,
+    quickMyVoice: quickMyVoice,
     restoreDefault: restoreDefault,
     analyzeSlop: analyzeSlop,
     generateVarieties: generateVarieties,
