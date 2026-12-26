@@ -1137,6 +1137,8 @@
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-dec-btn" title="Smaller reader text" aria-label="Decrease reader text size">A−</button>' +
               '<button type="button" class="wm-icon-btn wm-font-btn" id="wm-font-inc-btn" title="Larger reader text" aria-label="Increase reader text size">A+</button>' +
             '</div>' +
+            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-rail-collapse-btn" title="Toggle right panel (S or \\)" aria-label="Toggle right panel" aria-pressed="false">◧ Panel</button>' +
+            '<button type="button" class="wm-icon-btn wm-hdr-action-btn" id="wm-fullscreen-btn" title="Toggle Full-Screen Focus Mode (Z)" aria-label="Toggle full screen" aria-pressed="false">⛶ Full</button>' +
             '<button type="button" class="wm-icon-btn" id="wm-theme-btn" title="Cycle theme: Obsidian → Parchment → Midnight (T)" aria-label="Cycle theme">' + ICON_PALETTE + '</button>' +
             '<button type="button" class="wm-exit-btn" id="wm-exit-btn" title="Exit Work Mode (Esc)"><kbd>Esc</kbd> Exit</button>' +
           '</div>' +
@@ -3104,6 +3106,29 @@
       });
     }
 
+    var railCollapseBtn = $('wm-rail-collapse-btn');
+    if (railCollapseBtn && !railCollapseBtn.__wmBound) {
+      railCollapseBtn.__wmBound = true;
+      try {
+        if (global.localStorage && global.localStorage.getItem('wm_rail_collapsed_v1') === '1') {
+          root.classList.add('is-rail-collapsed');
+          railCollapseBtn.setAttribute('aria-pressed', 'true');
+          railCollapseBtn.textContent = '◨ Panel';
+        }
+      } catch (_e) {}
+      railCollapseBtn.addEventListener('click', function () {
+        toggleRailCollapsed();
+      });
+    }
+
+    var fsBtn = $('wm-fullscreen-btn');
+    if (fsBtn && !fsBtn.__wmBound) {
+      fsBtn.__wmBound = true;
+      fsBtn.addEventListener('click', function () {
+        toggleWmFullscreen();
+      });
+    }
+
     $('wm-reader').addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -3205,6 +3230,16 @@
     if (key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
+      var wmcEl = doc.getElementById('wmc-root');
+      if (wmcEl && wmcEl.classList.contains('is-open') && global.WorkModeComposer && typeof global.WorkModeComposer.close === 'function') {
+        global.WorkModeComposer.close();
+        return;
+      }
+      var wmRootFs = doc.getElementById('work-mode');
+      if (wmRootFs && wmRootFs.classList.contains('is-wm-fullscreen')) {
+        toggleWmFullscreen(false);
+        return;
+      }
       close();
       return;
     }
@@ -3287,7 +3322,23 @@
     if (low === 'c') {
       e.preventDefault();
       e.stopImmediatePropagation();
-      focusComposer();
+      if (global.WorkModeComposer && typeof global.WorkModeComposer.open === 'function') {
+        global.WorkModeComposer.open();
+      } else {
+        focusComposer();
+      }
+      return;
+    }
+    if (low === 's' || key === '\\') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      toggleRailCollapsed();
+      return;
+    }
+    if (low === 'z') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      toggleWmFullscreen();
       return;
     }
     if (low === 'q') {
@@ -3306,6 +3357,42 @@
     // Swallow everything else so legacy global hotkeys never leak through behind the overlay.
     e.preventDefault();
     e.stopImmediatePropagation();
+  }
+
+  function toggleRailCollapsed(force) {
+    var rootEl = ensureDom();
+    if (!rootEl) return;
+    var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-rail-collapsed');
+    rootEl.classList.toggle('is-rail-collapsed', next);
+    var btn = $('wm-rail-collapse-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btn.textContent = next ? '◨ Show' : '◧ Panel';
+    }
+    try {
+      if (global.localStorage) global.localStorage.setItem('wm_rail_collapsed_v1', next ? '1' : '0');
+    } catch (_e) {}
+    wmToast(next ? 'Panel hidden (S to show)' : 'Panel shown');
+  }
+
+  function toggleWmFullscreen(force) {
+    var rootEl = ensureDom();
+    if (!rootEl) return;
+    var next = typeof force === 'boolean' ? force : !rootEl.classList.contains('is-wm-fullscreen');
+    rootEl.classList.toggle('is-wm-fullscreen', next);
+    var btn = $('wm-fullscreen-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btn.textContent = next ? '⛶ Exit Full' : '⛶ Full';
+    }
+    try {
+      if (next && doc.documentElement && doc.documentElement.requestFullscreen && !doc.fullscreenElement) {
+        doc.documentElement.requestFullscreen().catch(function () {});
+      } else if (!next && doc.fullscreenElement && doc.exitFullscreen) {
+        doc.exitFullscreen().catch(function () {});
+      }
+    } catch (_e) {}
+    wmToast(next ? 'Full-Screen Focus ON (Z or Esc to exit)' : 'Full-Screen Focus OFF');
   }
 
   function bindLaunchButton() {
