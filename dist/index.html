@@ -30812,6 +30812,42 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     return normalizeSpace(s);
   }
 
+  var UNIVERSAL_ZERO_SLOP_LAW = [
+    '',
+    '## UNIVERSAL ZERO-SLOP KILL LAW (OVERRIDES EVERYTHING — EVEN IF THE SOURCE TEXT HAS IT)',
+    'NEVER preserve AND NEVER invent ANY of these AI-slop patterns, even if they sit verbatim inside the source paragraph. Delete or flatten them into plain literal English:',
+    '1. SLOGAN / APHORISM / PARALLEL CLOSERS: "Same X, same Y, just Z." / "Different X, same Y." / "New mask, same face." / "X is just Y wearing a Z." / "just wearing a nicer shirt." -> NEVER end on a clever quip or LinkedIn quote-card line.',
+    '2. CORNY METAPHORS & FORCED ANALOGIES: "company badge was their skeleton", "weapon", "mirror", "currency", "architecture", "scaffolding", "silent engine", "quiet tragedy", "chessboard", "theater" used decoratively. Say the literal plain human reality (e.g. "their whole identity depended on that job").',
+    '3. BINARY CONTRAST SEESAWS: "not X, but Y", "not just X, it\'s Y", "isn\'t X, it\'s Y", "less about X, more about Y", "rather than".',
+    '4. TRICOLONS & SYMMETRICAL TRIPLETS: "A, B, and C" rhythmic lists or repeated parallel fragments.',
+    '5. EM-DASHES (\u2014), EN-DASHES (\u2013) as pauses, DOUBLE HYPHENS (--).',
+    '6. AI BUZZWORDS & DRIFT WORDS: quietly, delve, tapestry, testament, unmistakably, visceral, insidious, unflinching, crucible, beacon, alchemy, seamless, nuanced, multifaceted, underscore, paradigm, resonate, landscape, holistic, navigate (abstract), foster, cultivate, embrace, journey, moreover, furthermore, additionally, ultimately, crucially, importantly, thus, hence, here\'s the thing, let\'s unpack, read that again, at its core, put simply, in other words.',
+    'If the source paragraph ends with a cute slogan or metaphor, REPLACE IT with a plain, blunt, literal sentence about what actually happens in real life.'
+  ].join('\n');
+
+  function detectSlopViolations(text) {
+    var t = String(text || '');
+    var low = t.toLowerCase();
+    var hits = [];
+    if (/[\u2014]|--/.test(t)) hits.push('em-dash or --');
+    var sameM = t.match(/\bsame\s+[a-z]+\s*,\s*same\s+[a-z]+/i);
+    if (sameM) hits.push('anaphoric slogan "' + sameM[0] + '"');
+    var wearM = t.match(/\b(?:wearing|dressed in)\s+a\s+(?:nicer|different|new|fancy|fresh|better)\s+[a-z]+/i);
+    if (wearM) hits.push('corny metaphor "' + wearM[0] + '"');
+    var difM = t.match(/\b(?:different|new)\s+[a-z]+\s*,\s*same\s+[a-z]+/i);
+    if (difM) hits.push('aphorism closer "' + difM[0] + '"');
+    var skelM = t.match(/\bwas\s+(?:their|his|her|your|my)\s+(?:skeleton|armor|shield|crown|throne|religion|drug)\b/i);
+    if (skelM) hits.push('forced metaphor "' + skelM[0] + '"');
+    var nbM = t.match(/\b(?:not\s+just|not\s+only|isn't\s+just|it's\s+not\s+about|less\s+about\s+[^,.!?]{1,30}\s+and\s+more\s+about|not\s+[^,.!?]{2,45},\s*but\b)/i);
+    if (nbM) hits.push('contrast seesaw "' + nbM[0].slice(0, 48) + '"');
+    var badWords = ['quietly','delve','tapestry','testament','unmistakably','visceral','insidious','unflinching','crucible','beacon','alchemy','seamless','nuanced','multifaceted','underscore','paradigm','resonate','holistic','moreover','furthermore','additionally','ultimately','crucially','importantly',"here's the thing","let's unpack",'read that again','at its core'];
+    for (var i = 0; i < badWords.length; i++) {
+      var re = new RegExp('\\b' + escapeRegex(badWords[i]) + '\\b', 'i');
+      if (re.test(low)) hits.push('AI word "' + badWords[i] + '"');
+    }
+    return hits;
+  }
+
   function buildAntiSlopPrompt(originalText, prevOutputs) {
     var ct = null;
     try { ct = computeVoiceCentroid(); } catch (e) { ct = null; }
@@ -30855,7 +30891,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       }
     }
     usr += '\nRewrite the original paragraph cleanly now.';
-    return { system: sys, user: usr };
+    return { system: sys + '\n' + UNIVERSAL_ZERO_SLOP_LAW, user: usr };
   }
 
   function buildSovereignPrompt(originalText, prevOutputs) {
@@ -30871,7 +30907,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       }
     }
     usr += '\nOutput ONLY the rewritten paragraph text now.';
-    return { system: sys, user: usr };
+    return { system: sys + '\n' + UNIVERSAL_ZERO_SLOP_LAW, user: usr };
   }
 
   function buildMyVoicePrompt(originalText, prevOutputs) {
@@ -30879,7 +30915,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     if (!sys) {
       return buildAntiSlopPrompt(originalText, prevOutputs);
     }
-    var usr = 'SOURCE PARAGRAPH (re-voice ~25-35% in Prabhat Singh\'s authentic AN-CH03 voice; keep the exact core claim, facts, and philosophy intact; DO NOT be timid with a 2-word tweak; zero word-parroting):\n' + originalText;
+    var usr = 'SOURCE PARAGRAPH (re-voice ~25-35% in Prabhat Singh\'s authentic AN-CH03 voice; keep the exact core claim, facts, and philosophy intact; DO NOT be timid with a 2-word tweak; kill ANY corny slogan/metaphor/AI-slop sitting in the source; zero word-parroting):\n' + originalText;
     if (prevOutputs && prevOutputs.length) {
       usr += '\n\nPREVIOUS VOICE PASSES (take a noticeably fresher rhythm and phrasing angle than these):\n';
       for (var i = 0; i < Math.min(prevOutputs.length, 4); i++) {
@@ -30887,7 +30923,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       }
     }
     usr += '\nOutput ONLY the re-voiced paragraph text now.';
-    return { system: sys, user: usr };
+    return { system: sys + '\n' + UNIVERSAL_ZERO_SLOP_LAW, user: usr };
   }
 
   function callAiProvider(promptObj, cfg, onDone, opts) {
@@ -31112,17 +31148,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
     var callOpts = isMyv ? { temperature: 0.78 + (histMap[reqPid].length % 3) * 0.06 } : undefined;
 
-    callAiProvider(promptObj, cfg, function (err, rawText) {
-      if (seq !== state.aiRequestSeq) return;
+    var finalizeResult = function (rawText) {
       var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
       state.aiLoading = false;
-      if (err) {
-        setInlineLoading(reqPid, false, null, mode);
-        state.aiError = String(err.message || err);
-        showToast('AI error (' + elapsed + '): ' + state.aiError, true);
-        if (state.drawerOpen) renderDrawer();
-        return;
-      }
       var clean = sanitizeAiOutput(rawText);
       var beforeSlop = analyzeSlop(orig);
       var afterSlop = analyzeSlop(clean);
@@ -31174,6 +31202,34 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · DNA ' + entry.voiceAfter + '% (D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
+    };
+
+    callAiProvider(promptObj, cfg, function (err, rawText) {
+      if (seq !== state.aiRequestSeq) return;
+      if (err) {
+        var elapsedErr = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
+        state.aiLoading = false;
+        setInlineLoading(reqPid, false, null, mode);
+        state.aiError = String(err.message || err);
+        showToast('AI error (' + elapsedErr + '): ' + state.aiError, true);
+        if (state.drawerOpen) renderDrawer();
+        return;
+      }
+      var firstClean = sanitizeAiOutput(rawText);
+      var bad = detectSlopViolations(firstClean);
+      if (bad.length) {
+        // Automatic silent 1-shot repair pass: force Gemini to kill the exact slop phrase(s) before display
+        var repairPrompt = {
+          system: 'You are a ruthless anti-slop editor. Fix ONLY the flagged AI-slop/corny phrases in the draft below by replacing them with plain, blunt, literal human English. Keep every other sentence intact. Output ONLY the cleaned paragraph text. Zero preamble, zero quotes, zero markdown.',
+          user: 'FLAGGED SLOP TO KILL IMMEDIATELY:\n- ' + bad.join('\n- ') + '\n\nDRAFT:\n' + firstClean + '\n\nRewrite those flagged parts plainly and literally right now.'
+        };
+        callAiProvider(repairPrompt, cfg, function (rErr, rRaw) {
+          if (seq !== state.aiRequestSeq) return;
+          finalizeResult(!rErr && rRaw ? rRaw : firstClean);
+        }, { temperature: 0.4 });
+      } else {
+        finalizeResult(firstClean);
+      }
     }, callOpts);
   }
 
