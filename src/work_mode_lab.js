@@ -88,8 +88,12 @@
     aiError: '',
     aiHistory: [],
     aiHistoryPid: '',
+    aiHistoryByPid: {},
     aiRequestSeq: 0,
     aiLastModel: '',
+    aiTimerHandle: null,
+    aiStartedAt: 0,
+    aiLoadingPid: '',
     paraSwaps: {},
     toastTimer: null,
     booted: false
@@ -3417,6 +3421,9 @@
       '#work-mode .wml-para-btn.is-default { border-color: rgba(255,255,255,0.28); color: #e5e7eb; background: rgba(255,255,255,0.06); }',
       '#work-mode .wml-para-btn.is-default:hover { border-color: #7dd3fc; color: #7dd3fc; }',
       '#work-mode .wml-para-btn.is-default.is-hidden { display: none !important; }',
+      '@keyframes wmlPulseBtn { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }',
+      '#work-mode .wml-is-generating { border-color: rgba(56,189,248,0.85) !important; background: rgba(56,189,248,0.2) !important; color: #e0f2fe !important; animation: wmlPulseBtn 1s ease-in-out infinite !important; font-variant-numeric: tabular-nums !important; }',
+      '#work-mode .wml-is-done { border-color: rgba(52,211,153,0.8) !important; background: rgba(52,211,153,0.18) !important; color: #a7f3d0 !important; font-variant-numeric: tabular-nums !important; }',
       '#work-mode .wml-act-btn.is-fire {',
       '  border-color: color-mix(in srgb, var(--accent-ember, #e07a5f) 60%, transparent);',
       '  background: color-mix(in srgb, var(--accent-ember, #e07a5f) 22%, transparent);',
@@ -4411,23 +4418,71 @@
     }
   }
 
-  function setInlineLoading(pid, on) {
+  function setInlineLoading(pid, on, doneSec) {
+    if (state.aiTimerHandle) {
+      global.clearInterval(state.aiTimerHandle);
+      state.aiTimerHandle = null;
+    }
     if (!pid || !doc) return;
     var wm = state.wmRoot || doc.getElementById('work-mode');
     if (!wm) return;
     var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
     if (!paraEl) return;
-    var old = paraEl.querySelector('.wml-loading-pill');
+
+    var varBtns = paraEl.querySelectorAll('[data-wml-open="variety"]');
+    var oldPill = paraEl.querySelector('.wml-loading-pill');
+
     if (on) {
+      state.aiStartedAt = Date.now();
+      state.aiLoadingPid = pid;
       var textEl = paraEl.querySelector('.wm-para-text');
-      if (textEl && !old) {
+      if (textEl && !oldPill) {
         var pill = doc.createElement('div');
         pill.className = 'wml-swap-pill wml-loading-pill';
-        pill.textContent = '\u23F3 Generating AI Variation\u2026';
+        pill.textContent = '\u23F3 Generating AI Variation\u2026 0.0s';
         textEl.insertBefore(pill, textEl.firstChild);
       }
-    } else if (old && old.parentNode) {
-      old.parentNode.removeChild(old);
+      var paintElapsed = function () {
+        var sec = ((Date.now() - state.aiStartedAt) / 1000).toFixed(1) + 's';
+        var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+        if (!liveEl) return;
+        var p = liveEl.querySelector('.wml-loading-pill');
+        if (p) p.textContent = '\u23F3 Generating AI Variation\u2026 ' + sec;
+        var btns = liveEl.querySelectorAll('[data-wml-open="variety"]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.remove('wml-is-done');
+          btns[i].classList.add('wml-is-generating');
+          btns[i].textContent = '\u23F3 ' + sec;
+        }
+      };
+      paintElapsed();
+      state.aiTimerHandle = global.setInterval(paintElapsed, 100);
+    } else {
+      state.aiLoadingPid = '';
+      if (oldPill && oldPill.parentNode) oldPill.parentNode.removeChild(oldPill);
+      for (var j = 0; j < varBtns.length; j++) {
+        var b = varBtns[j];
+        b.classList.remove('wml-is-generating');
+        var isSmall = b.classList.contains('wml-ii-btn');
+        if (doneSec) {
+          b.classList.add('wml-is-done');
+          b.textContent = '\u2713 ' + doneSec;
+        } else {
+          b.classList.remove('wml-is-done');
+          b.innerHTML = isSmall ? '\u2728 Var <kbd>F</kbd>' : '\u2728 Create Variation';
+        }
+      }
+      if (doneSec) {
+        global.setTimeout(function () {
+          var liveDone = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+          if (!liveDone || state.aiLoadingPid === pid) return;
+          var dBtns = liveDone.querySelectorAll('[data-wml-open="variety"]');
+          for (var k = 0; k < dBtns.length; k++) {
+            dBtns[k].classList.remove('wml-is-done');
+            dBtns[k].innerHTML = dBtns[k].classList.contains('wml-ii-btn') ? '\u2728 Var <kbd>F</kbd>' : '\u2728 Create Variation';
+          }
+        }, 2200);
+      }
     }
   }
 
@@ -4446,18 +4501,22 @@
       renderDrawer();
       return;
     }
-    var orig = normalizeSpace(state.activeText);
+    var reqPid = state.activePid;
+    var reqPara = state.activePara || findPara(reqPid);
+    // Always rewrite from the ORIGINAL para text, never compound-drift!
+    var orig = reqPara ? paraTextFromObj(reqPara) : normalizeSpace(state.activeText);
     if (!orig) {
       state.aiError = 'No active paragraph selected.';
       if (state.drawerOpen) renderDrawer();
       return;
     }
-    if (state.aiHistoryPid !== state.activePid) {
-      state.aiHistory = [];
-      state.aiHistoryPid = state.activePid;
-    }
+    if (!state.aiHistoryByPid) state.aiHistoryByPid = {};
+    if (!Array.isArray(state.aiHistoryByPid[reqPid])) state.aiHistoryByPid[reqPid] = [];
+    state.aiHistory = state.aiHistoryByPid[reqPid];
+    state.aiHistoryPid = reqPid;
+
     var seq = ++state.aiRequestSeq;
-    var reqPid = state.activePid;
+    var startedAt = Date.now();
     state.aiLoading = true;
     state.aiError = '';
     state.aiLastModel = cfg.model || (cfg.provider === 'gemini' ? 'gemini-3.5-flash-lite' : 'llama-3.3-70b-versatile');
@@ -4469,12 +4528,13 @@
     var promptObj = buildAntiSlopPrompt(orig, prev);
 
     callAiProvider(promptObj, cfg, function (err, rawText) {
-      if (seq !== state.aiRequestSeq || reqPid !== state.activePid) return;
+      if (seq !== state.aiRequestSeq) return;
+      var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
       state.aiLoading = false;
-      setInlineLoading(reqPid, false);
       if (err) {
+        setInlineLoading(reqPid, false);
         state.aiError = String(err.message || err);
-        showToast('AI error: ' + state.aiError, true);
+        showToast('AI error (' + elapsed + '): ' + state.aiError, true);
         if (state.drawerOpen) renderDrawer();
         return;
       }
@@ -4488,8 +4548,11 @@
       var vBefore = scoreVoiceMatch(orig).score;
       var vAfter = scoreVoiceMatch(clean).score;
       var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
+      if (!Array.isArray(state.aiHistoryByPid[reqPid])) state.aiHistoryByPid[reqPid] = [];
+      var list = state.aiHistoryByPid[reqPid];
       var entry = {
-        num: state.aiHistory.length + 1,
+        num: list.length + 1,
+        elapsed: elapsed,
         model: state.aiLastModel,
         provider: cfg.provider,
         text: clean,
@@ -4504,10 +4567,13 @@
         emCount: emCount,
         diff: buildWordDiff(orig, clean)
       };
-      state.aiHistory.unshift(entry);
-      if (state.aiHistory.length > 12) state.aiHistory.length = 12;
-      applyInlineSwap(reqPid, clean, entry.num, entry.model);
-      showToast('AI Variation #' + entry.num + ' · Slop ' + entry.slopAfter + '% (press F for another, D for Default)');
+      list.unshift(entry);
+      if (list.length > 12) list.length = 12;
+      state.aiHistory = list;
+      state.aiHistoryPid = reqPid;
+      applyInlineSwap(reqPid, clean, entry.num, entry.model + ' · ' + elapsed);
+      setInlineLoading(reqPid, false, elapsed);
+      showToast('AI Variation #' + entry.num + ' ready in ' + elapsed + ' · Slop ' + entry.slopAfter + '% (F again, D Default)');
       if (autoSpeak) speakText(clean);
       if (state.drawerOpen) renderDrawer();
     });
@@ -4524,20 +4590,20 @@
       injectStyles();
       attachWmObserver(state.wmRoot);
     }
+    var targetPid = '';
     if (opts.p_id) {
-      var p = opts.para || findPara(opts.p_id);
-      if (p) {
-        state.activePid = String(opts.p_id);
-        state.activePara = p;
-        // Always rewrite from the ORIGINAL para text, never compound-drift a previous variation!
-        state.activeText = paraTextFromObj(p);
-      } else if (opts.text) {
-        state.activePid = String(opts.p_id);
-        state.activeText = String(opts.text);
+      targetPid = String(opts.p_id);
+      var p = opts.para || findPara(targetPid);
+      state.activePid = targetPid;
+      state.activePara = p || null;
+      state.activeText = p ? paraTextFromObj(p) : String(opts.text || state.activeText || '');
+      if (global.WorkMode && typeof global.WorkMode.selectPara === 'function') {
+        try { global.WorkMode.selectPara(targetPid); } catch (e) { /* ignore */ }
       }
     } else if (state.wmRoot) {
       var live = readActiveFromDom();
       if (live && live.pid) {
+        targetPid = live.pid;
         state.activePid = live.pid;
         state.activePara = live.para;
         state.activeText = live.para ? paraTextFromObj(live.para) : live.text;
@@ -4865,11 +4931,11 @@
     }
     if (typeof global.MutationObserver === 'function') {
       state.observer = new global.MutationObserver(function (muts) {
-        // Ignore mutations strictly inside our own card/drawer/badges to prevent loops
+        // Ignore mutations strictly inside our own UI widgets to prevent loops
         for (var i = 0; i < muts.length; i++) {
           var t = muts[i].target;
           if (!t || !t.closest) { scheduleSync(); return; }
-          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || (t.classList && t.classList.contains('wml-mini-slop'))) {
+          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('.wml-inline-info') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill')))) {
             continue;
           }
           scheduleSync();
