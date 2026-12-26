@@ -4,7 +4,7 @@
  * One focused, full-screen surface for three jobs:
  *   1. Read the manuscript (Paragraph <-> Line granularity) with hash IDs + word counts.
  *   2. Hear it read aloud through output-only window.speechSynthesis, with an
- *      instant Stop, pause/resume, 0.5x-3x rate and voice selection.
+ *      instant Stop, pause/resume, 0.5x-5x rate and voice selection.
  *   3. Queue edit commands bound to the active P_ID / P_Hash / L_ID / L_Hash.
  *      Commands persist locally and push to the "User Commands" sheet tab when
  *      CloudSync is configured; Copy TSV / CSV / Sheet Setup always work offline.
@@ -14,7 +14,8 @@
  *   unlocked targets -> all of the above + REWRITE, REPLACE, INSERT_AFTER, CUT
  *
  * Keyboard while Work Mode is open (capture-phase, window level):
- *   Space = play/pause · Left/Right = previous/next · X = stop speech · Esc = exit
+ *   R / Space = play/pause · Left/K/P = previous · Right/J/N = next · X = stop speech
+ *   [ / ] = slower/faster TTS (-/+0.25x, 0.5x-5x) · Esc = exit
  *   G or / = Jump palette · C = Compose · Q = Queue panel · T = cycle theme
  *   Ctrl/Cmd+Enter in the command box = queue command
  * Closed: W or Alt+W opens Work Mode (ignored while typing in a field).
@@ -44,12 +45,13 @@
   ];
 
   var RATE_MIN = 0.5;
-  var RATE_MAX = 3.0;
+  var RATE_MAX = 5.0;
   var RATE_STEP = 0.05;
+  var RATE_KEY_STEP = 0.25;
   var DEFAULT_RATE = 1.15;
   var CHUNK_MAX = 180;
   var EXCERPT_MAX = 600;
-  var PRESETS = [0.75, 1.0, 1.25, 1.5, 2.0, 3.0];
+  var PRESETS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
   var FONT_MIN = 16;
   var FONT_MAX = 27;
   var FONT_STEP = 1;
@@ -212,9 +214,10 @@
   }
 
   function estimateSeconds(words, rate) {
+    var r = clamp(Number(rate !== undefined ? rate : state.prefs.rate) || 1, RATE_MIN, RATE_MAX);
     var L = lib();
-    if (L && typeof L.estimateSeconds === 'function') return L.estimateSeconds(words, rate || state.prefs.rate);
-    return Math.round((Number(words) || 0) / Math.max(0.5, Number(rate) || 1) / 172 * 60);
+    if (L && typeof L.estimateSeconds === 'function' && r <= 3) return L.estimateSeconds(words, r);
+    return Math.round((Math.max(0, Number(words) || 0) * 600) / (172 * r)) / 10;
   }
 
   function splitChunksWithOffsets(text, maxLen) {
@@ -975,7 +978,7 @@
       wmToast('Speech engine error.', true);
       return;
     }
-    u.rate = clamp(state.prefs.rate, RATE_MIN, RATE_MAX);
+    u.rate = clamp(state.prefs.rate, RATE_MIN, 5);
     u.pitch = 1;
     u.volume = 1;
     if (state.prefs.voiceURI) {
@@ -1143,8 +1146,8 @@
           '<section class="wm-reader-pane" aria-label="Manuscript reader">' +
             '<div class="wm-toolbar">' +
               '<div class="wm-nav-group">' +
-                '<button type="button" class="wm-nav-btn" id="wm-prev-btn" title="Previous (Left arrow)" aria-label="Previous">‹</button>' +
-                '<button type="button" class="wm-nav-btn" id="wm-next-btn" title="Next (Right arrow)" aria-label="Next">›</button>' +
+                '<button type="button" class="wm-nav-btn" id="wm-prev-btn" title="Previous (← / K / P)" aria-label="Previous paragraph (ArrowLeft, K, or P)">‹</button>' +
+                '<button type="button" class="wm-nav-btn" id="wm-next-btn" title="Next (→ / J / N)" aria-label="Next paragraph (ArrowRight, J, or N)">›</button>' +
                 '<select class="wm-section-select" id="wm-section-select" aria-label="Jump to section" title="Jump to section"></select>' +
               '</div>' +
               '<div class="wm-toolbar-right">' +
@@ -1161,6 +1164,36 @@
                 '<div class="wm-reader" id="wm-reader"></div>' +
               '</div>' +
             '</div>' +
+            '<nav class="wm-big-nav-bar" id="wm-big-nav-bar" aria-label="Big reader navigation and read aloud">' +
+              '<button type="button" class="wm-big-nav-btn wm-big-prev" id="wm-big-prev-btn" title="Previous (← / K / P)" aria-label="Previous (ArrowLeft, K, or P)">' +
+                '<span class="wm-big-nav-arrow" aria-hidden="true">‹</span>' +
+                '<span class="wm-big-nav-body">' +
+                  '<span class="wm-big-nav-top"><strong>Previous</strong> <kbd class="wm-kbd-badge">← / K</kbd></span>' +
+                  '<span class="wm-big-nav-preview" id="wm-big-prev-preview">—</span>' +
+                '</span>' +
+              '</button>' +
+              '<button type="button" class="wm-big-tts-btn" id="wm-big-tts-btn" title="Read aloud / Pause (R / Space)" aria-label="Read aloud or pause (R or Space)" data-state="idle">' +
+                '<span class="wm-big-tts-main" id="wm-big-tts-label">🔊 Read</span>' +
+                '<span class="wm-big-tts-sub"><span id="wm-big-tts-rate">' + fmtRate(DEFAULT_RATE) + '×</span> <kbd class="wm-kbd-badge">R / Space</kbd></span>' +
+              '</button>' +
+              '<button type="button" class="wm-big-nav-btn wm-big-next" id="wm-big-next-btn" title="Next (→ / J / N)" aria-label="Next (ArrowRight, J, or N)">' +
+                '<span class="wm-big-nav-body">' +
+                  '<span class="wm-big-nav-top"><strong>Next</strong> <kbd class="wm-kbd-badge">→ / J</kbd></span>' +
+                  '<span class="wm-big-nav-preview" id="wm-big-next-preview">—</span>' +
+                '</span>' +
+                '<span class="wm-big-nav-arrow" aria-hidden="true">›</span>' +
+              '</button>' +
+              '<div class="wm-big-nav-hints" aria-label="Work Mode keyboard shortcuts">' +
+                '<span><kbd>←/K/P</kbd> prev</span>' +
+                '<span><kbd>→/J/N</kbd> next</span>' +
+                '<span><kbd>R/Space</kbd> read</span>' +
+                '<span><kbd>X</kbd> stop</span>' +
+                '<span><kbd>[</kbd><kbd>]</kbd> speed ±0.25×</span>' +
+                '<span><kbd>G</kbd>/<kbd>/</kbd> jump</span>' +
+                '<span><kbd>C</kbd> compose</span>' +
+                '<span><kbd>Q</kbd> queue</span>' +
+              '</div>' +
+            '</nav>' +
           '</section>' +
           '<aside class="wm-rail" aria-label="Workbench">' +
             '<div class="wm-rail-tabs" role="tablist" aria-label="Workbench panels">' +
@@ -1174,18 +1207,18 @@
                 '<span class="wm-status-pill" id="wm-tts-status" data-state="idle" title="Playback status">Ready</span>' +
               '</div>' +
               '<div class="wm-tts-transport">' +
-                '<button type="button" class="wm-tts-btn wm-tts-play" id="wm-tts-play-btn" title="Play / Pause (Space)">' + ICON_PLAY + '<span>Play</span></button>' +
+                '<button type="button" class="wm-tts-btn wm-tts-play" id="wm-tts-play-btn" title="Play / Pause (R / Space)">' + ICON_PLAY + '<span>Play</span></button>' +
                 '<button type="button" class="wm-tts-btn wm-tts-stop" id="wm-tts-stop-btn" title="Stop speech (X)" disabled>' + ICON_STOP + '<span>Stop</span></button>' +
               '</div>' +
               '<div class="wm-caption" id="wm-tts-caption" aria-live="off"></div>' +
               '<div class="wm-tts-eta" id="wm-tts-eta"></div>' +
               '<div class="wm-rate-row">' +
-                '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x)" aria-label="Slower">−</button>' +
-                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="' + RATE_MAX + '" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 3x)" />' +
-                '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x)" aria-label="Faster">+</button>' +
-                '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate">1.15×</span>' +
+                '<button type="button" class="wm-rate-step" id="wm-rate-dec-btn" title="Slower (-0.05x, or press [ for -0.25x)" aria-label="Slower">−</button>' +
+                '<input type="range" id="wm-rate-slider" min="' + RATE_MIN + '" max="5" step="' + RATE_STEP + '" value="' + DEFAULT_RATE + '" aria-label="Speech rate (0.5x to 5x)" />' +
+                '<button type="button" class="wm-rate-step" id="wm-rate-inc-btn" title="Faster (+0.05x, or press ] for +0.25x)" aria-label="Faster">+</button>' +
+                '<span class="wm-rate-readout" id="wm-rate-readout" title="Speech rate (0.5x to 5x)">1.15×</span>' +
               '</div>' +
-              '<div class="wm-presets" id="wm-presets" role="group" aria-label="Speed presets">' + presetsHtml + '</div>' +
+              '<div class="wm-presets" id="wm-presets" role="group" aria-label="Speed presets (1x to 5x)">' + presetsHtml + '</div>' +
               '<div class="wm-voice-row">' +
                 '<label for="wm-voice-select">Voice</label>' +
                 '<select class="wm-select" id="wm-voice-select" aria-label="Speech voice"><option value="">System default</option></select>' +
@@ -1240,16 +1273,85 @@
           '</div>' +
           '<div class="wm-jump-results" id="wm-jump-results" role="listbox" aria-label="Jump results"></div>' +
           '<div class="wm-jump-foot">' +
+            '<span><kbd>←/K/P</kbd> <kbd>→/J/N</kbd> prev/next</span>' +
+            '<span><kbd>R</kbd>/<kbd>Space</kbd> read</span>' +
+            '<span><kbd>X</kbd> stop</span>' +
+            '<span><kbd>[</kbd><kbd>]</kbd> speed</span>' +
             '<span><kbd>↑</kbd><kbd>↓</kbd> move</span>' +
             '<span><kbd>Enter</kbd> open</span>' +
-            '<span><kbd>/</kbd> or <kbd>G</kbd> jump</span>' +
+            '<span><kbd>/</kbd>/<kbd>G</kbd> jump</span>' +
             '<span><kbd>T</kbd> theme</span>' +
           '</div>' +
         '</div>' +
       '</div>';
   }
 
+  function ensureBigNavStyles() {
+    if (doc.getElementById('wm-big-nav-styles')) return;
+    var st = doc.createElement('style');
+    st.id = 'wm-big-nav-styles';
+    st.textContent = [
+      '.wm-big-nav-bar {',
+      '  position: sticky; bottom: 0; z-index: 12;',
+      '  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);',
+      '  align-items: stretch; gap: 10px;',
+      '  padding: 10px 14px 8px;',
+      '  background: var(--bg-panel-glass, rgba(13, 17, 25, 0.92));',
+      '  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);',
+      '  border-top: 1px solid var(--border-strong, rgba(212, 175, 106, 0.28));',
+      '  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);',
+      '}',
+      '.wm-big-nav-btn, .wm-big-tts-btn {',
+      '  appearance: none; cursor: pointer; text-align: left;',
+      '  border-radius: 12px; padding: 10px 14px;',
+      '  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));',
+      '  background: var(--bg-elevated, rgba(255, 255, 255, 0.05));',
+      '  color: var(--ink-primary, #f5f1e8);',
+      '  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease, opacity 140ms ease;',
+      '  min-width: 0;',
+      '}',
+      '.wm-big-nav-btn { display: flex; align-items: center; gap: 10px; }',
+      '.wm-big-next { justify-content: flex-end; text-align: right; }',
+      '.wm-big-nav-btn:hover:not(:disabled) { border-color: var(--accent-gold, #d4af6a); background: rgba(212, 175, 106, 0.12); transform: translateY(-1px); }',
+      '.wm-big-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }',
+      '.wm-big-nav-arrow { font-size: 22px; line-height: 1; font-weight: 700; color: var(--accent-gold, #d4af6a); flex: 0 0 auto; }',
+      '.wm-big-nav-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden; }',
+      '.wm-big-nav-top { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }',
+      '.wm-big-next .wm-big-nav-top { justify-content: flex-end; }',
+      '.wm-big-nav-preview { font-size: 11px; color: var(--ink-muted, #9aa4b2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }',
+      '.wm-big-tts-btn {',
+      '  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;',
+      '  min-width: 168px; padding: 10px 18px; text-align: center;',
+      '  background: linear-gradient(135deg, rgba(212, 175, 106, 0.24), rgba(56, 189, 248, 0.18));',
+      '  border-color: var(--accent-gold, rgba(212, 175, 106, 0.55));',
+      '}',
+      '.wm-big-tts-btn:hover { background: linear-gradient(135deg, rgba(212, 175, 106, 0.34), rgba(56, 189, 248, 0.26)); transform: translateY(-1px); }',
+      '.wm-big-tts-btn[data-state="playing"] { border-color: var(--accent-cyan, #38bdf8); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }',
+      '.wm-big-tts-main { font-size: 14px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }',
+      '.wm-big-tts-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-family: var(--font-mono, monospace); color: var(--ink-secondary, #d8dee9); white-space: nowrap; }',
+      '.wm-kbd-badge {',
+      '  display: inline-block; padding: 1px 5px; border-radius: 5px;',
+      '  font-family: var(--font-mono, monospace); font-size: 10px; font-weight: 600; line-height: 1.35;',
+      '  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);',
+      '  color: var(--ink-secondary, #cbd5e1);',
+      '}',
+      '.wm-big-nav-hints {',
+      '  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;',
+      '  padding-top: 2px; font-size: 10.5px; color: var(--ink-muted, #94a3b8);',
+      '}',
+      '.wm-big-nav-hints kbd { padding: 0 4px; border-radius: 4px; font-family: var(--font-mono, monospace); font-size: 9.5px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); }',
+      '.wm-presets { display: flex; flex-wrap: wrap; gap: 4px; }',
+      '.wm-presets .wm-preset-btn { padding: 3px 6px; font-size: 11px; }',
+      '@media (max-width: 780px) {',
+      '  .wm-big-nav-bar { grid-template-columns: 1fr 1fr; }',
+      '  .wm-big-tts-btn { grid-column: 1 / -1; order: -1; min-width: 0; }',
+      '}'
+    ].join('\n');
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+
   function ensureDom() {
+    ensureBigNavStyles();
     if (root) return;
     root = $(OVERLAY_ID);
     if (!root) {
@@ -1419,6 +1521,82 @@
     if (sub) {
       var sm = state.sectionMeta[state.section];
       sub.textContent = 'ANTI-PHILOSOPHY · ' + (sm ? sm.title : '');
+    }
+    renderBigNav();
+  }
+
+  function bigNavSnippet(text, maxLen) {
+    var s = normalizeSpace(text || '');
+    var lim = maxLen || 42;
+    if (!s) return '';
+    return s.length > lim ? s.slice(0, lim - 1).trim() + '…' : s;
+  }
+
+  function bigNavLabelAt(idx) {
+    if (state.view === 'para') {
+      if (idx < 0 || idx >= state.paras.length) return null;
+      var p = state.paras[idx];
+      var pid = String(p.p_id || '');
+      var snip = bigNavSnippet(paraText(p), 38);
+      return { id: pid, text: pid + (snip ? ' · ' + snip : '') };
+    }
+    if (idx < 0 || idx >= state.flatLines.length) return null;
+    var rec = state.flatLines[idx];
+    var lid = String((rec.line && rec.line.line_id) || '');
+    var lsnip = bigNavSnippet(rec.text, 34);
+    return { id: lid, text: lid + (lsnip ? ' · ' + lsnip : '') };
+  }
+
+  function renderBigNav() {
+    var prevBtn = $('wm-big-prev-btn');
+    var nextBtn = $('wm-big-next-btn');
+    var prevPreview = $('wm-big-prev-preview');
+    var nextPreview = $('wm-big-next-preview');
+    var ttsBtn = $('wm-big-tts-btn');
+    var ttsLabel = $('wm-big-tts-label');
+    var ttsRate = $('wm-big-tts-rate');
+
+    var total = state.view === 'para' ? state.paras.length : state.flatLines.length;
+    var idx;
+    if (state.view === 'para') {
+      idx = state.paraOrder[state.paraId];
+      if (idx == null) idx = 0;
+    } else {
+      idx = state.lineId != null ? state.lineOrder[state.lineId] : undefined;
+      if (idx == null) idx = 0;
+    }
+
+    var prevInfo = idx > 0 ? bigNavLabelAt(idx - 1) : null;
+    var nextInfo = idx < total - 1 ? bigNavLabelAt(idx + 1) : null;
+
+    if (prevBtn) {
+      prevBtn.disabled = !prevInfo;
+      prevBtn.title = prevInfo ? ('Previous: ' + prevInfo.id + ' (← / K / P)') : 'At start of manuscript';
+      prevBtn.setAttribute('aria-label', prevInfo ? ('Previous ' + prevInfo.text + ' (ArrowLeft, K, or P)') : 'Previous (at start)');
+    }
+    if (prevPreview) prevPreview.textContent = prevInfo ? prevInfo.text : 'Start of manuscript';
+
+    if (nextBtn) {
+      nextBtn.disabled = !nextInfo;
+      nextBtn.title = nextInfo ? ('Next: ' + nextInfo.id + ' (→ / J / N)') : 'At end of manuscript';
+      nextBtn.setAttribute('aria-label', nextInfo ? ('Next ' + nextInfo.text + ' (ArrowRight, J, or N)') : 'Next (at end)');
+    }
+    if (nextPreview) nextPreview.textContent = nextInfo ? nextInfo.text : 'End of manuscript';
+
+    if (ttsBtn) {
+      var playing = state.tts.playing;
+      var paused = state.tts.paused;
+      var rateTxt = fmtRate(state.prefs.rate) + '×';
+      var st = state.tts.error ? 'error' : (playing ? (paused ? 'paused' : 'playing') : 'idle');
+      ttsBtn.setAttribute('data-state', st);
+      if (ttsLabel) {
+        if (playing && !paused) ttsLabel.textContent = '⏸ Pause';
+        else if (playing && paused) ttsLabel.textContent = '🔊 Resume';
+        else ttsLabel.textContent = '🔊 Read';
+      }
+      if (ttsRate) ttsRate.textContent = rateTxt;
+      ttsBtn.title = (playing && !paused ? 'Pause speech' : (playing && paused ? 'Resume speech' : 'Read aloud from active target')) + ' (' + rateTxt + ', R / Space)';
+      ttsBtn.setAttribute('aria-label', ttsBtn.title);
     }
   }
 
@@ -1901,13 +2079,13 @@
     if (playBtn) {
       if (playing && !paused) {
         playBtn.innerHTML = ICON_PAUSE + '<span>Pause</span>';
-        playBtn.title = 'Pause (Space)';
+        playBtn.title = 'Pause (R / Space)';
       } else if (playing && paused) {
         playBtn.innerHTML = ICON_PLAY + '<span>Resume</span>';
-        playBtn.title = 'Resume (Space)';
+        playBtn.title = 'Resume (R / Space)';
       } else {
         playBtn.innerHTML = ICON_PLAY + '<span>Play</span>';
-        playBtn.title = 'Play from the active target (Space)';
+        playBtn.title = 'Play from the active target (R / Space)';
       }
     }
     if (stopBtn) {
@@ -1939,6 +2117,7 @@
         btns[i].classList.toggle('is-active', Math.abs(Number(btns[i].getAttribute('data-rate')) - state.prefs.rate) < 0.005);
       }
     }
+    renderBigNav();
     renderEta();
   }
 
@@ -2875,6 +3054,12 @@
     $('wm-view-line-btn').addEventListener('click', function () { setView('line'); });
     $('wm-prev-btn').addEventListener('click', function () { step(-1); });
     $('wm-next-btn').addEventListener('click', function () { step(1); });
+    var bigPrev = $('wm-big-prev-btn');
+    if (bigPrev) bigPrev.addEventListener('click', function () { step(-1); });
+    var bigNext = $('wm-big-next-btn');
+    if (bigNext) bigNext.addEventListener('click', function () { step(1); });
+    var bigTts = $('wm-big-tts-btn');
+    if (bigTts) bigTts.addEventListener('click', togglePlay);
     $('wm-section-select').addEventListener('change', function (e) { jumpSection(e.target.value); });
 
     // Header: reader text size + theme
@@ -3049,22 +3234,36 @@
 
     if (isOverlayButton(target) && (key === 'Enter' || key === ' ' || e.code === 'Space')) return;
 
-    if (key === ' ' || e.code === 'Space') {
+    if (key === ' ' || e.code === 'Space' || low === 'r') {
       e.preventDefault();
       e.stopImmediatePropagation();
       togglePlay();
       return;
     }
-    if (key === 'ArrowLeft') {
+    if (key === 'ArrowLeft' || low === 'k' || low === 'p') {
       e.preventDefault();
       e.stopImmediatePropagation();
       step(-1);
       return;
     }
-    if (key === 'ArrowRight') {
+    if (key === 'ArrowRight' || low === 'j' || low === 'n') {
       e.preventDefault();
       e.stopImmediatePropagation();
       step(1);
+      return;
+    }
+    if (key === '[') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setRate(state.prefs.rate - RATE_KEY_STEP);
+      wmToast('Speed: ' + fmtRate(state.prefs.rate) + '×');
+      return;
+    }
+    if (key === ']') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setRate(state.prefs.rate + RATE_KEY_STEP);
+      wmToast('Speed: ' + fmtRate(state.prefs.rate) + '×');
       return;
     }
     if (low === 'x') {

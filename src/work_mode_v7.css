@@ -1,0 +1,950 @@
+/* ============================================================================
+   ANTI-PHILOSOPHY — Work Mode v7.0 Modular Stylesheet
+   Triage Intelligence Card · Smart Queue Strip · Author Flow Superpowers
+   Loaded after src/work_mode.css. Uses --wm-* tokens with full AAA-contrast
+   support across Obsidian (default), Parchment, and Midnight themes.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   0. V7.0 DESIGN TOKENS (Obsidian default — inherited from work_mode.css)
+   -------------------------------------------------------------------------- */
+#work-mode {
+  --wmt-surface: var(--wm-card-bg, rgba(23, 23, 29, 0.86));
+  --wmt-surface-elev: var(--bg-panel-elevated, rgba(20, 20, 26, 0.94));
+  --wmt-surface-recessed: var(--bg-input, rgba(10, 10, 13, 0.92));
+  --wmt-border: var(--wm-card-border, rgba(212, 175, 106, 0.2));
+  --wmt-border-strong: var(--border-strong, rgba(218, 182, 114, 0.42));
+  --wmt-specular: var(--wm-specular, rgba(255, 248, 232, 0.12));
+
+  --wmt-ink: var(--wm-ink-primary, #f7f3eb);
+  --wmt-ink-sub: var(--wm-ink-secondary, #cfc8be);
+  --wmt-ink-muted: var(--wm-ink-muted, #b5ada2);
+
+  /* AAA-tuned semantic verdict colors on dark Obsidian surfaces */
+  --wmt-gold-ink: #f8de9d;
+  --wmt-gold-bg: rgba(229, 193, 118, 0.16);
+  --wmt-gold-border: rgba(229, 193, 118, 0.52);
+
+  --wmt-polish-ink: #9ee4fa;
+  --wmt-polish-bg: rgba(114, 203, 236, 0.14);
+  --wmt-polish-border: rgba(114, 203, 236, 0.48);
+
+  --wmt-surgery-ink: #ffc299;
+  --wmt-surgery-bg: rgba(227, 130, 104, 0.16);
+  --wmt-surgery-border: rgba(227, 130, 104, 0.54);
+
+  --wmt-cut-ink: #ffb3be;
+  --wmt-cut-bg: rgba(236, 130, 146, 0.16);
+  --wmt-cut-border: rgba(236, 130, 146, 0.56);
+
+  --wmt-locked-ink: #94f0c8;
+  --wmt-locked-bg: rgba(74, 222, 156, 0.15);
+  --wmt-locked-border: rgba(74, 222, 156, 0.5);
+
+  --wmt-violet-ink: #dcd0ff;
+  --wmt-violet-bg: rgba(185, 162, 252, 0.15);
+  --wmt-violet-border: rgba(185, 162, 252, 0.48);
+
+  /* Gauge track & fills */
+  --wmt-track-bg: rgba(255, 248, 232, 0.1);
+  --wmt-gauge-good: #5be0a8;
+  --wmt-gauge-warn: #f5c96b;
+  --wmt-gauge-bad: #f68d9f;
+  --wmt-gauge-info: #7cd4f5;
+
+  /* Prescription callout */
+  --wmt-rx-bg: linear-gradient(135deg, rgba(229, 193, 118, 0.14) 0%, rgba(18, 18, 23, 0.72) 100%);
+  --wmt-rx-border: rgba(229, 193, 118, 0.46);
+  --wmt-rx-ink: #fcf7eb;
+
+  /* Rapid stamp buttons */
+  --wmt-btn-bg: rgba(255, 248, 232, 0.055);
+  --wmt-btn-bg-hover: rgba(255, 248, 232, 0.11);
+  --wmt-btn-border: rgba(255, 248, 232, 0.18);
+  --wmt-kbd-bg: rgba(9, 9, 12, 0.85);
+  --wmt-kbd-ink: #f3ecde;
+  --wmt-kbd-border: rgba(255, 248, 232, 0.22);
+
+  /* Shadow & focus ring */
+  --wmt-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--wmt-specular);
+  --wmt-focus-ring: 0 0 0 2px #09090b, 0 0 0 4px var(--wm-accent-gold, #e5c176);
+}
+
+/* ----------------------------------------------------------------------------
+   1. PER-PARAGRAPH TRIAGE CARD (#wm-triage-card)
+   -------------------------------------------------------------------------- */
+#wm-triage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--wmt-border);
+  background: var(--wmt-surface);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: var(--wmt-shadow);
+  color: var(--wmt-ink);
+  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+  animation: wmtCardEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wmtCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wmt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wmt-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wmt-card-eyebrow {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--wmt-ink-muted);
+}
+
+.wmt-para-ref {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--wmt-gold-ink);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--wmt-gold-bg);
+  border: 1px solid var(--wmt-gold-border);
+}
+
+/* Color-coded Verdict Badges (.wmt-verdict) */
+.wmt-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--wmt-border-strong);
+  background: var(--wmt-surface-recessed);
+  color: var(--wmt-ink);
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wmt-verdict::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.wmt-verdict.is-gold {
+  color: var(--wmt-gold-ink);
+  background: var(--wmt-gold-bg);
+  border-color: var(--wmt-gold-border);
+}
+
+.wmt-verdict.is-polish {
+  color: var(--wmt-polish-ink);
+  background: var(--wmt-polish-bg);
+  border-color: var(--wmt-polish-border);
+}
+
+.wmt-verdict.is-surgery {
+  color: var(--wmt-surgery-ink);
+  background: var(--wmt-surgery-bg);
+  border-color: var(--wmt-surgery-border);
+}
+
+.wmt-verdict.is-cut {
+  color: var(--wmt-cut-ink);
+  background: var(--wmt-cut-bg);
+  border-color: var(--wmt-cut-border);
+}
+
+.wmt-verdict.is-locked {
+  color: var(--wmt-locked-ink);
+  background: var(--wmt-locked-bg);
+  border-color: var(--wmt-locked-border);
+}
+
+/* Optional verdict-tinted accent rail on #wm-triage-card */
+#wm-triage-card.is-gold { border-left: 3px solid var(--wmt-gold-ink); }
+#wm-triage-card.is-polish { border-left: 3px solid var(--wmt-polish-ink); }
+#wm-triage-card.is-surgery { border-left: 3px solid var(--wmt-surgery-ink); }
+#wm-triage-card.is-cut { border-left: 3px solid var(--wmt-cut-ink); }
+#wm-triage-card.is-locked { border-left: 3px solid var(--wmt-locked-ink); }
+
+/* 3x2 Micro-Metric Gauge Grid (.wmt-metrics-grid) */
+.wmt-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 520px) {
+  .wmt-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wmt-metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--wmt-border);
+  background: var(--wmt-surface-recessed);
+  min-width: 0;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wmt-metric-cell:hover {
+  border-color: var(--wmt-border-strong);
+}
+
+.wmt-metric-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wmt-metric-label {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wmt-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wmt-metric-val {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--wmt-ink);
+  white-space: nowrap;
+}
+
+.wmt-metric-cell.is-good .wmt-metric-val { color: var(--wmt-locked-ink); }
+.wmt-metric-cell.is-warn .wmt-metric-val { color: var(--wmt-gold-ink); }
+.wmt-metric-cell.is-bad .wmt-metric-val { color: var(--wmt-cut-ink); }
+.wmt-metric-cell.is-info .wmt-metric-val { color: var(--wmt-polish-ink); }
+
+.wmt-gauge-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--wmt-track-bg);
+  overflow: hidden;
+}
+
+.wmt-gauge-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wmt-gauge-info);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.wmt-metric-cell.is-good .wmt-gauge-fill { background: var(--wmt-gauge-good); }
+.wmt-metric-cell.is-warn .wmt-gauge-fill { background: var(--wmt-gauge-warn); }
+.wmt-metric-cell.is-bad .wmt-gauge-fill { background: var(--wmt-gauge-bad); }
+.wmt-metric-cell.is-info .wmt-gauge-fill { background: var(--wmt-gauge-info); }
+
+/* Specific metric accents when callers use data-metric attributes */
+.wmt-metric-cell[data-metric="slop"] .wmt-metric-label::before { content: "⚠ "; }
+.wmt-metric-cell[data-metric="voice-dna"] .wmt-metric-label::before { content: "🧬 "; }
+.wmt-metric-cell[data-metric="cascade"] .wmt-metric-label::before { content: "⚡ "; }
+.wmt-metric-cell[data-metric="info-gain"] .wmt-metric-label::before { content: "◈ "; }
+.wmt-metric-cell[data-metric="armor"] .wmt-metric-label::before { content: "🛡 "; }
+.wmt-metric-cell[data-metric="breath"] .wmt-metric-label::before { content: "◌ "; }
+
+/* Highlighted 1-line Prescription Callout Box (.wmt-rx-box) */
+.wmt-rx-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--wmt-rx-border);
+  background: var(--wmt-rx-bg);
+  color: var(--wmt-rx-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.wmt-rx-tag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--wmt-gold-bg);
+  border: 1px solid var(--wmt-gold-border);
+  color: var(--wmt-gold-ink);
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wmt-rx-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wmt-rx-box.is-multiline .wmt-rx-text {
+  white-space: normal;
+}
+
+/* Tactile Rapid-Fire Stamp Buttons (.wmt-rapid-row, .wmt-rapid-btn) */
+.wmt-rapid-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 560px) {
+  .wmt-rapid-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wmt-rapid-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--wmt-btn-border);
+  background: var(--wmt-btn-bg);
+  color: var(--wmt-ink);
+  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--wmt-specular), 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 110ms ease, background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.wmt-rapid-btn:hover:not(:disabled) {
+  background: var(--wmt-btn-bg-hover);
+  border-color: var(--wmt-border-strong);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--wmt-specular), 0 5px 14px rgba(0, 0, 0, 0.3);
+}
+
+.wmt-rapid-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.wmt-rapid-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--wmt-focus-ring);
+}
+
+.wmt-rapid-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Stamp intent variants */
+.wmt-rapid-btn.is-approve:hover:not(:disabled),
+.wmt-rapid-btn.is-approve.is-stamped {
+  color: var(--wmt-locked-ink);
+  background: var(--wmt-locked-bg);
+  border-color: var(--wmt-locked-border);
+}
+
+.wmt-rapid-btn.is-voice:hover:not(:disabled),
+.wmt-rapid-btn.is-voice.is-stamped {
+  color: var(--wmt-violet-ink);
+  background: var(--wmt-violet-bg);
+  border-color: var(--wmt-violet-border);
+}
+
+.wmt-rapid-btn.is-variation:hover:not(:disabled),
+.wmt-rapid-btn.is-variation.is-stamped {
+  color: var(--wmt-gold-ink);
+  background: var(--wmt-gold-bg);
+  border-color: var(--wmt-gold-border);
+}
+
+.wmt-rapid-btn.is-cut:hover:not(:disabled),
+.wmt-rapid-btn.is-cut.is-stamped {
+  color: var(--wmt-cut-ink);
+  background: var(--wmt-cut-bg);
+  border-color: var(--wmt-cut-border);
+}
+
+.wmt-rapid-btn kbd,
+.wmt-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--wmt-kbd-border);
+  background: var(--wmt-kbd-bg);
+  color: var(--wmt-kbd-ink);
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ----------------------------------------------------------------------------
+   2. SMART TRIAGE QUEUE STRIP & SESSION PROGRESS BAR
+   -------------------------------------------------------------------------- */
+#wm-triage-queue-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--wmt-border);
+  background: var(--wmt-surface-elev);
+  box-shadow: var(--wmt-shadow);
+  color: var(--wmt-ink);
+}
+
+.wmt-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.wmt-queue-label {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wmt-ink-muted);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.wmt-queue-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--wmt-btn-border);
+  background: var(--wmt-btn-bg);
+  color: var(--wmt-ink-sub);
+  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 110ms ease;
+}
+
+.wmt-queue-pill:hover {
+  background: var(--wmt-btn-bg-hover);
+  color: var(--wmt-ink);
+  border-color: var(--wmt-border-strong);
+  transform: translateY(-1px);
+}
+
+.wmt-queue-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--wmt-focus-ring);
+}
+
+.wmt-queue-pill.is-active {
+  color: var(--wmt-gold-ink);
+  background: var(--wmt-gold-bg);
+  border-color: var(--wmt-gold-border);
+  font-weight: 700;
+}
+
+.wmt-queue-pill.is-gold.is-active {
+  color: var(--wmt-gold-ink);
+  background: var(--wmt-gold-bg);
+  border-color: var(--wmt-gold-border);
+}
+
+.wmt-queue-pill.is-polish.is-active {
+  color: var(--wmt-polish-ink);
+  background: var(--wmt-polish-bg);
+  border-color: var(--wmt-polish-border);
+}
+
+.wmt-queue-pill.is-surgery.is-active {
+  color: var(--wmt-surgery-ink);
+  background: var(--wmt-surgery-bg);
+  border-color: var(--wmt-surgery-border);
+}
+
+.wmt-queue-pill.is-cut.is-active {
+  color: var(--wmt-cut-ink);
+  background: var(--wmt-cut-bg);
+  border-color: var(--wmt-cut-border);
+}
+
+.wmt-queue-pill.is-locked.is-active {
+  color: var(--wmt-locked-ink);
+  background: var(--wmt-locked-bg);
+  border-color: var(--wmt-locked-border);
+}
+
+.wmt-queue-count {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--wmt-surface-recessed);
+  color: var(--wmt-ink);
+}
+
+.wmt-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wmt-progress-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--wmt-track-bg);
+  border: 1px solid var(--wmt-border);
+  overflow: hidden;
+}
+
+.wmt-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wmt-gauge-good) 0%, var(--wm-accent-gold, #e5c176) 100%);
+  box-shadow: 0 0 10px rgba(74, 222, 156, 0.35);
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wmt-progress-meta {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--wmt-ink-sub);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------------
+   3. AUTHOR FLOW SUPERPOWERS
+   -------------------------------------------------------------------------- */
+
+/* 3a. Spotlight Focus Dimmer */
+#work-mode.wm-spotlight-mode .wm-para:not(.is-active):not(.is-current) {
+  opacity: 0.22;
+  transition: opacity 0.22s ease;
+}
+
+#work-mode.wm-spotlight-mode .wm-para:not(.is-active):not(.is-current):hover {
+  opacity: 0.78;
+}
+
+#work-mode.wm-spotlight-mode .wm-para.is-active,
+#work-mode.wm-spotlight-mode .wm-para.is-current {
+  opacity: 1;
+  border-left: 3px solid var(--wm-accent-gold, #e5c176);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--wmt-gold-border);
+  transition: opacity 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* 3b. Auto-Read Cruise Mode Pill (.wmf-cruise-pill) */
+.wmf-cruise-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wmt-btn-border);
+  background: var(--wmt-btn-bg);
+  color: var(--wmt-ink-sub);
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.wmf-cruise-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wmt-ink-muted);
+  flex-shrink: 0;
+  transition: background 150ms ease;
+}
+
+.wmf-cruise-pill:hover {
+  background: var(--wmt-btn-bg-hover);
+  border-color: var(--wmt-border-strong);
+  color: var(--wmt-ink);
+}
+
+.wmf-cruise-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--wmt-focus-ring);
+}
+
+.wmf-cruise-pill.is-on {
+  color: var(--wmt-locked-ink);
+  background: var(--wmt-locked-bg);
+  border-color: var(--wmt-locked-border);
+  box-shadow: 0 0 0 1px rgba(74, 222, 156, 0.2), 0 0 16px rgba(74, 222, 156, 0.18);
+  animation: wmfCruisePulse 2.4s ease-in-out infinite;
+}
+
+.wmf-cruise-pill.is-on::before {
+  background: var(--wmt-locked-ink);
+}
+
+@keyframes wmfCruisePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(74, 222, 156, 0.22), 0 0 12px rgba(74, 222, 156, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(74, 222, 156, 0.24), 0 0 22px rgba(74, 222, 156, 0.3);
+  }
+}
+
+/* 3c. Per-Paragraph Marginalia Scratchpad (#wm-marginalia-box, .wmf-note-ta) */
+#wm-marginalia-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 11px;
+  border: 1px solid var(--wmt-border);
+  background: var(--wmt-surface);
+  box-shadow: inset 0 1px 0 var(--wmt-specular);
+  color: var(--wmt-ink);
+}
+
+.wmf-marginalia-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wmf-marginalia-label {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wmt-ink-muted);
+}
+
+.wmf-marginalia-status {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--wmt-gold-ink);
+}
+
+.wmf-note-ta {
+  width: 100%;
+  min-height: 68px;
+  max-height: 220px;
+  resize: vertical;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--wmt-border);
+  background: var(--wmt-surface-recessed);
+  color: var(--wmt-ink);
+  font-family: var(--font-serif, "Newsreader", Georgia, serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.wmf-note-ta::placeholder {
+  color: var(--wmt-ink-muted);
+  opacity: 0.85;
+}
+
+.wmf-note-ta:focus {
+  outline: none;
+  border-color: var(--wmt-gold-border);
+  box-shadow: 0 0 0 2px var(--wmt-gold-bg);
+}
+
+/* 3d. Live Word-Budget Pill (#wm-word-budget-pill) */
+#wm-word-budget-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--wmt-border-strong);
+  background: var(--wmt-surface-recessed);
+  color: var(--wmt-ink);
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+#wm-word-budget-pill.is-under {
+  color: var(--wmt-locked-ink);
+  background: var(--wmt-locked-bg);
+  border-color: var(--wmt-locked-border);
+}
+
+#wm-word-budget-pill.is-near {
+  color: var(--wmt-gold-ink);
+  background: var(--wmt-gold-bg);
+  border-color: var(--wmt-gold-border);
+}
+
+#wm-word-budget-pill.is-over {
+  color: var(--wmt-cut-ink);
+  background: var(--wmt-cut-bg);
+  border-color: var(--wmt-cut-border);
+}
+
+/* ----------------------------------------------------------------------------
+   4. THEME OVERRIDES — PARCHMENT (Light editorial, AAA contrast)
+   -------------------------------------------------------------------------- */
+html[data-theme="parchment"] #work-mode {
+  --wmt-surface: rgba(252, 248, 240, 0.96);
+  --wmt-surface-elev: rgba(246, 240, 229, 0.97);
+  --wmt-surface-recessed: #f3ece0;
+  --wmt-border: rgba(110, 71, 22, 0.28);
+  --wmt-border-strong: rgba(110, 71, 22, 0.52);
+  --wmt-specular: rgba(255, 255, 255, 0.85);
+
+  --wmt-ink: #17130f;
+  --wmt-ink-sub: #302820;
+  --wmt-ink-muted: #4a3f34;
+
+  /* Darkened ink values for >= 7:1 contrast on light parchment surfaces */
+  --wmt-gold-ink: #5a380c;
+  --wmt-gold-bg: rgba(138, 92, 34, 0.14);
+  --wmt-gold-border: rgba(110, 71, 22, 0.48);
+
+  --wmt-polish-ink: #0b4157;
+  --wmt-polish-bg: rgba(21, 92, 120, 0.12);
+  --wmt-polish-border: rgba(15, 71, 94, 0.45);
+
+  --wmt-surgery-ink: #7a2c12;
+  --wmt-surgery-bg: rgba(161, 67, 45, 0.12);
+  --wmt-surgery-border: rgba(140, 52, 30, 0.46);
+
+  --wmt-cut-ink: #701622;
+  --wmt-cut-bg: rgba(146, 47, 60, 0.12);
+  --wmt-cut-border: rgba(122, 34, 46, 0.48);
+
+  --wmt-locked-ink: #0b4733;
+  --wmt-locked-bg: rgba(29, 93, 68, 0.12);
+  --wmt-locked-border: rgba(17, 74, 53, 0.46);
+
+  --wmt-violet-ink: #38255f;
+  --wmt-violet-bg: rgba(78, 59, 122, 0.12);
+  --wmt-violet-border: rgba(63, 47, 100, 0.44);
+
+  --wmt-track-bg: rgba(74, 52, 24, 0.14);
+  --wmt-gauge-good: #116648;
+  --wmt-gauge-warn: #8a5614;
+  --wmt-gauge-bad: #8c2331;
+  --wmt-gauge-info: #155c78;
+
+  --wmt-rx-bg: linear-gradient(135deg, rgba(138, 92, 34, 0.12) 0%, rgba(252, 248, 240, 0.96) 100%);
+  --wmt-rx-border: rgba(110, 71, 22, 0.44);
+  --wmt-rx-ink: #1b1611;
+
+  --wmt-btn-bg: rgba(110, 71, 22, 0.06);
+  --wmt-btn-bg-hover: rgba(110, 71, 22, 0.13);
+  --wmt-btn-border: rgba(110, 71, 22, 0.3);
+  --wmt-kbd-bg: #ebe1cf;
+  --wmt-kbd-ink: #241d16;
+  --wmt-kbd-border: rgba(110, 71, 22, 0.36);
+
+  --wmt-shadow: 0 10px 28px rgba(32, 24, 16, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --wmt-focus-ring: 0 0 0 2px #f6f1e7, 0 0 0 4px #6e4716;
+}
+
+html[data-theme="parchment"] .wmt-rapid-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 1px 4px rgba(32, 24, 16, 0.1);
+}
+
+html[data-theme="parchment"] .wmt-rapid-btn kbd,
+html[data-theme="parchment"] .wmt-kbd {
+  box-shadow: inset 0 -1px 0 rgba(74, 52, 24, 0.18);
+}
+
+html[data-theme="parchment"] .wmt-progress-fill {
+  background: linear-gradient(90deg, #116648 0%, #8a5614 100%);
+  box-shadow: none;
+}
+
+html[data-theme="parchment"] #work-mode.wm-spotlight-mode .wm-para.is-active,
+html[data-theme="parchment"] #work-mode.wm-spotlight-mode .wm-para.is-current {
+  box-shadow: 0 8px 24px rgba(32, 24, 16, 0.14), 0 0 0 1px rgba(110, 71, 22, 0.42);
+}
+
+html[data-theme="parchment"] .wmf-cruise-pill.is-on {
+  box-shadow: 0 0 0 1px rgba(17, 74, 53, 0.25), 0 2px 10px rgba(17, 74, 53, 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+   5. THEME OVERRIDES — MIDNIGHT (Deep slate-blue, AAA contrast)
+   -------------------------------------------------------------------------- */
+html[data-theme="midnight"] #work-mode {
+  --wmt-surface: rgba(13, 22, 40, 0.92);
+  --wmt-surface-elev: rgba(10, 18, 34, 0.95);
+  --wmt-surface-recessed: rgba(6, 11, 21, 0.94);
+  --wmt-border: rgba(56, 189, 248, 0.24);
+  --wmt-border-strong: rgba(245, 170, 40, 0.46);
+  --wmt-specular: rgba(226, 232, 240, 0.14);
+
+  --wmt-ink: #f1f5fb;
+  --wmt-ink-sub: #c9d6e8;
+  --wmt-ink-muted: #a9bbd4;
+
+  --wmt-gold-ink: #fde08d;
+  --wmt-gold-bg: rgba(245, 170, 40, 0.15);
+  --wmt-gold-border: rgba(245, 170, 40, 0.5);
+
+  --wmt-polish-ink: #a5e6fc;
+  --wmt-polish-bg: rgba(76, 198, 248, 0.15);
+  --wmt-polish-border: rgba(76, 198, 248, 0.48);
+
+  --wmt-surgery-ink: #ffc9a3;
+  --wmt-surgery-bg: rgba(249, 128, 52, 0.16);
+  --wmt-surgery-border: rgba(249, 128, 52, 0.5);
+
+  --wmt-cut-ink: #ffc0cb;
+  --wmt-cut-bg: rgba(252, 124, 144, 0.16);
+  --wmt-cut-border: rgba(252, 124, 144, 0.52);
+
+  --wmt-locked-ink: #9bf5d1;
+  --wmt-locked-bg: rgba(60, 216, 159, 0.15);
+  --wmt-locked-border: rgba(60, 216, 159, 0.48);
+
+  --wmt-violet-ink: #ddd2ff;
+  --wmt-violet-bg: rgba(174, 148, 252, 0.15);
+  --wmt-violet-border: rgba(174, 148, 252, 0.48);
+
+  --wmt-track-bg: rgba(148, 178, 214, 0.18);
+  --wmt-gauge-good: #4ade9c;
+  --wmt-gauge-warn: #fbbf24;
+  --wmt-gauge-bad: #fb92a3;
+  --wmt-gauge-info: #4cc6f8;
+
+  --wmt-rx-bg: linear-gradient(135deg, rgba(245, 170, 40, 0.13) 0%, rgba(10, 18, 34, 0.88) 100%);
+  --wmt-rx-border: rgba(245, 170, 40, 0.44);
+  --wmt-rx-ink: #f8fafd;
+
+  --wmt-btn-bg: rgba(148, 178, 214, 0.08);
+  --wmt-btn-bg-hover: rgba(148, 178, 214, 0.16);
+  --wmt-btn-border: rgba(148, 178, 214, 0.28);
+  --wmt-kbd-bg: #070d18;
+  --wmt-kbd-ink: #edf2f9;
+  --wmt-kbd-border: rgba(148, 178, 214, 0.32);
+
+  --wmt-shadow: 0 14px 36px rgba(2, 6, 14, 0.56), inset 0 1px 0 var(--wmt-specular);
+  --wmt-focus-ring: 0 0 0 2px #060b14, 0 0 0 4px #fbbf24;
+}
+
+html[data-theme="midnight"] .wmt-progress-fill {
+  background: linear-gradient(90deg, #4ade9c 0%, #4cc6f8 55%, #fbbf24 100%);
+}
+
+html[data-theme="midnight"] #work-mode.wm-spotlight-mode .wm-para.is-active,
+html[data-theme="midnight"] #work-mode.wm-spotlight-mode .wm-para.is-current {
+  box-shadow: 0 12px 32px rgba(2, 6, 14, 0.48), 0 0 0 1px rgba(245, 170, 40, 0.44);
+}
+
+/* ----------------------------------------------------------------------------
+   6. REDUCED MOTION SUPPORT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #wm-triage-card,
+  .wmf-cruise-pill.is-on {
+    animation: none !important;
+  }
+
+  .wmt-gauge-fill,
+  .wmt-progress-fill,
+  .wmt-rapid-btn,
+  .wmt-queue-pill,
+  .wmf-cruise-pill,
+  .wmt-metric-cell,
+  .wmf-note-ta,
+  #wm-word-budget-pill,
+  #work-mode.wm-spotlight-mode .wm-para {
+    transition: none !important;
+  }
+}

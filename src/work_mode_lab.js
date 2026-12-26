@@ -70,12 +70,15 @@
     barsShowAll: false,
     radarCollapsed: false,
     drawerOpen: false,
-    drawerMode: 'variety', // 'variety' | 'stream'
+    drawerMode: 'variety', // 'variety' | 'voice' | 'stream'
     varietySeed: 1,
     streamSeed: 1,
     streamLevel: 2, // 1: Blunt, 2: Unfiltered, 3: Fever-Pitch
     selectedAction: '',
     lastVarieties: [],
+    lastVoiceBoost: null,
+    voiceCentroid: null,
+    showDiff: true,
     lastStream: null,
     lastAnalysis: null,
     slopCache: {},
@@ -292,7 +295,9 @@
     'double-edged sword', 'slippery slope', 'rabbit hole', 'silver bullet',
     'echo chamber', 'multifaceted', 'ever-evolving', 'navigate the complexities',
     'underscore', 'underscores', 'underscored', 'quiet power', 'silent engine',
-    'hidden architecture', 'feature, not a bug', 'feature not a bug', 'lived experience'
+    'hidden architecture', 'silent architecture', 'beneath the surface',
+    'quiet tragedy', 'unspoken truth', 'weight of existence',
+    'feature, not a bug', 'feature not a bug', 'lived experience'
   ];
 
   var LEXICON_MEDIUM = [
@@ -363,7 +368,12 @@
     "that's the whole game", 'that\u2019s the whole game', 'that is the whole game',
     "that's the whole point", 'that\u2019s the whole point', 'that is the whole point',
     "that's the price", 'that\u2019s the price', "you can't unsee it", 'you can\u2019t unsee it',
-    "once you see it, you can't", 'once you see it, you can\u2019t'
+    "once you see it, you can't", 'once you see it, you can\u2019t',
+    'and that is the quiet tragedy', "and that's the quiet tragedy", 'and that\u2019s the quiet tragedy',
+    'that is the quiet tragedy', "that's the quiet tragedy", 'that\u2019s the quiet tragedy',
+    'everything else is noise', 'the rest is noise', 'nothing else matters',
+    'let that settle', 'and that is the point', "and that's the point",
+    'that is the real cost', "that's the real cost"
   ];
 
   var SIGNPOST_TERMS = [
@@ -423,7 +433,7 @@
     "you're enough", 'you\u2019re enough', 'your future self',
     'live intentionally', 'live authentically', 'be present', 'find your why',
     'make peace with', 'let go of', 'release what', 'cultivate', 'empower',
-    'embrace', 'unlock', 'choose to', 'learn to', 'dare to', 'try to'
+    'embrace', 'unlock'
   ];
 
   var TRANSITION_TERMS = [
@@ -453,12 +463,12 @@
     'are being', 'was being', 'were being', 'in order to'
   ];
 
+  // Intentional philosophical terms (system, mechanism, consciousness, concept, phenomenon,
+  // framework, dimension, dynamic, aspect, factor) are excluded to avoid false positives.
   var FILLER_ABSTRACT_NOUNS = [
-    'frameworks', 'framework', 'paradigms', 'paradigm', 'mechanisms', 'mechanism',
-    'phenomena', 'phenomenon', 'dimensions', 'dimension', 'dynamics', 'dynamic',
-    'modalities', 'modality', 'trajectories', 'trajectory', 'constructs', 'construct',
-    'apparatus', 'infrastructure', 'concepts', 'concept', 'aspects', 'aspect',
-    'factors', 'factor'
+    'paradigms', 'paradigm', 'modalities', 'modality', 'trajectories', 'trajectory',
+    'constructs', 'construct', 'apparatus', 'infrastructure', 'value proposition',
+    'ecosystem', 'touchpoint', 'touchpoints', 'deliverables', 'deliverable'
   ];
 
   var PARTICIPLE_STRONG = {
@@ -781,9 +791,10 @@
         }
       }
     }
-    // 2. Phonetic suffix jingle echo (e.g. -tion/-tion, -ing/-ing, -ity/-ity)
+    // 2. Phonetic suffix jingle echo (skip common -ing gerunds/participles that occur naturally in prose)
     for (var si = 0; si < RHYME_SUFFIXES.length; si++) {
       var sfx = RHYME_SUFFIXES[si];
+      if (sfx === 'ing') continue;
       var minLen = sfx.length + 2;
       if (w1.length >= minLen && w2.length >= minLen &&
           w1.slice(-sfx.length) === sfx && w2.slice(-sfx.length) === sfx) {
@@ -799,6 +810,15 @@
       }
     }
     return null;
+  }
+
+  function maskQuotedCitations(text) {
+    // Replace multi-word quoted passages (4+ words) with equal-length spaces so
+    // character offsets stay exact while legitimate quotes never trigger slop tells.
+    return String(text || '').replace(/[\u201c"]([^"\u201d]{14,320})[\u201d"]/g, function (full, inner) {
+      if (countWords(inner) < 4) return full;
+      return full.replace(/[^\s]/g, ' ');
+    });
   }
 
   function stemSimple(w) {
@@ -842,10 +862,11 @@
     }
 
     var words = countWords(norm);
+    var scanNorm = maskQuotedCitations(norm);
     var sents = splitSentences(norm);
     var sentMeta = getSentPositions(norm, sents);
     var scale = Math.max(1, words / 75);
-    var isShort = words < 10;
+    var isShort = words < 14 || (words < 18 && sentMeta.length <= 1);
 
     // ------------------------------------------------------------------
     // 1. Antithesis / "Not X, but Y" Contrast Tics
@@ -860,7 +881,7 @@
       { re: /\b(?:doesn['\u2019]t|does\s+not|don['\u2019]t|do\s+not|didn['\u2019]t|did\s+not)\b[^.!?;]{2,44}[;\u2014\u2013]\s*(?:it|they|he|she|we|you)\s+[a-z]+/gi, label: "doesn't X; it Y", w: 1.35 },
       { re: /\bstops?\s+being\b[^.!?;]{1,42}\band\s+starts?\s+being\b[^.!?;]{0,40}/gi, label: 'stops being X, starts being Y', w: 1.5 },
       { re: /\bmore\s+than\s+(?:just\s+)?[^.!?;,]{1,36},\s*(?:it['\u2019]s|it\s+is|this\s+is|that['\u2019]s)\b[^.!?;]{0,36}/gi, label: "more than X, it's Y", w: 1.25 },
-      { re: /\bnot\s+only\b[^.!?;]{1,52}\bbut\s+(?:also\b)?/gi, label: 'not only X, but also Y', w: 1.1 },
+      { re: /\bnot\s+only\b[^.!?;]{1,52}\bbut\s+(?:also|even)\b/gi, label: 'not only X, but also Y', w: 1.1 },
       { re: /\b(?:it['\u2019]s|it\s+is|that['\u2019]s|this\s+is)\s+not\b[^.!?]{1,40}\.\s+(?:It['\u2019]s|It\s+is|That['\u2019]s|This\s+is)\b[^.!?]{1,40}\./g, label: 'not X. It is Y.', w: 1.5 },
       { re: /(?:^|[.!?]\s+)(Not\s+[A-Za-z][^.!?,;]{1,34}\.\s+(?:[A-Z][a-z]+\s+){0,4}[A-Za-z][^.!?;]{1,34}\.)/g, label: 'Not X. Y.', w: 1.3 },
       { re: /\bnot\s+[a-z][^.!?;]{2,34},\s+but\s+(?:a|an|the|in|by|to|for|from|of|on|with|because|what|who|how|it|its|our|your|their)?\s*[a-z]{3,}/gi, label: 'not X, but Y', w: 1.0 }
@@ -868,7 +889,7 @@
     var antiRaw = [];
     for (var ap = 0; ap < antiPatterns.length; ap++) {
       var aDef = antiPatterns[ap];
-      var aHits = collectRegexMatches(norm, aDef.re, 'antithesis', function () { return aDef.label; });
+      var aHits = collectRegexMatches(scanNorm, aDef.re, 'antithesis', function () { return aDef.label; });
       for (var ah = 0; ah < aHits.length; ah++) {
         var matchedText = aHits[ah].text;
         // Trim leading sentence punct from "Not X. Y." match
@@ -951,7 +972,7 @@
     // ------------------------------------------------------------------
     // 3. LLM Closure & Mic-Drop Templates
     // ------------------------------------------------------------------
-    var closureMatches = collectPhraseMatches(norm, CLOSURE_TERMS, 'closure');
+    var closureMatches = collectPhraseMatches(scanNorm, CLOSURE_TERMS, 'closure');
     var closurePtsRaw = 0;
     var lastTwoStart = sentMeta.length >= 2 ? sentMeta[sentMeta.length - 2].start : 0;
     for (var ci = 0; ci < closureMatches.length; ci++) {
@@ -976,17 +997,16 @@
         sum += sentMeta[si].words;
       }
       var mean = sum / sentMeta.length;
-      if (mean >= 9.5) {
-        var sq = 0;
-        for (var sj = 0; sj < sentLens.length; sj++) {
-          var diff = sentLens[sj] - mean;
-          sq += diff * diff;
-        }
-        cv = mean > 0 ? Math.sqrt(sq / sentLens.length) / mean : 0;
-        if (cv < 0.28) {
-          cvPts = Math.min(10, Math.round(((0.28 - cv) / 0.28) * 12));
-          cadenceHits.push({ label: 'Metronomic CV ' + cv.toFixed(2), count: 1, pts: cvPts, excerpt: sentLens.join('/') + 'w' });
-        }
+      var sq = 0;
+      for (var sj = 0; sj < sentLens.length; sj++) {
+        var diff = sentLens[sj] - mean;
+        sq += diff * diff;
+      }
+      cv = mean > 0 ? Math.sqrt(sq / sentLens.length) / mean : 0;
+      // Only flag flat metronomic burstiness across 4+ sentences (prevents short-para false positives)
+      if (sentMeta.length >= 4 && mean >= 9.5 && cv < 0.28) {
+        cvPts = Math.min(12, Math.round(((0.28 - cv) / 0.28) * 14));
+        cadenceHits.push({ label: 'Low Burstiness CV ' + cv.toFixed(2), count: 1, pts: cvPts, excerpt: sentLens.join('/') + 'w' });
       }
     }
     // Mic-drop sandwich: short (<=6w) -> medium/long (13-28w) -> short (<=6w)
@@ -1007,7 +1027,7 @@
     var clauseObjs = [];
     var clauseSplitRe = /[^.!?;:,\u2014]+/g;
     var cm;
-    while ((cm = clauseSplitRe.exec(norm)) !== null) {
+    while ((cm = clauseSplitRe.exec(scanNorm)) !== null) {
       var seg = cm[0].trim();
       if (countWords(seg) < 3) continue;
       var leading = cm[0].indexOf(seg);
@@ -1037,25 +1057,27 @@
     var cadenceScore = Math.min(20, cvPts + sandwichPts + rhymePts);
 
     // ------------------------------------------------------------------
-    // 5. Participle Tail Clauses (Classic LLM Ending!)
+    // 5. Participle Tail Clauses & Tail-Stacking (Classic LLM Ending!)
     // ------------------------------------------------------------------
     var partRaw = [];
-    var partRe = /,\s+(?:(?:quietly|slowly|gradually|ultimately|effectively|silently|subtly|simultaneously|thereby|thus)\s+)?([a-z]{4,}ing)\b[^.!?;]{2,78}(?=[.!?]|$)/gi;
+    var partRe = /,\s+(?:(?:quietly|slowly|gradually|ultimately|effectively|silently|subtly|simultaneously|thereby|thus)\s+)?([a-z]{4,}ing)\b[^.!?;,]{2,72}(?=[.,!?]|$)/gi;
+    var tailStackCount = 0;
     for (var psi = 0; psi < sentMeta.length; psi++) {
-      var stxt = sentMeta[psi].text;
+      var stxt = scanNorm.slice(sentMeta[psi].start, sentMeta[psi].end);
       var sbase = sentMeta[psi].start;
       var pr = new RegExp(partRe.source, 'gi');
       var pm;
+      var sentTailHits = 0;
       while ((pm = pr.exec(stxt)) !== null) {
         var verb = pm[1].toLowerCase();
         if (PARTICIPLE_STOP[verb]) continue;
         // Skip gerund subjects of subordinate clauses like ", quitting became easy."
         var afterVerb = pm[0].slice(pm[0].toLowerCase().indexOf(verb) + verb.length).trim();
-        if (/^(?:is|are|was|were|be|been|became|becomes|becomes|had|has|have|will|would|can|could|did|does|felt|feels|turned|made|came|went|got|seemed|seems|looks|looked|stayed)\b/i.test(afterVerb)) continue;
+        if (/^(?:is|are|was|were|be|been|became|becomes|had|has|have|will|would|can|could|did|does|felt|feels|turned|made|came|went|got|seemed|seems|looks|looked|stayed)\b/i.test(afterVerb)) continue;
         var isStrong = !!PARTICIPLE_STRONG[verb];
-        // Ignore obvious non-tail weak phrases far from a real sentence ending
         var pStart = sbase + pm.index;
         var pEnd = pStart + pm[0].length;
+        sentTailHits += 1;
         partRaw.push({
           start: pStart,
           end: pEnd,
@@ -1065,16 +1087,18 @@
           weight: isStrong ? 1.45 : 0.72
         });
       }
+      if (sentTailHits >= 2) tailStackCount += 1;
     }
     var partMatches = dedupeCategoryMatches(partRaw);
     var partWeighted = 0;
     for (var pw = 0; pw < partMatches.length; pw++) partWeighted += (partMatches[pw].weight || 1);
-    var partScore = isShort ? 0 : Math.min(18, Math.round(partWeighted * 7.5 / Math.sqrt(Math.max(0.85, scale * 0.78))));
+    if (tailStackCount > 0) partWeighted += tailStackCount * 1.15;
+    var partScore = isShort ? 0 : Math.min(20, Math.round(partWeighted * 7.5 / Math.sqrt(Math.max(0.85, scale * 0.78))));
 
     // ------------------------------------------------------------------
     // 6. Signposting & Meta-Commentary Throat-Clearing
     // ------------------------------------------------------------------
-    var signpostMatches = collectPhraseMatches(norm, SIGNPOST_TERMS, 'signpost');
+    var signpostMatches = collectPhraseMatches(scanNorm, SIGNPOST_TERMS, 'signpost');
     var signpostScore = Math.min(18, Math.round(signpostMatches.length * 8.2 / Math.sqrt(Math.max(0.85, scale * 0.75))));
 
     // ------------------------------------------------------------------
@@ -1091,7 +1115,9 @@
         var lblWords = countWords(lblLow);
         var isKnown = COLON_LABELS.indexOf(lblLow) >= 0;
         var isDialogueIntro = /\b(?:say|says|said|write|writes|wrote|ask|asks|asked|reply|replies|replied|read|reads|tell|tells|told|answer|answers|answered|argue|argues|argued|note|notes|noted|explain|explains|explained|put|puts|adds|added|calls|called|claims|claimed)\s*$/i.test(lblLow);
-        var isColonReveal = cpHit[2] === ':' && lblWords >= 1 && lblWords <= 4 && !isDialogueIntro && !/^(?:note|example|figure|chapter|section|warning|step|part|act|scene|rule|law|case)\s*\d*$/i.test(lblLow);
+        // Only flag unknown colon prefixes if they start with dramatic "the/my/your/one/no" framing
+        var isDramaticPrefix = /^(?:the|a|an|my|your|our|one|two|three|no|every|simple|hard|real|quiet|brutal)\s+/i.test(lblLow);
+        var isColonReveal = cpHit[2] === ':' && lblWords >= 2 && lblWords <= 4 && isDramaticPrefix && !isDialogueIntro && !/^(?:note|example|figure|chapter|section|warning|step|part|act|scene|rule|law|case)\s*\d*$/i.test(lblLow);
         var isShortQ = cpHit[2] === '?' && isKnown;
         if (isKnown || isColonReveal || isShortQ) {
           var fullLen = cpHit[1].length + 1;
@@ -1119,7 +1145,7 @@
     for (li = 0; li < LEXICON_HEAVY.length; li++) lexWeights[LEXICON_HEAVY[li]] = 6.2;
     for (li = 0; li < LEXICON_MEDIUM.length; li++) lexWeights[LEXICON_MEDIUM[li]] = 3.8;
     for (li = 0; li < LEXICON_LIGHT.length; li++) lexWeights[LEXICON_LIGHT[li]] = 2.0;
-    var lexMatches = collectPhraseMatches(norm, LEXICON_HEAVY.concat(LEXICON_MEDIUM, LEXICON_LIGHT), 'lexical', lexWeights);
+    var lexMatches = collectPhraseMatches(scanNorm, LEXICON_HEAVY.concat(LEXICON_MEDIUM, LEXICON_LIGHT), 'lexical', lexWeights);
     var lexWeightedPts = 0;
     for (li = 0; li < lexMatches.length; li++) lexWeightedPts += (lexMatches[li].weight || 2.5);
     var lexScore = Math.min(26, Math.round(lexWeightedPts / Math.sqrt(Math.max(0.85, scale * 0.72))));
@@ -1127,7 +1153,7 @@
     // ------------------------------------------------------------------
     // 9. Balanced "Both-Sides" / False-Nuance Hedging
     // ------------------------------------------------------------------
-    var hedgePhraseMatches = collectPhraseMatches(norm, HEDGE_TERMS, 'hedging');
+    var hedgePhraseMatches = collectPhraseMatches(scanNorm, HEDGE_TERMS, 'hedging');
     var hedgeStructPatterns = [
       { re: /\bwhile\b[^.!?;]{4,58},\s+(?:[a-z]+\s+){0,5}(?:also|still|yet|however|equally|remains?|is|are|can|must|it|we|you|they|there)\b/gi, label: 'while X, also/yet Y', w: 1.0 },
       { re: /\b(?:yes|sure|true|certainly|admittedly|of course),\s+[^.!?]{2,52}(?:[\u2014\u2013;,])\s*(?:and\s+)?(?:yet|however|still|but)\b/gi, label: 'yes X, yet Y', w: 1.4 },
@@ -1136,7 +1162,7 @@
     var hedgeStruct = [];
     for (var hs = 0; hs < hedgeStructPatterns.length; hs++) {
       var hp = hedgeStructPatterns[hs];
-      var hh = collectRegexMatches(norm, hp.re, 'hedging', function () { return hp.label; });
+      var hh = collectRegexMatches(scanNorm, hp.re, 'hedging', function () { return hp.label; });
       for (var hx = 0; hx < hh.length; hx++) { hh[hx].weight = hp.w; hedgeStruct.push(hh[hx]); }
     }
     var hedgeMatches = dedupeCategoryMatches(hedgePhraseMatches.concat(hedgeStruct));
@@ -1147,14 +1173,14 @@
     // ------------------------------------------------------------------
     // 10. Anthropomorphic / Abstract-Subject Drama
     // ------------------------------------------------------------------
-    var anthropoMatches = collectRegexMatches(norm, ANTHROPO_RE, 'anthropo');
+    var anthropoMatches = collectRegexMatches(scanNorm, ANTHROPO_RE, 'anthropo');
     var anthropoScore = Math.min(16, Math.round(anthropoMatches.length * 7.0 / Math.sqrt(Math.max(0.85, scale * 0.8))));
 
     // ------------------------------------------------------------------
     // 11. Self-Help / Preachy Imperatives
     // ------------------------------------------------------------------
-    var shPhraseMatches = collectPhraseMatches(norm, SELFHELP_TERMS, 'selfhelp');
-    var stopStartHits = collectRegexMatches(norm, /\bstop\s+[a-z]{3,16}(?:ing)?\b[^.!?;]{1,36}\band\s+start\s+[a-z]{3,16}(?:ing)?\b/gi, 'selfhelp', function () { return 'stop X and start Y'; });
+    var shPhraseMatches = collectPhraseMatches(scanNorm, SELFHELP_TERMS, 'selfhelp');
+    var stopStartHits = collectRegexMatches(scanNorm, /\bstop\s+[a-z]{3,16}(?:ing)?\b[^.!?;]{1,36}\band\s+start\s+[a-z]{3,16}(?:ing)?\b/gi, 'selfhelp', function () { return 'stop X and start Y'; });
     var selfhelpMatches = dedupeCategoryMatches(shPhraseMatches.concat(stopStartHits));
     var selfhelpScore = Math.min(18, Math.round(selfhelpMatches.length * 6.8 / Math.sqrt(Math.max(0.85, scale * 0.75))));
 
@@ -1580,19 +1606,30 @@
     var score = Math.round(clamp(rawTotal + clusterBoost, 0, 100));
     var verdict = verdictForScore(score);
 
-    // Build crisp Top Triggered Tells for display right under the SVG gauge
+    // Build crisp Top Triggered Tells with exact matched evidence snippets
     var topTriggers = activeDetectors.slice(0, 6).map(function (d) {
       var sample = '';
       if (d.id === 'participle' && d.matches.length) {
-        sample = '", ' + d.matches[0].replace(/^,\s*/, '').slice(0, 18) + ELLIPSIS + '"';
+        sample = '", ' + d.matches[0].replace(/^,\s*/, '').slice(0, 26) + (d.matches[0].length > 26 ? ELLIPSIS : '') + '"';
       } else if (d.id === 'cadence' && rhymeEchoes.length) {
         sample = '"' + (rhymeEchoes[0].short || rhymeEchoes[0].label) + '"';
       } else if (d.id === 'cadence' && sandwiches.length) {
         sample = sandwiches[0];
       } else if (d.id === 'antithesis' && d.hits.length) {
         sample = d.hits[0].label;
-      } else if (d.id === 'closure') {
-        sample = 'LLM closure';
+      } else if (d.id === 'closure' && d.matches.length) {
+        sample = '"' + d.matches[0].slice(0, 32) + '"';
+      } else if (d.matches && d.matches.length) {
+        sample = '"' + String(d.matches[0]).slice(0, 28) + '"';
+      }
+      var evidence = [];
+      if (d.hits && d.hits.length) {
+        for (var ei = 0; ei < Math.min(3, d.hits.length); ei++) {
+          var ex = d.hits[ei].excerpt || d.hits[ei].label || '';
+          if (ex) evidence.push(String(ex).slice(0, 64));
+        }
+      } else if (d.matches && d.matches.length) {
+        evidence = d.matches.slice(0, 3).map(function (m) { return String(m).slice(0, 64); });
       }
       var labelTxt = d.shortLabel;
       if (d.id === 'participle' && sample) labelTxt = 'Participle tail ' + sample;
@@ -1608,7 +1645,8 @@
         pts: d.score,
         badge: labelTxt + countSuffix + ' (+' + d.score + '%)',
         detail: d.detail,
-        sample: d.matches[0] || ''
+        sample: d.matches[0] || '',
+        evidence: evidence
       };
     });
 
@@ -1998,12 +2036,466 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /*  FEATURE 2: Variety Forge (6 distinct offline variations)                  */
+  /*  Word-Level Red/Green Diff (pure LCS, capped for instant UI speed)         */
+  /* -------------------------------------------------------------------------- */
+  function buildWordDiff(beforeText, afterText) {
+    var a = normalizeSpace(beforeText).split(' ').filter(Boolean);
+    var b = normalizeSpace(afterText).split(' ').filter(Boolean);
+    if (!a.length && !b.length) return [];
+    if (a.length * b.length > 26000) {
+      // Fast fallback for very long paragraphs: prefix/suffix trim
+      var p = 0;
+      while (p < a.length && p < b.length && a[p] === b[p]) p++;
+      var sa = a.length - 1;
+      var sb = b.length - 1;
+      while (sa >= p && sb >= p && a[sa] === b[sb]) { sa--; sb--; }
+      var outF = [];
+      for (var fi = 0; fi < p; fi++) outF.push({ op: 'eq', text: a[fi] });
+      for (var di = p; di <= sa; di++) outF.push({ op: 'del', text: a[di] });
+      for (var ii = p; ii <= sb; ii++) outF.push({ op: 'ins', text: b[ii] });
+      for (var ti = sa + 1; ti < a.length; ti++) outF.push({ op: 'eq', text: a[ti] });
+      return outF;
+    }
+    var m = a.length;
+    var n = b.length;
+    var dp = new Array(m + 1);
+    for (var i = 0; i <= m; i++) {
+      dp[i] = new Array(n + 1);
+      for (var j = 0; j <= n; j++) dp[i][j] = 0;
+    }
+    for (i = m - 1; i >= 0; i--) {
+      for (j = n - 1; j >= 0; j--) {
+        if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+        else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+      }
+    }
+    var ops = [];
+    i = 0;
+    j = 0;
+    while (i < m && j < n) {
+      if (a[i] === b[j]) {
+        ops.push({ op: 'eq', text: a[i] });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ op: 'del', text: a[i] });
+        i++;
+      } else {
+        ops.push({ op: 'ins', text: b[j] });
+        j++;
+      }
+    }
+    while (i < m) { ops.push({ op: 'del', text: a[i++] }); }
+    while (j < n) { ops.push({ op: 'ins', text: b[j++] }); }
+    return ops;
+  }
+
+  function renderDiffHtml(ops) {
+    if (!Array.isArray(ops) || !ops.length) return '';
+    var parts = [];
+    for (var i = 0; i < ops.length; i++) {
+      var o = ops[i];
+      if (o.op === 'del') parts.push('<del class="wml-diff-del">' + esc(o.text) + '</del>');
+      else if (o.op === 'ins') parts.push('<ins class="wml-diff-ins">' + esc(o.text) + '</ins>');
+      else parts.push(esc(o.text));
+    }
+    return parts.join(' ');
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  FEATURE 2B: Prabhat's Authentic Voice-DNA Centroid & Boost Engine         */
+  /* -------------------------------------------------------------------------- */
+  var VOICE_CORE_SECTIONS = { AN: 1, INTRO: 1, CH01: 1, CH02: 1, CH03: 1, CH04: 1 };
+  var VOICE_CONTRACTION_RE = /\b(?:don't|doesn't|didn't|can't|won't|wouldn't|couldn't|shouldn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|it's|that's|there's|here's|what's|who's|you're|we're|they're|i'm|i've|you've|we've|they've|i'll|you'll|we'll|they'll|i'd|you'd|we'd|they'd|let's)\b/gi;
+  var VOICE_P12_RE = /\b(?:i|me|my|mine|myself|we|us|our|ours|ourselves|you|your|yours|yourself)\b/gi;
+  var VOICE_NOM_RE = /\b[a-zA-Z]{6,}(?:tion|tions|sion|sions|ment|ments|ness|nesses|ity|ities|ization|izations)\b/g;
+
+  function measureVoiceFeatures(text) {
+    var norm = normalizeSpace(text).replace(/\u2019/g, "'");
+    var words = countWords(norm);
+    if (!words) {
+      return { words: 0, sentences: 0, meanSentLen: 0, cv: 0, contractionRate: 0, directnessRate: 0, nomRate: 0, emDashCount: 0, emDashRate: 0 };
+    }
+    var sents = splitSentences(norm);
+    var lens = sents.map(function (s) { return countWords(s); }).filter(function (n) { return n > 0; });
+    var meanSentLen = lens.length ? (lens.reduce(function (a, b) { return a + b; }, 0) / lens.length) : words;
+    var cv = 0;
+    if (lens.length >= 2 && meanSentLen > 0) {
+      var sq = 0;
+      for (var i = 0; i < lens.length; i++) {
+        var d = lens[i] - meanSentLen;
+        sq += d * d;
+      }
+      cv = Math.sqrt(sq / lens.length) / meanSentLen;
+    }
+    var contractions = (norm.match(VOICE_CONTRACTION_RE) || []).length;
+    var p12 = (norm.match(VOICE_P12_RE) || []).length;
+    var noms = (norm.match(VOICE_NOM_RE) || []).length;
+    var emDashes = (String(text || '').match(/\u2014/g) || []).length;
+    return {
+      words: words,
+      sentences: lens.length,
+      meanSentLen: Math.round(meanSentLen * 100) / 100,
+      cv: Math.round(cv * 1000) / 1000,
+      contractionRate: Math.round((contractions / words) * 10000) / 100,
+      directnessRate: Math.round((p12 / words) * 10000) / 100,
+      nomRate: Math.round((noms / words) * 10000) / 100,
+      emDashCount: emDashes,
+      emDashRate: Math.round((emDashes / words) * 10000) / 100
+    };
+  }
+
+  function computeVoiceCentroid(forceRefresh) {
+    if (state.voiceCentroid && !forceRefresh) return state.voiceCentroid;
+    var g = global.BOOK_GRAPH;
+    var paras = (g && Array.isArray(g.paragraphs)) ? g.paragraphs : [];
+    var core = [];
+    for (var i = 0; i < paras.length; i++) {
+      var p = paras[i];
+      if (!p || p.is_heading || p.voice_protected !== true) continue;
+      if (VOICE_CORE_SECTIONS[String(p.section || '').toUpperCase()]) core.push(p);
+    }
+    if (!core.length) {
+      // Empirical fallback calibrated on Prabhat's AN–CH04 corpus (428 paras, 41,476w)
+      state.voiceCentroid = {
+        source: 'fallback_calibrated',
+        paraCount: 0,
+        wordCount: 0,
+        meanSentLen: 15.71,
+        burstinessCV: 0.489,
+        contractionRate: 0.87,
+        directnessRate: 5.25,
+        nomRate: 0.90,
+        emDashRate: 0
+      };
+      return state.voiceCentroid;
+    }
+    var totalWords = 0, totalSents = 0, sumSentLen = 0, contractions = 0, p12 = 0, noms = 0, emDashes = 0;
+    var cvs = [];
+    for (var ci = 0; ci < core.length; ci++) {
+      var txt = paraTextFromObj(core[ci]);
+      if (!txt || txt.length < 20) continue;
+      var norm = txt.replace(/\u2019/g, "'");
+      var f = measureVoiceFeatures(txt);
+      totalWords += f.words;
+      totalSents += f.sentences;
+      sumSentLen += f.meanSentLen * f.sentences;
+      contractions += (norm.match(VOICE_CONTRACTION_RE) || []).length;
+      p12 += (norm.match(VOICE_P12_RE) || []).length;
+      noms += (norm.match(VOICE_NOM_RE) || []).length;
+      emDashes += f.emDashCount;
+      if (f.sentences >= 2) cvs.push(f.cv);
+    }
+    var avgCV = cvs.length ? (cvs.reduce(function (a, b) { return a + b; }, 0) / cvs.length) : 0.489;
+    state.voiceCentroid = {
+      source: 'BOOK_GRAPH_AN_CH04',
+      paraCount: core.length,
+      wordCount: totalWords,
+      meanSentLen: totalSents > 0 ? Math.round((sumSentLen / totalSents) * 100) / 100 : 15.71,
+      burstinessCV: Math.round(avgCV * 1000) / 1000,
+      contractionRate: totalWords > 0 ? Math.round((contractions / totalWords) * 10000) / 100 : 0.87,
+      directnessRate: totalWords > 0 ? Math.round((p12 / totalWords) * 10000) / 100 : 5.25,
+      nomRate: totalWords > 0 ? Math.round((noms / totalWords) * 10000) / 100 : 0.90,
+      emDashRate: totalWords > 0 ? Math.round((emDashes / totalWords) * 10000) / 100 : 0
+    };
+    return state.voiceCentroid;
+  }
+
+  function scoreVoiceMatch(text, centroid) {
+    var c = centroid || computeVoiceCentroid();
+    var f = measureVoiceFeatures(text);
+    if (!f.words) return { score: 0, features: f, centroid: c, components: {} };
+    // Weighted distance-to-centroid across 6 authentic Voice-DNA axes
+    var lenScore = clamp(100 - Math.abs(f.meanSentLen - c.meanSentLen) * 3.8, 0, 100);
+    var cvTarget = Math.max(0.42, c.burstinessCV);
+    var cvScore = f.sentences < 2 ? 68 : clamp(100 - Math.max(0, cvTarget - f.cv) * 145, 0, 100);
+    var contrRatio = c.contractionRate > 0 ? (f.contractionRate / c.contractionRate) : 1;
+    var contrScore = clamp(Math.round(Math.min(1, contrRatio) * 100), 15, 100);
+    var dirRatio = c.directnessRate > 0 ? (f.directnessRate / c.directnessRate) : 1;
+    var dirScore = clamp(Math.round(Math.min(1, dirRatio) * 100), 20, 100);
+    var nomPenalty = Math.max(0, f.nomRate - c.nomRate);
+    var nomScore = clamp(100 - nomPenalty * 22, 0, 100);
+    var emScore = f.emDashCount === 0 ? 100 : clamp(100 - f.emDashCount * 38, 0, 100);
+    // Mildly factor AI slop cleanliness into Voice Match so de-slopping also elevates voice fidelity
+    var slop = analyzeSlop(text).score;
+    var cleanScore = clamp(100 - slop * 1.15, 0, 100);
+    var total = Math.round(clamp(
+      lenScore * 0.14 +
+      cvScore * 0.22 +
+      contrScore * 0.16 +
+      dirScore * 0.14 +
+      nomScore * 0.12 +
+      emScore * 0.10 +
+      cleanScore * 0.12,
+      0, 100
+    ));
+    return {
+      score: total,
+      features: f,
+      centroid: c,
+      slop: slop,
+      components: {
+        sentLen: Math.round(lenScore),
+        burstiness: Math.round(cvScore),
+        contractions: Math.round(contrScore),
+        directness: Math.round(dirScore),
+        lowNominal: Math.round(nomScore),
+        zeroEmDash: Math.round(emScore),
+        cleanliness: Math.round(cleanScore)
+      }
+    };
+  }
+
+  var VOICE_CONTRACTIONS = [
+    [/\bdo not\b/gi, "don't"],
+    [/\bdoes not\b/gi, "doesn't"],
+    [/\bdid not\b/gi, "didn't"],
+    [/\bcannot\b/gi, "can't"],
+    [/\bcan not\b/gi, "can't"],
+    [/\bwill not\b/gi, "won't"],
+    [/\bwould not\b/gi, "wouldn't"],
+    [/\bcould not\b/gi, "couldn't"],
+    [/\bshould not\b/gi, "shouldn't"],
+    [/\bis not\b/gi, "isn't"],
+    [/\bare not\b/gi, "aren't"],
+    [/\bwas not\b/gi, "wasn't"],
+    [/\bwere not\b/gi, "weren't"],
+    [/\bhave not\b/gi, "haven't"],
+    [/\bhas not\b/gi, "hasn't"],
+    [/\bhad not\b/gi, "hadn't"],
+    [/\bit is\b/gi, "it's"],
+    [/\bthat is\b/gi, "that's"],
+    [/\bthere is\b/gi, "there's"],
+    [/\bwhat is\b/gi, "what's"],
+    [/\byou are\b/gi, "you're"],
+    [/\bwe are\b/gi, "we're"],
+    [/\bthey are\b/gi, "they're"],
+    [/\bI am\b/g, "I'm"]
+  ];
+
+  var VOICE_DENOM_RULES = [
+    [/\bthe realization that\b/gi, 'seeing that'],
+    [/\bmake a decision\b/gi, 'decide'],
+    [/\bgive consideration to\b/gi, 'consider'],
+    [/\bhave a tendency to\b/gi, 'tend to'],
+    [/\btheir expectation of\b/gi, 'what they expect from'],
+    [/\byour expectation of\b/gi, 'what you expect from'],
+    [/\bthe assumption that\b/gi, 'assuming'],
+    [/\bthe belief that\b/gi, 'believing'],
+    [/\bthe understanding that\b/gi, 'seeing'],
+    [/\bthe acceptance of\b/gi, 'accepting'],
+    [/\bthe avoidance of\b/gi, 'avoiding'],
+    [/\bthe creation of\b/gi, 'making'],
+    [/\bthe destruction of\b/gi, 'breaking'],
+    [/\bthe transformation of\b/gi, 'changing'],
+    [/\bthe elimination of\b/gi, 'cutting'],
+    [/\bthe clarification of\b/gi, 'clearing up'],
+    [/\binability to\b/gi, "can't"],
+    [/\bpossibility of\b/gi, 'chance of'],
+    [/\bnecessity of\b/gi, 'need for'],
+    [/\bcomplexity of\b/gi, 'mess of'],
+    [/\bcertainty that\b/gi, 'sureness that'],
+    [/\battachment to\b/gi, 'clinging to'],
+    [/\bresistance to\b/gi, 'fighting'],
+    [/\bidentification with\b/gi, 'tying yourself to'],
+    [/\brepetition of\b/gi, 'repeating'],
+    [/\bconfirmation of\b/gi, 'proving'],
+    [/\brecognition of\b/gi, 'spotting'],
+    [/\bobservation of\b/gi, 'watching'],
+    [/\bimplementation of\b/gi, 'running'],
+    [/\butilization of\b/gi, 'using'],
+    [/\bfacilitation of\b/gi, 'helping']
+  ];
+
+  function applyCaseMatch(orig, replacement) {
+    if (!orig) return replacement;
+    if (orig[0] === orig[0].toUpperCase() && orig[0] !== orig[0].toLowerCase()) {
+      return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+    }
+    return replacement;
+  }
+
+  function injectContractions(text) {
+    var s = String(text || '');
+    var applied = 0;
+    for (var x = 0; x < VOICE_CONTRACTIONS.length; x++) {
+      var re = VOICE_CONTRACTIONS[x][0];
+      var rep = VOICE_CONTRACTIONS[x][1];
+      s = s.replace(re, function (m) {
+        applied += 1;
+        return applyCaseMatch(m, rep);
+      });
+    }
+    return { text: s, count: applied };
+  }
+
+  function applyDenominalization(text) {
+    var s = String(text || '');
+    var applied = 0;
+    for (var i = 0; i < VOICE_DENOM_RULES.length; i++) {
+      var re = VOICE_DENOM_RULES[i][0];
+      var rep = VOICE_DENOM_RULES[i][1];
+      s = s.replace(re, function (m) {
+        applied += 1;
+        return applyCaseMatch(m, rep);
+      });
+    }
+    return { text: s, count: applied };
+  }
+
+  function breakFlatRhythm(text) {
+    var sents = splitSentences(text);
+    if (!sents.length) return { text: text, splits: 0 };
+    var out = [];
+    var splits = 0;
+    for (var i = 0; i < sents.length; i++) {
+      var st = sents[i].trim();
+      var wc = countWords(st);
+      if (wc >= 18) {
+        // Split cleanly at a conjunction or relative clause seam to create jagged burstiness
+        var splitMatch = st.match(/^(.{28,96}?)(?:,\s+(?:and|but|yet|so|because|which)\s+|;\s+)(.{18,})$/i);
+        if (splitMatch) {
+          var left = stripEndPunct(splitMatch[1]);
+          var right = capFirst(stripEndPunct(splitMatch[2]));
+          if (countWords(left) >= 5 && countWords(right) >= 4) {
+            out.push(ensurePeriod(left));
+            out.push(ensurePeriod(right));
+            splits += 1;
+            continue;
+          }
+        }
+      }
+      out.push(ensurePeriod(st));
+    }
+    return { text: out.join(' '), splits: splits };
+  }
+
+  function boostVoice(text, opts) {
+    var orig = normalizeSpace(text);
+    var centroid = computeVoiceCentroid();
+    var before = scoreVoiceMatch(orig, centroid);
+    var slopBefore = analyzeSlop(orig).score;
+    var ops = [];
+
+    // Step 1: Scrub em-dashes, AI transitions, academic hedging & LLM clichés
+    var s = deSlopText(orig);
+    if (s !== orig) ops.push('stripped AI tells & em-dashes');
+
+    // Step 2: De-nominalize stiff -tion/-ity/-ment phrases into plain verbs
+    var den = applyDenominalization(s);
+    s = den.text;
+    if (den.count > 0) ops.push('de-nominalized ' + den.count + ' stiff phrase' + (den.count > 1 ? 's' : ''));
+
+    // Step 3: Inject Prabhat's natural contractions
+    var ctr = injectContractions(s);
+    s = ctr.text;
+    if (ctr.count > 0) ops.push('added ' + ctr.count + ' natural contraction' + (ctr.count > 1 ? 's' : ''));
+
+    // Step 4: Break flat middle-length sentences into jagged high-burstiness beats
+    var brk = breakFlatRhythm(s);
+    s = brk.text;
+    if (brk.splits > 0) ops.push('split ' + brk.splits + ' flat sentence' + (brk.splits > 1 ? 's' : '') + ' for burstiness');
+
+    // Step 5: Convert stiff third-person generics ("one must / individuals often") to direct voice
+    var dirBefore = s;
+    s = s.replace(/\bone\s+must\b/gi, function (m) { return applyCaseMatch(m, 'you have to'); })
+      .replace(/\bone\s+cannot\b/gi, function (m) { return applyCaseMatch(m, "you can't"); })
+      .replace(/\bone\s+should\b/gi, function (m) { return applyCaseMatch(m, 'you should'); })
+      .replace(/\bone\s+finds\b/gi, function (m) { return applyCaseMatch(m, 'you notice'); })
+      .replace(/\bindividuals\s+(?:often\s+)?/gi, function (m) { return applyCaseMatch(m, 'people '); });
+    if (s !== dirBefore) ops.push('shifted formal third-person into direct voice');
+
+    // Final punctuation polish
+    s = scrubEmDash(s);
+    s = s.replace(/\s+([,.;:!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+    s = s.replace(/(^|[.!?]\s+)([a-z])/g, function (_, p, ch) { return p + ch.toUpperCase(); });
+    s = ensurePeriod(s);
+
+    var after = scoreVoiceMatch(s, centroid);
+    var slopAfter = analyzeSlop(s).score;
+    var diff = buildWordDiff(orig, s);
+    var baseWords = countWords(orig);
+    var outWords = countWords(s);
+    var wDelta = outWords - baseWords;
+
+    return {
+      text: s,
+      original: orig,
+      centroid: centroid,
+      voiceBefore: before.score,
+      voiceAfter: after.score,
+      voiceDelta: after.score - before.score,
+      slopBefore: slopBefore,
+      slopAfter: slopAfter,
+      slopDelta: slopAfter - slopBefore,
+      words: outWords,
+      baseWords: baseWords,
+      wordDelta: wDelta,
+      wordDeltaPct: baseWords > 0 ? Math.round((wDelta / baseWords) * 100) : 0,
+      beforeFeatures: before.features,
+      afterFeatures: after.features,
+      transforms: ops.length ? ops : ['already aligned with AN–CH04 Voice-DNA'],
+      diff: diff
+    };
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  De-LLM Surgical Pass (targets ONLY the exact axes flagged on this para)   */
+  /* -------------------------------------------------------------------------- */
+  function applyDeLlmSurgical(text, analysis) {
+    var s = normalizeSpace(text);
+    var activeIds = {};
+    var targeted = [];
+    if (analysis && Array.isArray(analysis.activeDetectors)) {
+      for (var i = 0; i < analysis.activeDetectors.length; i++) {
+        var d = analysis.activeDetectors[i];
+        activeIds[d.id] = d;
+        if (d.score >= 3) targeted.push(d.shortLabel);
+      }
+    }
+    if (activeIds.punct || /\u2014/.test(s)) {
+      s = scrubEmDash(s);
+      s = s.replace(/[\u201c"]([A-Za-z][A-Za-z'-]{2,18})[\u201d"]/g, '$1');
+      s = s.replace(/\s*(?:\.{3}|\u2026)\s*/g, '. ');
+      s = s.replace(/;\s+/g, '. ');
+    }
+    if (activeIds.antithesis) {
+      s = s.replace(/\b(?:it|that|this)(?:'s|\u2019s|\s+is)\s+not\s+(?:just\s+|merely\s+)?about\s+[^,.;!?]{2,42}?[,\u2014\u2013;]\s*(?:it|that|this)(?:'s|\u2019s|\s+is)\s+about\s+/gi, 'the real issue is ');
+      s = s.replace(/\bless\s+about\s+[^,.;!?]{2,38}?\s+and\s+more\s+about\s+/gi, 'about ');
+      s = s.replace(/\b(?:it|that|this)(?:'s|\u2019s|\s+is)\s+not\s+(?:just\s+|merely\s+)?([^,.;!?]{2,38}?)\s*[,\u2014\u2013;]\s*(?:it|that|this)(?:'s|\u2019s|\s+is)\s+/gi, 'it is ');
+      s = s.replace(/\bnot\s+only\s+([^,.;!?]{2,46}?),?\s+but\s+(?:also|even)\s+/gi, '$1 and ');
+    }
+    if (activeIds.participle) {
+      s = s.replace(/,\s+(?:(?:quietly|slowly|gradually|ultimately|silently|subtly|thereby|thus)\s+)?(?:revealing|highlighting|underscoring|turning|leaving|forcing|reminding|exposing|shaping|transforming|signaling|cementing|reinforcing|demonstrating|illustrating|showcasing|fostering|amplifying|echoing|mirroring|unveiling|perpetuating|eroding|deepening)\b[^.!?]{2,78}([.!?])/gi, function (m, endP, off) {
+        return off >= 22 ? endP : m;
+      });
+    }
+    if (activeIds.closure) {
+      s = s.replace(/(?:^|[.!?]\s+)(?:And that(?:'s|\u2019s| is) the quiet tragedy[^.!?]*[.!?]|Everything else is noise[.!?]|The rest is noise[.!?]|Nothing else matters[.!?]|Let that sink in[.!?]|Let that settle[.!?]|Sit with that[.!?])/gi, '');
+    }
+    if (activeIds.tricolon) {
+      // Trim 3-item rhythmic "X, Y, and Z" bloat to the sharpest pair when short nouns
+      s = s.replace(/\b([A-Za-z][A-Za-z'-]{2,18}),\s+([A-Za-z][A-Za-z'-]{2,18}),\s+(?:and|or)\s+([A-Za-z][A-Za-z'-]{2,18})\b/g, '$1 and $3');
+    }
+    // Apply full lexical/transition/hedging/corporate-glue scrub cleanly
+    s = deSlopText(s);
+    if (activeIds.cadence && analysis.sentences >= 4) {
+      s = breakFlatRhythm(s).text;
+    }
+    s = s.replace(/(^|[.!?]\s+)([a-z])/g, function (_, p, ch) { return p + ch.toUpperCase(); });
+    s = ensurePeriod(s);
+    return { text: s, targeted: targeted };
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*  FEATURE 2: 'Create Variation' Multi-Mode Engine (5 accurate modes)        */
   /* -------------------------------------------------------------------------- */
   function generateVarieties(text, seed, opts) {
-    var norm = scrubEmDash(normalizeSpace(text));
-    var baseAnalysis = analyzeSlop(normalizeSpace(text));
-    var baseWords = countWords(text);
+    var rawText = normalizeSpace(text);
+    var norm = scrubEmDash(rawText);
+    var baseAnalysis = analyzeSlop(rawText);
+    var centroid = computeVoiceCentroid();
+    var baseVoice = scoreVoiceMatch(rawText, centroid).score;
+    var baseWords = countWords(rawText);
     var sNum = Number(seed);
     if (!isFinite(sNum)) sNum = 1;
     var rng = seededRng(sNum * 1009 + fastHash(norm).charCodeAt(0) * 17);
@@ -2011,117 +2503,91 @@
     var sents = splitSentences(norm);
     if (!sents.length) return [];
 
-    // 1. De-Slopped Razor
-    var deslopped = deSlopText(norm);
-    if (normalizeSpace(deslopped) === normalizeSpace(text) && sents.length > 1) {
-      // Even on ultra-clean human prose, tighten clause seams cleanly
-      deslopped = ensurePeriod(sents.map(function (s) {
-        return compressClause(s, false);
-      }).join(' '));
-    }
-
-    // 2. Compressed Knife-Cut (~30-45% cut on multi-sentence prose)
-    var keptCut = [];
-    if (sents.length >= 3) {
-      var scoredCut = sents.map(function (s, idx) {
-        return { text: compressClause(s, true), idx: idx, score: scoreSentencePunch(s, idx, sents.length) + (rng() * 0.85) };
+    // 1. Razor Cut — strips throat-clearing, filler hedges, redundant modifiers (~20-30% bloat cut)
+    var razorParts = sents.map(function (s) {
+      var c = compressClause(s, true);
+      c = c.replace(/\b(?:actually|basically|essentially|literally|really|very|quite|simply|merely|just|clearly|obviously|naturally|honestly|deeply|truly|totally|completely|entirely|in fact|after all|of course)\s+/gi, '');
+      return ensurePeriod(capFirst(c));
+    });
+    if (razorParts.length >= 4 && countWords(razorParts.join(' ')) > baseWords * 0.82) {
+      var scoredR = razorParts.map(function (s, idx) {
+        return { text: s, idx: idx, score: scoreSentencePunch(s, idx, razorParts.length) + rng() * 0.45 };
       });
-      var targetCount = Math.max(2, Math.round(sents.length * (0.58 + rng() * 0.08)));
-      scoredCut.sort(function (a, b) { return b.score - a.score; });
-      var chosen = scoredCut.slice(0, targetCount);
-      chosen.sort(function (a, b) { return a.idx - b.idx; });
-      keptCut = chosen.map(function (c) { return c.text; });
-    } else {
-      keptCut = sents.map(function (s) { return compressClause(s, true); });
-      // Trim trailing soft clause on short prose so knife-cut actually cuts
-      if (countWords(keptCut.join(' ')) >= 16) {
-        keptCut = keptCut.map(function (c) {
-          var wordsArr = c.split(' ');
-          var commaIdx = c.indexOf(',');
-          if (commaIdx > 18 && commaIdx < c.length - 14 && wordsArr.length > 14) {
-            var left = stripEndPunct(c.slice(0, commaIdx));
-            if (countWords(left) >= 6) return ensurePeriod(left);
-          }
-          return c;
-        });
-      }
+      var keepN = Math.max(2, Math.round(razorParts.length * 0.74));
+      scoredR.sort(function (a, b) { return b.score - a.score; });
+      var chosenR = scoredR.slice(0, keepN).sort(function (a, b) { return a.idx - b.idx; });
+      razorParts = chosenR.map(function (c) { return c.text; });
     }
-    var knifeCut = scrubEmDash(keptCut.join(' '));
+    var razorCut = scrubEmDash(razorParts.join(' '));
 
-    // 3. Aphoristic Split (standalone cold beats; keep relative "which" clauses intact)
+    // 2. Cold Naturalist — converts preachy/imperative/self-help phrasing into detached observation
+    var natParts = sents.map(function (s) {
+      var t = compressClause(s, false);
+      t = t.replace(/\b(?:you must|you need to|you have to|you should|you ought to)\s+/gi, 'the mind tends to ')
+        .replace(/\b(?:remember to|allow yourself to|give yourself permission to|try to)\s+/gi, '')
+        .replace(/\b(?:unfortunately|sadly|tragically|happily|luckily|hopefully|surprisingly|sacred|noble|precious),?\s*/gi, '')
+        .replace(/\bwe all\b/gi, 'people')
+        .replace(/\byou feel\b/gi, 'the body registers')
+        .replace(/\bfeel like\b/gi, 'register as')
+        .replace(/\b(?:should|ought to)\s+/gi, '')
+        .replace(/\binner peace\b/gi, 'low noise');
+      return ensurePeriod(capFirst(t));
+    });
+    var naturalist = scrubEmDash(natParts.join(' '));
+
+    // 3. Aphoristic Punch — splits bloated >26-word clauses & participial tails into jagged high-burstiness beats
     var beats = [];
     for (var i = 0; i < sents.length; i++) {
       var cs = deSlopText(sents[i]);
+      // Break participial tails into separate crisp lines
+      cs = cs.replace(/,\s+(?:revealing|highlighting|turning|leaving|forcing|exposing|shaping|transforming|cementing|reinforcing|demonstrating|mirroring|eroding)\s+/gi, '. That ');
       var parts = cs.split(/\s*(?:;\s+|:\s+|,\s+(?:and|but|yet|so|because)\s+)\s*/i);
       for (var pi = 0; pi < parts.length; pi++) {
         var bp = stripEndPunct(parts[pi]).replace(/^(?:and|but|so|yet|because)\s+/i, '');
-        if (countWords(bp) >= 2) beats.push(ensurePeriod(capFirst(bp)));
+        var bWords = bp.split(/\s+/).filter(Boolean);
+        if (bWords.length > 26) {
+          var mid = Math.floor(bWords.length * 0.52);
+          beats.push(ensurePeriod(capFirst(bWords.slice(0, mid).join(' '))));
+          beats.push(ensurePeriod(capFirst(bWords.slice(mid).join(' '))));
+        } else if (bWords.length >= 2) {
+          beats.push(ensurePeriod(capFirst(bp)));
+        }
       }
     }
     if (sNum % 2 === 0 && beats.length >= 3) {
-      // Shift final beat to the opener on even seeds for rhythmic variety
       beats = [beats[beats.length - 1]].concat(beats.slice(0, beats.length - 1));
     }
-    if (beats.length > 1) {
-      beats = shuffle(beats.slice(0, 1), rng).concat(beats.slice(1));
-    }
-    var aphoristic = scrubEmDash(beats.join('\n'));
+    var aphoristic = scrubEmDash(beats.join(' '));
 
-    // 4. Inverted Punch (strongest claim first, setup second)
+    // 4. Structural Inversion — flips claim-first / conclusion-first so punchline hits at start
     var ranked = sents.map(function (s, idx) {
-      return { text: deSlopText(s), idx: idx, score: scoreSentencePunch(s, idx, sents.length) + (rng() * 0.9) };
+      return { text: deSlopText(s), idx: idx, score: scoreSentencePunch(s, idx, sents.length) + (rng() * 0.55) };
     });
     ranked.sort(function (a, b) { return b.score - a.score; });
     var lead = ranked[0];
-    var restRanked = ranked.slice(1);
+    if (lead.idx === 0 && sents.length >= 2) {
+      // Force actual inversion when the original opener was already highest scoring
+      lead = ranked[1];
+    }
+    var restRanked = ranked.filter(function (r) { return r.idx !== lead.idx; });
     if (sNum % 3 === 0 && restRanked.length > 1) {
       restRanked = shuffle(restRanked, rng);
     } else {
       restRanked.sort(function (a, b) { return a.idx - b.idx; });
     }
-    var invertLeadOpeners = ['', 'Start there. ', 'Read that part first. ', 'Bottom line: '];
-    var opener = sNum === 1 ? '' : invertLeadOpeners[(Math.abs(Math.floor(sNum)) - 1) % invertLeadOpeners.length];
-    if (sNum > 1 && !opener) opener = invertLeadOpeners[1];
     var inverted = scrubEmDash(
-      (opener ? opener + (opener.slice(-2) === ': ' ? lowerFirst(lead.text) : lead.text) : lead.text) +
-      (restRanked.length ? ' ' + restRanked.map(function (r) { return r.text; }).join(' ') : '')
+      lead.text + (restRanked.length ? ' ' + restRanked.map(function (r) { return r.text; }).join(' ') : '')
     );
 
-    // 5. Cold Naturalist (strips moralizing/softening into stark descriptive accounting)
-    var natOpeners = ['Look at the mechanics.', 'Strip the story away.', 'Observed cold:', 'Take it literally.'];
-    var natPrefix = sNum > 1 ? pick(natOpeners, rng) + ' ' : '';
-    var natParts = sents.map(function (s) {
-      var t = compressClause(s, false);
-      t = t.replace(/\b(?:ought to|need to|must)\b/gi, 'should');
-      t = t.replace(/\bshould\s+/gi, '');
-      t = t.replace(/\b(?:unfortunately|sadly|tragically|happily|luckily|hopefully|surprisingly|sacred|noble|precious),?\s*/gi, '');
-      t = t.replace(/\bwe all\b/gi, 'people');
-      t = t.replace(/\byou feel\b/gi, 'the body registers');
-      t = t.replace(/\bfeel like\b/gi, 'register as');
-      return ensurePeriod(capFirst(t));
-    });
-    var naturalist = scrubEmDash(natPrefix + natParts.join(' '));
-
-    // 6. Socratic Interrogation (core claims recast as sharp diagnostic questions)
-    var qPool = sents.slice();
-    if (sNum % 2 === 0 && qPool.length > 2) qPool.reverse();
-    var questions = [];
-    for (var qi = 0; qi < qPool.length; qi++) {
-      var q = toSocraticSentence(qPool[qi], rng, qi);
-      if (q) questions.push(q);
-    }
-    if (questions.length > 4) {
-      questions = questions.slice(0, 4);
-    }
-    var socratic = scrubEmDash(questions.join(' '));
+    // 5. De-LLM Surgical — targets the exact axes flagged by Slop Radar on THIS paragraph
+    var surgical = applyDeLlmSurgical(rawText, baseAnalysis);
 
     var specs = [
-      { id: 'deslop', title: 'De-Slopped Razor', tag: 'FORENSIC CLEAN', desc: 'Strips AI transitions, hedges, em-dashes, and filler nouns.', text: deslopped },
-      { id: 'knifecut', title: 'Compressed Knife-Cut', tag: '−30–45% TRIM', desc: 'Drops secondary padding and leaves only load-bearing claims.', text: knifeCut },
-      { id: 'aphoristic', title: 'Aphoristic Split', tag: 'STANDALONE BEATS', desc: 'Breaks compound prose into cold, clipped beats.', text: aphoristic },
-      { id: 'inverted', title: 'Inverted Punch', tag: 'CLAIM FIRST', desc: 'Flips sequence so the hardest conclusion strikes first.', text: inverted },
-      { id: 'naturalist', title: 'Cold Naturalist', tag: 'STARK REGISTER', desc: 'Removes moralizing and softens into plain observation.', text: naturalist },
-      { id: 'socratic', title: 'Socratic Interrogation', tag: 'DIAGNOSTIC Q', desc: 'Recasts core assertions as sharp prosecuting questions.', text: socratic }
+      { id: 'razor', title: 'Razor Cut', tag: '−20–30% BLOAT', desc: 'Strips throat-clearing, filler hedges, and redundant modifiers.', text: razorCut },
+      { id: 'naturalist', title: 'Cold Naturalist', tag: 'DETACHED OBSERVER', desc: 'Converts preachy/imperative phrasing into cold observational mechanism.', text: naturalist },
+      { id: 'aphoristic', title: 'Aphoristic Punch', tag: 'HIGH BURSTINESS', desc: 'Splits >26w clauses and participial tails into jagged beats.', text: aphoristic },
+      { id: 'inverted', title: 'Structural Inversion', tag: 'PUNCHLINE FIRST', desc: 'Flips conclusion to the front so the hardest claim strikes first.', text: inverted },
+      { id: 'surgical', title: 'De-LLM Surgical', tag: 'RADAR TARGETED', desc: surgical.targeted.length ? ('Kills flagged: ' + surgical.targeted.join(', ')) : 'Precision clean across all 16 radar axes.', text: surgical.text, targetedAxes: surgical.targeted }
     ];
 
     var out = [];
@@ -2129,6 +2595,7 @@
       var sp = specs[k];
       var outText = String(sp.text || '').trim();
       var after = analyzeSlop(outText);
+      var afterVoice = scoreVoiceMatch(outText, centroid).score;
       var wCount = countWords(outText);
       var delta = wCount - baseWords;
       var deltaPct = baseWords > 0 ? Math.round((delta / baseWords) * 100) : 0;
@@ -2138,6 +2605,9 @@
         tag: sp.tag,
         desc: sp.desc,
         text: outText,
+        original: rawText,
+        targetedAxes: sp.targetedAxes || [],
+        diff: buildWordDiff(rawText, outText),
         words: wCount,
         baseWords: baseWords,
         wordDelta: delta,
@@ -2145,6 +2615,9 @@
         slopBefore: baseAnalysis.score,
         slopAfter: after.score,
         slopDelta: after.score - baseAnalysis.score,
+        voiceBefore: baseVoice,
+        voiceAfter: afterVoice,
+        voiceDelta: afterVoice - baseVoice,
         verdictAfter: after.verdict
       });
     }
@@ -2334,6 +2807,27 @@
       }
     } catch (e) { /* fall back */ }
     done(legacyCopy(text));
+  }
+
+  function speakText(text) {
+    var clean = normalizeSpace(text);
+    if (!clean) { showToast('Nothing to read aloud.', true); return false; }
+    try {
+      var synth = global.speechSynthesis;
+      if (!synth || typeof global.SpeechSynthesisUtterance !== 'function') {
+        showToast('Speech synthesis unavailable in this browser.', true);
+        return false;
+      }
+      synth.cancel();
+      var utt = new global.SpeechSynthesisUtterance(clean);
+      utt.rate = 1.02;
+      synth.speak(utt);
+      showToast('Reading draft aloud\u2026');
+      return true;
+    } catch (e) {
+      showToast('Playback unavailable.', true);
+      return false;
+    }
   }
 
   function showToast(msg, isError) {
@@ -2911,7 +3405,57 @@
       '  transition: opacity 160ms ease, transform 160ms ease;',
       '}',
       '.wml-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }',
-      '.wml-toast.is-error { border-color: var(--accent-rose, #e07a5f); }'
+      '.wml-toast.is-error { border-color: var(--accent-rose, #e07a5f); }',
+      '',
+      '/* Tier-1 Specialist #2 upgrades: Voice Boost button, evidence snippets & word diff */',
+      '#work-mode .wml-cta-row { grid-template-columns: 1fr 1fr; }',
+      '#work-mode .wml-cta-voice, #work-mode .wm-voice-boost-btn {',
+      '  border: 1px solid color-mix(in srgb, var(--accent-mint, #52c79a) 58%, transparent);',
+      '  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-mint, #52c79a) 28%, transparent), color-mix(in srgb, var(--accent-mint, #52c79a) 12%, transparent));',
+      '  color: var(--ink-primary, #f5f1e8);',
+      '}',
+      '#work-mode .wm-voice-boost-btn:hover { background: var(--accent-mint, #52c79a); color: #09090b; }',
+      '#work-mode .wml-cta-row-sub { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 5px; }',
+      '#work-mode .wml-cta-voice.wml-cta { width: 100%; }',
+      '#work-mode .wml-evidence-box {',
+      '  display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; border-radius: 8px;',
+      '  border: 1px solid var(--border-subtle, rgba(212,175,106,0.14));',
+      '  background: color-mix(in srgb, var(--bg-input, rgba(12,12,15,0.68)) 88%, transparent);',
+      '}',
+      '#work-mode .wml-evidence-row {',
+      '  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);',
+      '  font-size: 9px; line-height: 1.4; color: var(--ink-secondary, #c4bdb4);',
+      '}',
+      '#work-mode .wml-evidence-row strong { color: var(--accent-gold, #d4af6a); font-weight: 700; }',
+      '#work-mode .wml-diff {',
+      '  padding: 9px 11px; border-radius: 9px;',
+      '  border: 1px solid var(--border-subtle, rgba(212,175,106,0.16));',
+      '  background: var(--bg-input, rgba(12,12,15,0.72));',
+      '  font-family: var(--font-serif, "Newsreader", Georgia, serif);',
+      '  font-size: 13.5px; line-height: 1.58; color: var(--ink-prose, #e9e3d5);',
+      '}',
+      '#work-mode .wml-diff-del { color: #f87171; background: rgba(239,68,68,0.16); text-decoration: line-through; border-radius: 3px; padding: 0 2px; }',
+      '#work-mode .wml-diff-ins { color: #4ade80; background: rgba(34,197,94,0.16); text-decoration: none; border-radius: 3px; padding: 0 2px; font-weight: 600; }',
+      '#work-mode .wml-voice-card {',
+      '  display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 14px;',
+      '  border: 1px solid color-mix(in srgb, var(--accent-mint, #52c79a) 45%, transparent);',
+      '  border-left: 4px solid var(--accent-mint, #52c79a);',
+      '  background: var(--bg-card, rgba(20,20,25,0.88));',
+      '}',
+      '#work-mode .wml-dna-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 7px; }',
+      '#work-mode .wml-dna-cell {',
+      '  padding: 7px 9px; border-radius: 8px;',
+      '  border: 1px solid var(--border-subtle, rgba(212,175,106,0.16));',
+      '  background: color-mix(in srgb, var(--bg-input, rgba(12,12,15,0.72)) 90%, transparent);',
+      '  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);',
+      '}',
+      '#work-mode .wml-dna-lbl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted, #a69f96); }',
+      '#work-mode .wml-dna-val { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--ink-primary, #f5f1e8); font-variant-numeric: tabular-nums; }',
+      '#work-mode .wml-mode-tab[data-mode="voice"].is-active { background: color-mix(in srgb, var(--accent-mint, #52c79a) 22%, transparent); color: var(--accent-mint, #52c79a); }',
+      '#work-mode .wml-act-btn.is-voice { border-color: color-mix(in srgb, var(--accent-mint, #52c79a) 55%, transparent); background: color-mix(in srgb, var(--accent-mint, #52c79a) 18%, transparent); color: var(--accent-mint, #52c79a); }',
+      'html[data-theme="parchment"] #work-mode .wml-cta-voice, html[data-theme="parchment"] #work-mode .wm-voice-boost-btn { color: #1a1612; }',
+      'html[data-theme="parchment"] #work-mode .wml-diff-del { color: #991b1b; }',
+      'html[data-theme="parchment"] #work-mode .wml-diff-ins { color: #166534; }'
     ].join('\n');
     var style = doc.createElement('style');
     style.id = STYLE_ID;
@@ -2993,7 +3537,7 @@
         var tipTop = (analysis.topTriggers && analysis.topTriggers.length)
           ? ' \u2014 ' + analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(', ')
           : '';
-        badge.title = 'AI Slop Radar v2: ' + analysis.score + '% (' + v.label + ')' + tipTop + ' — click to inspect';
+        badge.title = 'AI Slop Radar v2.1: ' + analysis.score + '% (' + v.label + ')' + tipTop + ' — click to inspect';
         badge.textContent = analysis.score + '%';
         var acts = meta.querySelector('.wm-para-actions');
         if (acts) meta.insertBefore(badge, acts);
@@ -3007,8 +3551,16 @@
         vBtn.className = 'wml-para-btn is-variety';
         vBtn.setAttribute('data-wml-open', 'variety');
         vBtn.setAttribute('data-wml-pid', pid);
-        vBtn.title = 'Create 6 distinct offline varieties of this paragraph (preview only)';
-        vBtn.textContent = '\u26A1 New Variety';
+        vBtn.title = 'Create 5 distinct offline variations with diff & De-LLM Surgical (preview only)';
+        vBtn.textContent = '\u2728 Create Variation';
+
+        var vbBtn = doc.createElement('button');
+        vbBtn.type = 'button';
+        vbBtn.className = 'wml-para-btn wm-voice-boost-btn';
+        vbBtn.setAttribute('data-wml-open', 'voice');
+        vbBtn.setAttribute('data-wml-pid', pid);
+        vbBtn.title = 'Inject Prabhat\u2019s authentic AN\u2013CH04 Voice-DNA into this paragraph (preview only)';
+        vbBtn.textContent = '\uD83E\uDDEC Increase My Voice in This Para';
 
         var sBtn = doc.createElement('button');
         sBtn.type = 'button';
@@ -3019,6 +3571,7 @@
         sBtn.textContent = '\uD83D\uDD25 Raw Stream';
 
         actionBar.appendChild(vBtn);
+        actionBar.appendChild(vbBtn);
         actionBar.appendChild(sBtn);
       }
     }
@@ -3172,11 +3725,25 @@
 
     card.classList.toggle('is-collapsed', !!state.radarCollapsed);
 
+    var evidenceHtml = '';
+    if (topTriggers.length) {
+      var evRows = [];
+      for (var evi = 0; evi < Math.min(4, topTriggers.length); evi++) {
+        var etr = topTriggers[evi];
+        if (etr.evidence && etr.evidence.length) {
+          evRows.push('<div class="wml-evidence-row"><strong>' + esc(etr.label) + ' (+' + etr.pts + '%):</strong> ' + esc(etr.evidence.slice(0, 2).join(' \u00b7 ')) + '</div>');
+        }
+      }
+      if (evRows.length) evidenceHtml = '<div class="wml-evidence-box" aria-label="Matched evidence snippets">' + evRows.join('') + '</div>';
+    }
+
+    var voiceScoreNow = scoreVoiceMatch(a.text || state.activeText).score;
+
     card.innerHTML =
       '<div class="wml-card-head">' +
         '<button type="button" class="wml-card-title wml-head-toggle" data-wml-toggle="collapse" aria-expanded="' + (!state.radarCollapsed) + '" aria-controls="wml-radar-collapsible" title="' + (state.radarCollapsed ? 'Expand AI Slop Radar' : 'Collapse AI Slop Radar') + '">' +
           '<span class="wml-caret" aria-hidden="true">\u25be</span>' +
-          '<span>AI Slop Radar<span class="wml-radar-ver">v2 \u00b7 16-AXIS</span></span>' +
+          '<span>AI Slop Radar<span class="wml-radar-ver">v2.1 \u00b7 16-AXIS</span></span>' +
         '</button>' +
         '<span class="wml-head-right">' +
           '<span class="wml-collapsed-score" style="color:' + strokeColor + '">' + a.score + '%</span>' +
@@ -3197,14 +3764,18 @@
               '</div>' +
             '</div>' +
             '<div class="wml-hero-meta">' +
-              '<div class="wml-hero-stats">' + pidLabel + ' \u00b7 ' + a.words + 'w \u00b7 ' + a.sentences + ' sent' + lockTag + '</div>' +
+              '<div class="wml-hero-stats">' + pidLabel + ' \u00b7 ' + a.words + 'w \u00b7 ' + a.sentences + ' sent \u00b7 DNA ' + voiceScoreNow + '%' + lockTag + '</div>' +
               '<div class="wml-cta-row">' +
-                '<button type="button" class="wml-cta wml-cta-variety" data-wml-open="variety" title="Open 6 distinct offline variations (preview only)">\u26A1 New Variety</button>' +
+                '<button type="button" class="wml-cta wml-cta-variety" data-wml-open="variety" title="Create 5 distinct offline variations with diff (preview only)">\u2728 Create Variation</button>' +
                 '<button type="button" class="wml-cta wml-cta-stream" data-wml-open="stream" title="Open uncensored stream of consciousness draft (preview only)">\uD83D\uDD25 Raw Stream</button>' +
+              '</div>' +
+              '<div class="wml-cta-row-sub">' +
+                '<button type="button" class="wml-cta wml-cta-voice wm-voice-boost-btn" data-wml-open="voice" title="Inject Prabhat\u2019s authentic AN\u2013CH04 Voice-DNA into this paragraph">\uD83E\uDDEC Increase My Voice in This Para</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
           triggersHtml +
+          evidenceHtml +
           '<div class="wml-bars-head">' +
             '<button type="button" class="wml-sec-toggle" data-wml-toggle="bars" style="width:auto;gap:6px;">' +
               '<span>' + activeList.length + '/16 Axes Active' + (state.activeCatFilter ? ' \u00b7 ' + esc(state.activeCatFilter) : '') + '</span>' +
@@ -3249,7 +3820,16 @@
       if (t.closest('[data-wml-close]')) { close(); return; }
       var tab = t.closest('[data-wml-mode]');
       if (tab) {
-        state.drawerMode = tab.getAttribute('data-wml-mode') === 'stream' ? 'stream' : 'variety';
+        var nextMode = tab.getAttribute('data-wml-mode');
+        state.drawerMode = (nextMode === 'stream' || nextMode === 'voice') ? nextMode : 'variety';
+        if (state.drawerMode === 'voice' && !state.lastVoiceBoost) {
+          state.lastVoiceBoost = boostVoice(state.activeText);
+        }
+        renderDrawer();
+        return;
+      }
+      if (t.closest('[data-wml-toggle-diff]')) {
+        state.showDiff = !state.showDiff;
         renderDrawer();
         return;
       }
@@ -3265,6 +3845,8 @@
         if (state.drawerMode === 'stream') {
           state.streamSeed += 1;
           state.lastStream = generateRawStream(state.activeText, state.streamLevel, state.streamSeed);
+        } else if (state.drawerMode === 'voice') {
+          state.lastVoiceBoost = boostVoice(state.activeText);
         } else {
           state.varietySeed += 1;
           state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
@@ -3280,8 +3862,14 @@
           lines.push('## ' + v.title + ' (Slop ' + v.slopBefore + '% -> ' + v.slopAfter + '%, ' + v.words + 'w)\n' + v.text);
         }
         copyText(lines.join('\n\n'), function (ok) {
-          showToast(ok ? 'Copied all 6 varieties to clipboard' : 'Clipboard copy blocked', !ok);
+          showToast(ok ? 'Copied all 5 variations to clipboard' : 'Clipboard copy blocked', !ok);
         });
+        return;
+      }
+      var hearVar = t.closest('[data-wml-hear-idx]');
+      if (hearVar) {
+        var hItem = state.lastVarieties[Number(hearVar.getAttribute('data-wml-hear-idx'))];
+        if (hItem) speakText(hItem.text);
         return;
       }
       var copyVar = t.closest('[data-wml-copy-idx]');
@@ -3306,7 +3894,29 @@
         if (!qItem) return;
         var sel = wrap.querySelector('#wml-action-select');
         var act = sel ? sel.value : state.selectedAction;
-        queueDraftCommand('Variety: ' + qItem.title, qItem.text, act);
+        queueDraftCommand('Variation: ' + qItem.title, qItem.text, act);
+        return;
+      }
+      if (t.closest('[data-wml-hear-voice]')) {
+        if (state.lastVoiceBoost) speakText(state.lastVoiceBoost.text);
+        return;
+      }
+      if (t.closest('[data-wml-copy-voice]')) {
+        if (!state.lastVoiceBoost) return;
+        copyText(state.lastVoiceBoost.text, function (ok) {
+          showToast(ok ? 'Voice-boosted draft copied to clipboard' : 'Clipboard copy blocked', !ok);
+        });
+        return;
+      }
+      if (t.closest('[data-wml-queue-voice]')) {
+        if (!state.lastVoiceBoost) return;
+        var selV = wrap.querySelector('#wml-action-select');
+        var actV = selV ? selV.value : state.selectedAction;
+        queueDraftCommand('My Voice Boost (' + state.lastVoiceBoost.voiceBefore + '%\u2192' + state.lastVoiceBoost.voiceAfter + '%)', state.lastVoiceBoost.text, actV);
+        return;
+      }
+      if (t.closest('[data-wml-hear-stream]')) {
+        if (state.lastStream) speakText(state.lastStream.text);
         return;
       }
       if (t.closest('[data-wml-copy-stream]')) {
@@ -3375,7 +3985,8 @@
       }
       toolbarHtml =
         '<button type="button" class="wml-tb-btn" data-wml-regen="1">\u21BB Regenerate (Seed #' + state.varietySeed + ')</button>' +
-        '<button type="button" class="wml-tb-btn" data-wml-copy-all="1">Copy All 6</button>' +
+        '<button type="button" class="wml-tb-btn" data-wml-toggle-diff="1">' + (state.showDiff ? 'Hide Diff' : 'Show Red/Green Diff') + '</button>' +
+        '<button type="button" class="wml-tb-btn" data-wml-copy-all="1">Copy All 5</button>' +
         '<span class="wml-tb-label" style="margin-left:auto;">Queue as</span>' +
         '<select id="wml-action-select" class="wml-tb-select" aria-label="Command action for queuing">' + actionOpts + '</select>';
 
@@ -3384,6 +3995,7 @@
         var v = state.lastVarieties[i];
         var dropCls = v.slopAfter <= v.slopBefore ? 'is-drop' : 'is-warn';
         var slopDeltaTxt = v.slopDelta < 0 ? ('\u2212' + Math.abs(v.slopDelta) + ' pts') : (v.slopDelta > 0 ? ('+' + v.slopDelta + ' pts') : 'same');
+        var vDiffHtml = state.showDiff && v.diff && v.diff.length ? ('<div class="wml-diff" aria-label="Word-level diff">' + renderDiffHtml(v.diff) + '</div>') : '';
         bodyHtml +=
           '<article class="wml-vcard">' +
             '<div class="wml-vcard-head">' +
@@ -3394,15 +4006,60 @@
             '<div class="wml-vcard-metrics">' +
               '<span class="wml-metric-pill ' + dropCls + '">Slop ' + v.slopBefore + '% \u2192 ' + v.slopAfter + '% (' + slopDeltaTxt + ')</span>' +
               '<span class="wml-metric-pill">' + v.words + 'w · ' + esc(formatWordDelta(v.wordDelta, v.wordDeltaPct)) + '</span>' +
+              '<span class="wml-metric-pill">DNA ' + v.voiceBefore + '% \u2192 ' + v.voiceAfter + '%</span>' +
             '</div>' +
+            vDiffHtml +
             '<p class="wml-vcard-prose">' + esc(v.text) + '</p>' +
             '<div class="wml-vcard-actions">' +
               '<button type="button" class="wml-act-btn" data-wml-copy-idx="' + i + '">Copy</button>' +
-              '<button type="button" class="wml-act-btn is-primary" data-wml-queue-idx="' + i + '">Queue as Command</button>' +
+              '<button type="button" class="wml-act-btn" data-wml-hear-idx="' + i + '" title="Read aloud">\uD83D\uDD0A Hear</button>' +
+              '<button type="button" class="wml-act-btn is-primary" data-wml-queue-idx="' + i + '">Queue Command</button>' +
             '</div>' +
           '</article>';
       }
       bodyHtml += '</div>';
+    } else if (state.drawerMode === 'voice') {
+      if (!state.lastVoiceBoost) {
+        state.lastVoiceBoost = boostVoice(state.activeText);
+      }
+      var vb = state.lastVoiceBoost;
+      var vbCls = vb.voiceAfter >= vb.voiceBefore ? 'is-drop' : 'is-warn';
+      var vbDeltaTxt = vb.voiceDelta > 0 ? ('+' + vb.voiceDelta + ' pts') : (vb.voiceDelta < 0 ? ('\u2212' + Math.abs(vb.voiceDelta) + ' pts') : 'same');
+      var vbSlopCls = vb.slopAfter <= vb.slopBefore ? 'is-drop' : 'is-warn';
+      var bf = vb.beforeFeatures;
+      var af = vb.afterFeatures;
+      var ct = vb.centroid;
+      toolbarHtml =
+        '<button type="button" class="wml-tb-btn" data-wml-toggle-diff="1">' + (state.showDiff ? 'Hide Diff' : 'Show Red/Green Diff') + '</button>' +
+        '<span class="wml-tb-label">Centroid: ' + (ct.paraCount ? (ct.paraCount + ' AN\u2013CH04 paras') : 'calibrated fallback') + '</span>' +
+        '<span class="wml-tb-label" style="margin-left:auto;">Queue as</span>' +
+        '<select id="wml-action-select" class="wml-tb-select" aria-label="Command action for queuing">' + actionOpts + '</select>';
+
+      var vbDiffHtml = state.showDiff && vb.diff && vb.diff.length ? ('<div class="wml-diff" aria-label="Voice-DNA word diff">' + renderDiffHtml(vb.diff) + '</div>') : '';
+      bodyHtml =
+        '<article class="wml-voice-card">' +
+          '<div class="wml-stream-badges">' +
+            '<span class="wml-metric-pill ' + vbCls + '">Voice-DNA ' + vb.voiceBefore + '% \u2192 ' + vb.voiceAfter + '% (' + vbDeltaTxt + ')</span>' +
+            '<span class="wml-metric-pill ' + vbSlopCls + '">Slop ' + vb.slopBefore + '% \u2192 ' + vb.slopAfter + '%</span>' +
+            '<span class="wml-metric-pill">' + vb.words + 'w · ' + esc(formatWordDelta(vb.wordDelta, vb.wordDeltaPct)) + '</span>' +
+          '</div>' +
+          '<div class="wml-dna-grid">' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">Sent Len (target ' + ct.meanSentLen + 'w)</div><div class="wml-dna-val">' + bf.meanSentLen + 'w \u2192 ' + af.meanSentLen + 'w</div></div>' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">Burstiness CV (' + ct.burstinessCV + ')</div><div class="wml-dna-val">' + bf.cv + ' \u2192 ' + af.cv + '</div></div>' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">Contractions (' + ct.contractionRate + '%)</div><div class="wml-dna-val">' + bf.contractionRate + '% \u2192 ' + af.contractionRate + '%</div></div>' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">1st/2nd Person (' + ct.directnessRate + '%)</div><div class="wml-dna-val">' + bf.directnessRate + '% \u2192 ' + af.directnessRate + '%</div></div>' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">Nominalization (' + ct.nomRate + '%)</div><div class="wml-dna-val">' + bf.nomRate + '% \u2192 ' + af.nomRate + '%</div></div>' +
+            '<div class="wml-dna-cell"><div class="wml-dna-lbl">Em-Dashes (target 0)</div><div class="wml-dna-val">' + bf.emDashCount + ' \u2192 ' + af.emDashCount + '</div></div>' +
+          '</div>' +
+          '<p class="wml-vcard-desc">Applied: ' + esc(vb.transforms.join(' · ')) + '</p>' +
+          vbDiffHtml +
+          '<p class="wml-stream-prose">' + esc(vb.text) + '</p>' +
+          '<div class="wml-vcard-actions">' +
+            '<button type="button" class="wml-act-btn" data-wml-copy-voice="1">Copy</button>' +
+            '<button type="button" class="wml-act-btn" data-wml-hear-voice="1">\uD83D\uDD0A Hear</button>' +
+            '<button type="button" class="wml-act-btn is-voice" data-wml-queue-voice="1">Queue to Sheet</button>' +
+          '</div>' +
+        '</article>';
     } else {
       if (!state.lastStream) {
         state.lastStream = generateRawStream(state.activeText, state.streamLevel, state.streamSeed);
@@ -3430,7 +4087,8 @@
           '<p class="wml-stream-prose">' + esc(st.text) + '</p>' +
           '<div class="wml-vcard-actions">' +
             '<button type="button" class="wml-act-btn" data-wml-copy-stream="1">Copy Raw Stream</button>' +
-            '<button type="button" class="wml-act-btn is-fire" data-wml-queue-stream="1">Queue as Command</button>' +
+            '<button type="button" class="wml-act-btn" data-wml-hear-stream="1">\uD83D\uDD0A Hear</button>' +
+            '<button type="button" class="wml-act-btn is-fire" data-wml-queue-stream="1">Queue Command</button>' +
           '</div>' +
         '</article>';
     }
@@ -3439,7 +4097,8 @@
       '<div class="wml-drawer">' +
         '<header class="wml-drawer-head">' +
           '<div class="wml-mode-tabs" role="tablist">' +
-            '<button type="button" class="wml-mode-tab' + (state.drawerMode === 'variety' ? ' is-active' : '') + '" data-wml-mode="variety">\u26A1 Variety Forge (6)</button>' +
+            '<button type="button" class="wml-mode-tab' + (state.drawerMode === 'variety' ? ' is-active' : '') + '" data-wml-mode="variety">\u2728 Create Variation (5)</button>' +
+            '<button type="button" class="wml-mode-tab' + (state.drawerMode === 'voice' ? ' is-active' : '') + '" data-wml-mode="voice">\uD83E\uDDEC My Voice Boost</button>' +
             '<button type="button" class="wml-mode-tab' + (state.drawerMode === 'stream' ? ' is-active' : '') + '" data-wml-mode="stream">\uD83D\uDD25 Raw Stream</button>' +
           '</div>' +
           '<span class="wml-safety-pill">PREVIEW ONLY \u00B7 ACTUAL MANUSCRIPT UNTOUCHED</span>' +
@@ -3482,9 +4141,11 @@
       state.activeCatFilter = '';
       state.lastAnalysis = live.para ? cachedSlopForPara(live.para) : analyzeSlop(live.text);
       state.lastVarieties = [];
+      state.lastVoiceBoost = null;
       state.lastStream = null;
       if (state.drawerOpen) {
         state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
+        state.lastVoiceBoost = boostVoice(state.activeText);
         state.lastStream = generateRawStream(state.activeText, state.streamLevel, state.streamSeed);
         renderDrawer();
       }
@@ -3602,9 +4263,10 @@
         state.lastAnalysis = live.para ? cachedSlopForPara(live.para) : analyzeSlop(live.text);
       }
     }
-    state.drawerMode = mode === 'stream' ? 'stream' : 'variety';
+    state.drawerMode = (mode === 'stream' || mode === 'voice') ? mode : 'variety';
     state.drawerOpen = true;
     state.lastVarieties = generateVarieties(state.activeText, state.varietySeed);
+    state.lastVoiceBoost = boostVoice(state.activeText);
     state.lastStream = generateRawStream(state.activeText, state.streamLevel, state.streamSeed);
     renderDrawer();
     renderRailCard();
@@ -3653,7 +4315,12 @@
     generateVarieties: generateVarieties,
     generateRawStream: generateRawStream,
     getSlopScore: getSlopScore,
-    version: '2.0',
+    computeVoiceCentroid: computeVoiceCentroid,
+    scoreVoiceMatch: scoreVoiceMatch,
+    boostVoice: boostVoice,
+    buildWordDiff: buildWordDiff,
+    speakText: speakText,
+    version: '2.1',
     lexiconSize: ALL_LEXICON_COUNT
   };
 })(typeof window !== 'undefined' ? window : globalThis);

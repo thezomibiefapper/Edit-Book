@@ -22,20 +22,21 @@
   root.__ATELIER_SURGERY_INIT__ = true;
 
   const VOICE_LOCKED_SECTIONS = new Set(['AN', 'INTRO', 'CH01', 'CH02', 'CH03', 'CH04', 'CH05']);
+  const VOICE_CENTROID_SECTIONS = new Set(['AN', 'INTRO', 'CH01', 'CH02', 'CH03', 'CH04']);
 
-  // --- Forensic Pattern Banks ---
+  // --- Forensic Pattern Banks (Calibrated for Philosophical Prose) ---
   const PAT_NOT_X_BUT_Y = [
-    /\b(?:is|are|was|were|it’s|it's|that’s|that's|doesn’t|doesn't|don’t|don't|didn’t|didn't)\s+not\s+(?:just|merely|simply|only)?\s*[^.,;?!]{2,48}?(?:,|;|\u2014|--)\s*(?:but|it\s+is|it’s|it's|rather)\b/gi,
-    /\bnot\s+(?:just|merely|simply|only)\s+[^.,;?!]{2,42}?(?:,|;|\u2014|--|\.)\s*(?:but|it\s+is|it’s|it's|they\s+are)\b/gi,
+    /\b(?:is|are|was|were|it’s|it's|that’s|that's|isn’t|isn't|aren’t|aren't|doesn’t|doesn't|don’t|don't|didn’t|didn't)\s+not\s+(?:just|merely|simply|only)\s+[^.,;?!]{2,48}?(?:,|;|\u2014|--)\s*(?:but(?:\s+also|\s+rather)?|it\s+is|it’s|it's|they\s+are|rather)\b/gi,
+    /\bnot\s+(?:just|merely|simply|only)\s+[^.,;?!]{2,40}?(?:,|;|\u2014|--|\.)\s*(?:it\s+is|it’s|it's|they\s+are|but\s+(?:also|rather))\b/gi,
     /\bless\s+about\s+[^.,;?!]{2,35}?\s+and\s+more\s+about\b/gi,
-    /\bmore\s+than\s+(?:just\s+)?[^.,;?!]{2,30}?,\s+it\s+(?:is|becomes|reveals)\b/gi,
-    /\bnever\s+about\s+[^.,;?!]{2,30}?(?:,|;|\u2014|--)\s*(?:always|only)\s+about\b/gi
+    /\bmore\s+than\s+(?:just|merely)\s+[^.,;?!]{2,32}?,\s+it\s+(?:is|becomes|reveals|exposes)\b/gi,
+    /\bnever\s+about\s+[^.,;?!]{2,30}?(?:,|;|\u2014|--)\s*(?:it\s+is\s+|it’s\s+|it's\s+)?(?:always|only)\s+about\b/gi
   ];
 
   const PAT_TRICOLON = [
-    /\b[A-Za-z][a-z’'-]{2,18},\s+[a-z][a-z’'-]{2,18},\s+and\s+[a-z][a-z’'-]{2,18}\b/g,
-    /\b[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive),\s+[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive),\s+and\s+[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive)\b/gi,
-    /\b(?:quiet|silent|cold|subtle|deep|fragile|relentless|invisible|brutal|sharp)\s+(?:yet|and)\s+(?:relentless|profound|unforgiving|inevitable|persistent|quiet|deep|sharp|brutal|terrifying)\b/gi
+    /\b[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive|ly),\s+[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive|ly),\s+and\s+[a-z]+(?:ing|tion|ment|ness|ity|al|ic|ous|ive|ly)\b/gi,
+    /\b(?:quiet|silent|cold|subtle|deep|fragile|relentless|invisible|brutal|sharp|soft|hollow)\s+(?:yet|and)\s+(?:relentless|profound|unforgiving|inevitable|persistent|quiet|deep|sharp|brutal|terrifying|inescapable)\b/gi,
+    /\bthe\s+[a-z]{3,14},\s+the\s+[a-z]{3,14},\s+and\s+the\s+[a-z]{3,14}\b/gi
   ];
 
   const PAT_LLM_CLOSURES = [
@@ -63,6 +64,8 @@
 
   const NOMINALIZATION_RE = /\b[a-z]{5,}(?:tion|sion|ment|ness|ity|ance|ence|ism|ization|isation)\b/gi;
   const COPULA_RE = /\b(?:is|are|was|were|be|been|being|becomes?|became|remains?|remained|seems?|seemed)\b/gi;
+  const CONTRACTION_RE = /\b(?:don|doesn|didn|won|can|couldn|wouldn|shouldn|isn|aren|wasn|weren|haven|hasn|hadn|it|that|there|what|who|you|we|they|let|I)(?:'|’)t\b|\b(?:it|that|there|what|who|he|she|let)(?:'|’)s\b|\b(?:you|we|they)(?:'|’)re\b|\b(?:I|you|we|they)(?:'|’)ve\b|\bI(?:'|’)m\b/gi;
+  const FIRST_PERSON_RE = /\b(?:I|me|my|mine|we|us|our|ours)\b/gi;
 
   const state = {
     currentItem: null, // { kind: 'PARA'|'LINE', id, hash, p_id, l_id, section, text, locked, paraRef }
@@ -77,6 +80,7 @@
     paraRadarCache: null,
     lineRadarCache: null,
     chapterHeatmapCache: null,
+    voiceCentroidCache: null,
     observer: null
   };
 
@@ -156,11 +160,11 @@
       lexicon: 0     // AI transitions, buzzwords, self-help drift, markdown leaks
     };
 
-    if (words < 5) {
+    if ((!isLine && words < 14) || words < 5) {
       return { score: 0, grade: 'CLEAN', axes, flags, words, sentences: sents.length, metrics: {} };
     }
 
-    // 1. Axis: Antithesis ("Not X, but Y" / "Isn't just X — it's Y")
+    // 1. Axis: Antithesis ("Isn't just X, it's Y" / "Not merely X — it's Y")
     const antiHits = matchAllPatterns(raw, PAT_NOT_X_BUT_Y);
     if (antiHits.length) {
       axes.antithesis = Math.min(100, antiHits.length * 48);
@@ -177,7 +181,7 @@
       }
     }
     if (triHits.length || anaphoraHits) {
-      axes.tricolon = Math.min(100, triHits.length * 42 + anaphoraHits * 45);
+      axes.tricolon = Math.min(100, triHits.length * 36 + anaphoraHits * 45);
       if (triHits.length) flags.push({ axis: 'tricolon', label: 'Tricolon / Symmetry', count: triHits.length, examples: triHits.slice(0, 2), severity: 'med' });
       if (anaphoraHits) flags.push({ axis: 'tricolon', label: 'Triple Anaphora', count: anaphoraHits, examples: ['3× identical opener'], severity: 'high' });
     }
@@ -480,6 +484,269 @@
     return out.join(' ').replace(/\.\s*\./g, '.').replace(/\s{2,}/g, ' ').trim();
   }
 
+  // --- Voice-DNA Centroid & Boost Engine (AN, INTRO, CH01–CH04) ---
+  function extractVoiceFeatures(raw) {
+    const t = String(raw || '').trim();
+    const words = wordCount(t);
+    const sents = splitSentences(t);
+    const lens = sents.map(wordCount);
+    const mean = lens.length ? (lens.reduce((a, b) => a + b, 0) / lens.length) : words;
+    const variance = lens.length >= 2
+      ? lens.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / lens.length
+      : 0;
+    const sd = Math.sqrt(variance);
+    const burstinessCV = mean > 0 ? sd / mean : 0;
+    const shortSentRatio = lens.length ? (lens.filter(n => n <= 9).length / lens.length) : (words <= 9 ? 1 : 0);
+    const contrCount = (t.match(CONTRACTION_RE) || []).length;
+    const nomCount = (t.match(NOMINALIZATION_RE) || []).length;
+    const copCount = (t.match(COPULA_RE) || []).length;
+    const emCount = (t.match(/\u2014|--/g) || []).length;
+    const fpCount = (t.match(FIRST_PERSON_RE) || []).length;
+    let transCount = 0;
+    for (const pat of PAT_SLOP_LEXICON.slice(0, 2)) {
+      const m = t.match(pat.re);
+      if (m) transCount += m.length;
+    }
+    const per100 = words > 0 ? 100 / words : 0;
+    return {
+      words,
+      avgSentLen: mean,
+      burstinessCV,
+      shortSentRatio,
+      contractionRate: contrCount * per100,
+      nomRate: words > 0 ? nomCount / words : 0,
+      copRate: words > 0 ? copCount / words : 0,
+      emDashRate: emCount * per100,
+      transitionRate: transCount * per100,
+      firstPersonRate: fpCount * per100
+    };
+  }
+
+  function computeVoiceCentroid() {
+    if (state.voiceCentroidCache) return state.voiceCentroidCache;
+    const paras = (root.BOOK_GRAPH && root.BOOK_GRAPH.paragraphs) || [];
+    const primary = [];
+    const fallback = [];
+    for (const p of paras) {
+      if (!p || p.is_heading) continue;
+      const sec = String(p.section || '').toUpperCase().trim();
+      if (!VOICE_CENTROID_SECTIONS.has(sec)) continue;
+      const txt = getParaText(p);
+      if (wordCount(txt) < 14) continue;
+      fallback.push(txt);
+      if (p.voice_protected) primary.push(txt);
+    }
+    const corpus = primary.length >= 10 ? primary : fallback;
+    if (!corpus.length) {
+      // Sensible fallback priors tuned to Prabhat's raw, jagged naturalist prose
+      state.voiceCentroidCache = {
+        sampleCount: 0,
+        sections: Array.from(VOICE_CENTROID_SECTIONS),
+        avgSentLen: 14.5,
+        burstinessCV: 0.56,
+        shortSentRatio: 0.34,
+        contractionRate: 1.8,
+        nomRate: 0.055,
+        copRate: 0.058,
+        emDashRate: 0.0,
+        transitionRate: 0.0,
+        firstPersonRate: 1.6
+      };
+      return state.voiceCentroidCache;
+    }
+    const keys = [
+      'avgSentLen', 'burstinessCV', 'shortSentRatio',
+      'contractionRate', 'nomRate', 'copRate',
+      'emDashRate', 'transitionRate', 'firstPersonRate'
+    ];
+    const sums = {};
+    keys.forEach(k => { sums[k] = 0; });
+    for (const txt of corpus) {
+      const f = extractVoiceFeatures(txt);
+      keys.forEach(k => { sums[k] += f[k]; });
+    }
+    const centroid = {
+      sampleCount: corpus.length,
+      sections: Array.from(VOICE_CENTROID_SECTIONS)
+    };
+    keys.forEach(k => { centroid[k] = +(sums[k] / corpus.length).toFixed(4); });
+    state.voiceCentroidCache = centroid;
+    return centroid;
+  }
+
+  function scoreVoiceMatch(raw) {
+    const t = String(raw || '').trim();
+    if (!t || wordCount(t) < 5) return 0;
+    const c = computeVoiceCentroid();
+    const f = extractVoiceFeatures(t);
+
+    // Normalized distance against Voice-DNA centroid
+    const dLen = Math.min(1, Math.abs(f.avgSentLen - c.avgSentLen) / 14);
+    const dCV = Math.min(1, Math.abs(f.burstinessCV - Math.max(0.45, c.burstinessCV)) / 0.55);
+    const dShort = Math.min(1, Math.abs(f.shortSentRatio - Math.max(0.22, c.shortSentRatio)) / 0.45);
+    const dContr = Math.min(1, Math.max(0, c.contractionRate - f.contractionRate) / Math.max(2.0, c.contractionRate + 1.0));
+    const dNom = Math.min(1, Math.max(0, f.nomRate - c.nomRate) / 0.10);
+    const dCop = Math.min(1, Math.max(0, f.copRate - c.copRate) / 0.08);
+    const dFp = Math.min(1, Math.abs(f.firstPersonRate - c.firstPersonRate) / 6.0);
+
+    // Direct penalties for non-voice LLM markers (zero tolerance for em-dashes & AI transitions)
+    const emPen = Math.min(18, f.emDashRate * 4.5);
+    const transPen = Math.min(20, f.transitionRate * 5.0);
+    const weightedDist = (
+      dLen * 0.18 +
+      dCV * 0.20 +
+      dShort * 0.14 +
+      dContr * 0.14 +
+      dNom * 0.16 +
+      dCop * 0.10 +
+      dFp * 0.08
+    );
+
+    const rawScore = 100 - (weightedDist * 68) - emPen - transPen;
+    return Math.max(0, Math.min(100, Math.round(rawScore)));
+  }
+
+  function applyNaturalContractions(s) {
+    const rules = [
+      [/\bIt is not\b/g, "It\u2019s not"],
+      [/\bit is not\b/g, "it\u2019s not"],
+      [/\bThat is not\b/g, "That\u2019s not"],
+      [/\bthat is not\b/g, "that\u2019s not"],
+      [/\bdo not\b/g, "don\u2019t"],
+      [/\bDo not\b/g, "Don\u2019t"],
+      [/\bdoes not\b/g, "doesn\u2019t"],
+      [/\bDoes not\b/g, "Doesn\u2019t"],
+      [/\bdid not\b/g, "didn\u2019t"],
+      [/\bDid not\b/g, "Didn\u2019t"],
+      [/\bcannot\b/g, "can\u2019t"],
+      [/\bCannot\b/g, "Can\u2019t"],
+      [/\bwill not\b/g, "won\u2019t"],
+      [/\bWill not\b/g, "Won\u2019t"],
+      [/\bis not\b/g, "isn\u2019t"],
+      [/\bIs not\b/g, "Isn\u2019t"],
+      [/\bare not\b/g, "aren\u2019t"],
+      [/\bwas not\b/g, "wasn\u2019t"],
+      [/\bwere not\b/g, "weren\u2019t"],
+      [/\bcould not\b/g, "couldn\u2019t"],
+      [/\bwould not\b/g, "wouldn\u2019t"],
+      [/\bshould not\b/g, "shouldn\u2019t"],
+      [/\bhave not\b/g, "haven\u2019t"],
+      [/\bhas not\b/g, "hasn\u2019t"],
+      [/\bhad not\b/g, "hadn\u2019t"],
+      [/\bIt is\b/g, "It\u2019s"],
+      [/\bThat is\b/g, "That\u2019s"],
+      [/\bThere is\b/g, "There\u2019s"],
+      [/\bWhat is\b/g, "What\u2019s"],
+      [/\bwe are\b/g, "we\u2019re"],
+      [/\byou are\b/g, "you\u2019re"],
+      [/\bthey are\b/g, "they\u2019re"],
+      [/\bI am\b/g, "I\u2019m"]
+    ];
+    let out = s;
+    for (const [re, rep] of rules) out = out.replace(re, rep);
+    return out;
+  }
+
+  function applyDeNominalization(s) {
+    const rules = [
+      [/\bmake a decision(?: to)?\b/gi, 'decide to'],
+      [/\bmade a decision(?: to)?\b/gi, 'decided to'],
+      [/\btake into consideration\b/gi, 'consider'],
+      [/\bhas the realization\b/gi, 'realizes'],
+      [/\bthe realization that\b/gi, 'realizing that'],
+      [/\bthe observation of\b/gi, 'seeing'],
+      [/\bthe elimination of\b/gi, 'cutting'],
+      [/\bthe destruction of\b/gi, 'wrecking'],
+      [/\bthe acceptance of\b/gi, 'accepting'],
+      [/\bthe rejection of\b/gi, 'rejecting'],
+      [/\bthe creation of\b/gi, 'building'],
+      [/\bthe maintenance of\b/gi, 'keeping'],
+      [/\bthe preservation of\b/gi, 'keeping'],
+      [/\bthe transformation of\b/gi, 'turning'],
+      [/\bthe assumption that\b/gi, 'assuming'],
+      [/\bthe illusion of\b/gi, 'false'],
+      [/\bthe sensation of\b/gi, 'feeling'],
+      [/\bthe expectation of\b/gi, 'expecting'],
+      [/\bthe requirement of\b/gi, 'demanding'],
+      [/\bthe avoidance of\b/gi, 'avoiding'],
+      [/\bgives rise to\b/gi, 'breeds'],
+      [/\bis a reflection of\b/gi, 'reflects'],
+      [/\bis a manifestation of\b/gi, 'shows'],
+      [/\bserves as a\b/gi, 'works as a'],
+      [/\bprovides validation for\b/gi, 'backs up'],
+      [/\bin the absence of\b/gi, 'without'],
+      [/\bwith the intention of\b/gi, 'to'],
+      [/\bon the assumption that\b/gi, 'assuming']
+    ];
+    let out = s;
+    for (const [re, rep] of rules) out = out.replace(re, rep);
+    return out;
+  }
+
+  function toPresent3p(gerund) {
+    const g = String(gerund || '').toLowerCase();
+    const map = {
+      turning: 'turns', making: 'makes', leaving: 'leaves', creating: 'creates',
+      forcing: 'forces', shaping: 'shapes', revealing: 'reveals', exposing: 'exposes',
+      ensuring: 'ensures', allowing: 'allows', transforming: 'transforms',
+      reducing: 'reduces', rendering: 'renders', producing: 'produces',
+      feeding: 'feeds', breeding: 'breeds', fueling: 'fuels', driving: 'drives',
+      keeping: 'keeps', pushing: 'pushes', pulling: 'pulls', echoing: 'echoes',
+      mirroring: 'mirrors', signaling: 'signals', masking: 'masks', hiding: 'hides',
+      eroding: 'erodes'
+    };
+    if (map[g]) return map[g];
+    if (/(?:ch|sh|s|x|z)ing$/.test(g)) return g.replace(/ing$/, 'es');
+    return g.replace(/ing$/, 's');
+  }
+
+  function transformIncreaseVoice(raw) {
+    // 1. Strip AI transitions, throat-clears, markdown leaks, and all em-dashes
+    let t = transformDeSlop(raw);
+    t = t.replace(/\s*(?:\u2014|--)\s*/g, '. ');
+    t = t.replace(/\b(Moreover|Furthermore|Crucially|Ultimately|Naturally|Consequently|Notably|Indeed|Additionally|Importantly|Remarkably|Therefore|Thus|Hence),?\s+/gi, '');
+    t = t.replace(/\b(really|very|quite|somewhat|merely|simply|truly|deeply|profoundly|certainly|arguably|seemingly|quietly|silently|relentlessly)\s+/gi, '');
+
+    // 2. De-nominalize bloated abstract noun phrases into active verbs
+    t = applyDeNominalization(t);
+
+    // 3. Inject natural contractions matching Prabhat's spoken-direct register
+    t = applyNaturalContractions(t);
+
+    // 4. Inject burstiness: crack long flat sentences into sharp, jagged beats
+    const sents = splitSentences(t);
+    const out = sents.map((s, idx) => {
+      const wc = wordCount(s);
+      if (wc >= 20) {
+        let cracked = s
+          .replace(/;\s+/g, '. ')
+          .replace(/,\s+(but|yet|so|whereas|however)\s+/i, '. $1 ')
+          .replace(/,\s+which\s+/i, '. That ')
+          .replace(PAT_PARTICIPIAL_TAIL, (m) => {
+            const phrase = m.replace(/^,\s+/, '');
+            const parts = phrase.split(/\s+/);
+            parts[parts.length - 1] = toPresent3p(parts[parts.length - 1]);
+            return '. It ' + parts.join(' ');
+          });
+        if (cracked !== s) return capitalizeAfterPeriod(cracked);
+      }
+      if (idx === sents.length - 1 && wc >= 16) {
+        return capitalizeAfterPeriod(s.replace(/,\s+and\s+/i, '. '));
+      }
+      return s;
+    });
+
+    t = out.join(' ')
+      .replace(/\s+\./g, '.')
+      .replace(/\.\s*\./g, '.')
+      .replace(/\s+,/g, ',')
+      .replace(/,\s*,+/g, ',')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    return smartQuotes(capitalizeAfterPeriod(t));
+  }
+
   function transformVoiceLockEndnote(raw, item) {
     const id = item ? item.id : 'ITEM';
     const sec = item ? item.section : 'SEC';
@@ -488,6 +755,7 @@
 
   function runVariation(mode, raw, item) {
     if (mode === 'deslop') return transformDeSlop(raw);
+    if (mode === 'voice') return transformIncreaseVoice(raw);
     if (mode === 'razor') return transformRazorCut(raw);
     if (mode === 'cold') return transformColdNaturalist(raw);
     if (mode === 'staccato') return transformStaccato(raw);
@@ -668,7 +936,14 @@
       .ps-badge-slop { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
       .ps-badge-clean { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.32); }
       .ps-badge-hash { background: rgba(148,163,184,0.14); color: var(--ink-secondary, #cbd5e1); border: 1px solid rgba(148,163,184,0.28); }
+      .ps-badge-voice { background: rgba(168,85,247,0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.38); }
+      .ps-badge-voice.is-gain { background: rgba(34,197,94,0.14); color: #4ade80; border-color: rgba(34,197,94,0.34); }
       html[data-theme="parchment"] .ps-badge-hash { color: #4a4239; }
+      html[data-theme="parchment"] .ps-badge-voice { background: rgba(126,34,206,0.10); color: #6b21a8; border-color: rgba(126,34,206,0.28); }
+      html[data-theme="parchment"] .ps-badge-voice.is-gain { background: rgba(22,163,74,0.12); color: #166534; border-color: rgba(22,163,74,0.30); }
+      .ps-hotspot-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 18px; border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); background: rgba(255,255,255,0.02); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 10.5px; color: var(--ink-muted, #9aa0ae); }
+      html[data-theme="parchment"] .ps-hotspot-bar { background: rgba(33,29,24,0.03); border-bottom-color: rgba(33,29,24,0.12); }
+      .ps-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
       .ps-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; border-radius: 8px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.12)); background: var(--bg-panel-elevated, rgba(255,255,255,0.05)); color: inherit; cursor: pointer; transition: background 0.14s, border-color 0.14s; }
       .ps-btn:hover { border-color: var(--accent-gold, #d4a65a); background: rgba(212,166,90,0.12); }
@@ -768,6 +1043,29 @@
     renderDrawer();
   }
 
+  function getFlaggedHotspots() {
+    buildRadarIndexes();
+    return state.paraRadarCache.filter(x => x.scan.score >= 16);
+  }
+
+  function stepHotspot(delta) {
+    const hotspots = getFlaggedHotspots();
+    if (!hotspots.length) {
+      toast('No flagged slop hotspots found.', 'info');
+      return;
+    }
+    const curPid = state.currentItem ? state.currentItem.p_id : null;
+    const idx = hotspots.findIndex(x => x.p_id === curPid);
+    let nextIdx = 0;
+    if (idx === -1) nextIdx = delta >= 0 ? 0 : hotspots.length - 1;
+    else nextIdx = (idx + delta + hotspots.length) % hotspots.length;
+    const next = hotspots[nextIdx];
+    if (root.StudioBus && typeof root.StudioBus.goManuscript === 'function') {
+      root.StudioBus.goManuscript(next.p_id);
+    }
+    openItem(next.id);
+  }
+
   function openRadar(scope) {
     if (scope === 'para' || scope === 'line') state.radarScope = scope;
     state.viewMode = 'radar';
@@ -785,12 +1083,22 @@
     const item = state.currentItem;
     const beforeScan = scanSlop(state.originalText, item.kind);
     const afterScan = scanSlop(state.draftText, item.kind);
+    const beforeVoice = scoreVoiceMatch(state.originalText);
+    const afterVoice = scoreVoiceMatch(state.draftText);
+    const voiceBadgeClass = afterVoice > beforeVoice ? 'ps-badge-voice is-gain' : 'ps-badge-voice';
     const wordDelta = afterScan.words - beforeScan.words;
     const deltaStr = wordDelta === 0 ? '0w' : (wordDelta > 0 ? `+${wordDelta}w` : `${wordDelta}w`);
     const scoreBadgeClass = beforeScan.score >= 60 ? 'ps-badge-crit' : beforeScan.score >= 34 ? 'ps-badge-slop' : 'ps-badge-clean';
 
+    const hotspots = getFlaggedHotspots();
+    const hotspotIdx = hotspots.findIndex(x => x.p_id === item.p_id);
+    const hotspotLabel = hotspots.length
+      ? (hotspotIdx >= 0 ? `Hotspot ${hotspotIdx + 1} / ${hotspots.length}` : `${hotspots.length} flagged hotspots`)
+      : '0 hotspots';
+
     const modes = [
       { id: 'deslop', label: '⚡ De-Slop Clean' },
+      { id: 'voice', label: '🧬 Increase My Voice' },
       { id: 'razor', label: '🔪 Razor Cut (-25%)' },
       { id: 'cold', label: '🧊 Cold Naturalist' },
       { id: 'staccato', label: '⚡ Staccato Punch' },
@@ -838,6 +1146,7 @@
             <span>✂️ Forensic Surgery</span>
             <span class="ps-badge ps-badge-hash">${escapeHtml(item.kind)} #${escapeHtml(item.hash)}</span>
             <span class="ps-badge ${scoreBadgeClass}">SLOP ${beforeScan.score} → ${afterScan.score}</span>
+            <span class="ps-badge ${voiceBadgeClass}" title="Voice-DNA Match % vs voice_protected AN/INTRO/CH01–CH04 centroid">🧬 VOICE ${beforeVoice}% → ${afterVoice}%</span>
             ${item.locked ? '<span class="ps-badge ps-badge-lock">🔒 VOICE-LOCKED</span>' : ''}
           </div>
           <div class="ps-sub">
@@ -853,6 +1162,12 @@
           <button class="ps-btn" data-ps-action="radar">🔥 Hash Radar</button>
           <button class="ps-btn" data-ps-action="close">✕</button>
         </div>
+      </div>
+
+      <div class="ps-hotspot-bar">
+        <button class="ps-btn" style="padding:3px 9px;font-size:10.5px;" data-ps-action="prev-hotspot" ${hotspots.length ? '' : 'disabled'}>← Prev Hotspot</button>
+        <span>${escapeHtml(hotspotLabel)}</span>
+        <button class="ps-btn" style="padding:3px 9px;font-size:10.5px;" data-ps-action="next-hotspot" ${hotspots.length ? '' : 'disabled'}>Next Hotspot →</button>
       </div>
 
       <div class="ps-body">
@@ -1050,6 +1365,8 @@
         const act = btn.getAttribute('data-ps-action');
         if (act === 'close') closeDrawer();
         else if (act === 'radar') openRadar();
+        else if (act === 'prev-hotspot') stepHotspot(-1);
+        else if (act === 'next-hotspot') stepHotspot(1);
         else if (act === 'back-item') { state.viewMode = 'diff'; renderDrawer(); }
         else if (act === 'speak') {
           if (root.AtelierTTS && typeof root.AtelierTTS.speak === 'function') {
@@ -1197,8 +1514,13 @@
     closeDrawer,
     findItemByIdOrHash,
     transformDeSlop,
+    transformIncreaseVoice,
     transformRazorCut,
     transformColdNaturalist,
-    transformStaccato
+    transformStaccato,
+    computeVoiceCentroid,
+    scoreVoiceMatch,
+    getFlaggedHotspots,
+    stepHotspot
   };
 })(window);

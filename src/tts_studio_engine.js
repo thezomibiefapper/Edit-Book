@@ -18,7 +18,7 @@
   var MAX_CHUNK_LEN = 175;
   var KEEPALIVE_MS = 10000;
   var MIN_SELECTION_LEN = 12;
-  var SPEED_STEPS = [0.85, 1.0, 1.15, 1.35, 1.6, 1.9];
+  var SPEED_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
   var SLEEP_OPTIONS = [0, 5, 15, 30];
 
   var DEFAULT_PREFS = {
@@ -145,7 +145,7 @@
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         if (typeof parsed.voiceURI === 'string') out.voiceURI = parsed.voiceURI;
-        out.rate = clamp(parsed.rate, 0.6, 2.2, DEFAULT_PREFS.rate);
+        out.rate = clamp(parsed.rate, 0.5, 5.0, DEFAULT_PREFS.rate);
         out.pitch = clamp(parsed.pitch, 0.7, 1.3, DEFAULT_PREFS.pitch);
         out.volume = clamp(parsed.volume, 0.0, 1.0, DEFAULT_PREFS.volume);
         out.minimized = !!parsed.minimized;
@@ -550,7 +550,7 @@
       utter.voice = voice;
       if (voice.lang) utter.lang = voice.lang;
     }
-    utter.rate = clamp(state.prefs.rate, 0.6, 2.2, 1.05);
+    utter.rate = clamp(state.prefs.rate, 0.5, 5.0, 1.05);
     utter.pitch = clamp(state.prefs.pitch, 0.7, 1.3, 1.0);
     utter.volume = clamp(state.prefs.volume, 0.0, 1.0, 1.0);
 
@@ -754,7 +754,7 @@
   }
 
   function setRate(rate) {
-    state.prefs.rate = clamp(rate, 0.6, 2.2, 1.05);
+    state.prefs.rate = clamp(rate, 0.5, 5.0, 1.05);
     savePrefs();
     updateDockUI();
     if (state.isSpeaking && !state.isPaused) speakCurrentChunk();

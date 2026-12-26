@@ -176,6 +176,8 @@ def main():
     seed_intel = json.loads(seed_intel_path.read_text(encoding='utf-8')) if seed_intel_path.exists() else []
     para_intel_path = SUITE / 'para_intel_1288.json'
     para_intel = json.loads(para_intel_path.read_text(encoding='utf-8')) if para_intel_path.exists() else {}
+    triage_path = SUITE / 'work_mode_para_triage.json'
+    work_mode_triage = json.loads(triage_path.read_text(encoding='utf-8')) if triage_path.exists() else {}
 
     # Compact triage (4 seams + 4 voice-locked proposals + 3 orphan trims)
     triage = []
@@ -271,6 +273,12 @@ def main():
     js_work_mode_intel = (MODS / "work_mode_intel.js").read_text(encoding="utf-8")
     js_work_mode_power = (MODS / "work_mode_power.js").read_text(encoding="utf-8")
     css_work_mode = (MODS / "work_mode.css").read_text(encoding="utf-8")
+    css_work_mode_v7 = (MODS / "work_mode_v7.css").read_text(encoding="utf-8")
+    js_work_mode_triage_hud = (MODS / "work_mode_triage_hud.js").read_text(encoding="utf-8")
+    js_work_mode_flow_tools = (MODS / "work_mode_flow_tools.js").read_text(encoding="utf-8")
+    css_work_mode_v8 = (MODS / "work_mode_v8.css").read_text(encoding="utf-8")
+    js_work_mode_inline_studio = (MODS / "work_mode_inline_studio.js").read_text(encoding="utf-8")
+    js_work_mode_session_export = (MODS / "work_mode_session_export.js").read_text(encoding="utf-8")
     css_hyper = (MODS / "hyper_atelier_theme.css").read_text(encoding="utf-8")
     js_synaptic = (MODS / "synaptic_hud_engine.js").read_text(encoding="utf-8")
     js_quantum = (MODS / "quantum_manuscript_engine.js").read_text(encoding="utf-8")
@@ -449,6 +457,8 @@ def main():
   </style>
   <style id="atelier-lux-v3">{css_lux}</style>
   <style id="work-mode-css">{css_work_mode}</style>
+  <style id="work-mode-v7-css">{css_work_mode_v7}</style>
+  <style id="work-mode-v8-css">{css_work_mode_v8}</style>
   <style id="hyper-atelier-v5">{css_hyper}</style>
 </head>
 <body>
@@ -542,6 +552,7 @@ def main():
   <script id="data-mental-models" type="application/json">{safe_json_script(mental_models)}</script>
   <script id="data-seed-intel" type="application/json">{safe_json_script(seed_intel)}</script>
   <script id="data-para-intel" type="application/json">{safe_json_script(para_intel)}</script>
+  <script id="data-work-mode-triage" type="application/json">{safe_json_script(work_mode_triage)}</script>
   <script id="data-atlas" type="application/json">{safe_json_script(atlas_bundle)}</script>
 
   <script>
@@ -690,10 +701,14 @@ def main():
   <script>{js_arg_xray}</script>
   <script>{js_alien}</script>
   <script>{js_work_mode_composer}</script>
+  <script>{js_work_mode_triage_hud}</script>
+  <script>{js_work_mode_flow_tools}</script>
   <script>{js_work_mode}</script>
   <script>{js_work_mode_lab}</script>
   <script>{js_work_mode_intel}</script>
   <script>{js_work_mode_power}</script>
+  <script>{js_work_mode_inline_studio}</script>
+  <script>{js_work_mode_session_export}</script>
   <script>{js_synaptic}</script>
   <script>{js_quantum}</script>
   <script>{js_oracle}</script>
