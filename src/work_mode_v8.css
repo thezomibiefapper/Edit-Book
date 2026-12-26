@@ -1328,3 +1328,109 @@ html[data-theme="midnight"] #wm-export-modal {
     transition: none !important;
   }
 }
+
+/* ----------------------------------------------------------------------------
+   8. V8.1 UNOBSTRUCTED READING STAGE FIX
+   Prevents floating popovers & stacked filter bars from blocking manuscript prose.
+   -------------------------------------------------------------------------- */
+body:has(#work-mode.is-open) #syn-hover-portal {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#work-mode .wm-header {
+  height: 48px !important;
+  padding: 0 14px !important;
+}
+
+#work-mode .wm-toolbar {
+  padding: 5px 12px !important;
+  min-height: 36px !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+#work-mode .wm-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+#work-mode #wmp-filter-bar,
+#work-mode #wm-triage-queue-bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 4px 12px !important;
+  min-height: 32px !important;
+  gap: 6px !important;
+  scrollbar-width: none;
+}
+#work-mode #wmp-filter-bar::-webkit-scrollbar,
+#work-mode #wm-triage-queue-bar::-webkit-scrollbar {
+  display: none;
+}
+#work-mode #wmp-filter-bar > *,
+#work-mode #wm-triage-queue-bar > * {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+#work-mode #wm-reader-stage {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 20px 28px 72px !important;
+}
+
+#work-mode .wm-big-nav-bar {
+  padding: 6px 12px !important;
+  gap: 8px !important;
+}
+#work-mode .wm-big-nav-btn,
+#work-mode .wm-big-tts-btn {
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+}
+#work-mode .wm-big-nav-preview {
+  display: none !important;
+}
+#work-mode .wm-shortcut-bar,
+#work-mode .wm-hotkeys-bar,
+#work-mode .wm-kbd-strip {
+  padding: 2px 12px !important;
+  font-size: 10px !important;
+}
+
+/* Tuck User Commands launcher pill cleanly into bottom-right corner */
+#work-mode #wmc-pill,
+#wmc-pill.is-stage-with-spine {
+  left: auto !important;
+  right: 16px !important;
+  bottom: 12px !important;
+  transform: translate3d(0, 6px, 0) scale(0.97) !important;
+}
+#work-mode #wmc-pill.is-visible,
+#wmc-pill.is-stage-with-spine.is-visible {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Ensure opened composer floats cleanly near bottom with solid readable contrast */
+#work-mode #wmc-root.is-open {
+  bottom: 14px !important;
+  max-height: min(46vh, 360px) !important;
+  z-index: 60 !important;
+}
+#work-mode #wmc-root .wmc-card {
+  background: rgba(14, 15, 22, 0.97) !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(140%) !important;
+}
+html[data-theme="parchment"] #work-mode #wmc-root .wmc-card {
+  background: rgba(251, 246, 236, 0.98) !important;
+}
+html[data-theme="midnight"] #work-mode #wmc-root .wmc-card {
+  background: rgba(9, 15, 28, 0.97) !important;
+}

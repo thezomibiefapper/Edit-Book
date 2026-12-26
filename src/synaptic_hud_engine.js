@@ -1881,6 +1881,11 @@
   }
 
   function onGlobalMouseOver(e) {
+    const wmOpen = document.getElementById('work-mode');
+    if (wmOpen && wmOpen.classList.contains('is-open')) {
+      hidePortal();
+      return;
+    }
     if (e.target && e.target.closest && e.target.closest('#syn-hover-portal')) return;
     const hit = extractTargetFromElement(e.target);
     if (!hit) {

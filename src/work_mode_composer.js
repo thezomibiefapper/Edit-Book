@@ -131,7 +131,7 @@
 
   var state = {
     mounted: false,
-    open: true,
+    open: false,
     historyOpen: false,
     activeTabId: 'USER_COMMAND',
     sending: false,
