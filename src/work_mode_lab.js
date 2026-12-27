@@ -5821,6 +5821,14 @@
     // Intercept clicks on our injected reader buttons & slop pills before Work Mode's reader delegate
     if (!wm.__wmlClickBound) {
       wm.__wmlClickBound = true;
+      if (!global.__wmlUnloadFlushBound) {
+        global.__wmlUnloadFlushBound = true;
+        var flushPendingInlineEdit = function () {
+          if (state.inlineEditPid) finishInlineEdit(true);
+        };
+        global.addEventListener('beforeunload', flushPendingInlineEdit);
+        global.addEventListener('pagehide', flushPendingInlineEdit);
+      }
       wm.addEventListener('dblclick', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
