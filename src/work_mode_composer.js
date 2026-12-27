@@ -135,6 +135,7 @@
     historyOpen: false,
     activeTabId: 'USER_COMMAND',
     sending: false,
+    sendWatchdog: null,
     lastSendId: '',
     lastSendState: '', // '', 'sending', 'sent', 'offline', 'local'
     lastSendError: '',
@@ -1713,7 +1714,31 @@
     }, delayMs || 4200);
   }
 
+  function clearSendWatchdog() {
+    if (state.sendWatchdog) {
+      clearTimeout(state.sendWatchdog);
+      state.sendWatchdog = null;
+    }
+  }
+
+  function armSendWatchdog() {
+    clearSendWatchdog();
+    state.sendWatchdog = setTimeout(function () {
+      state.sendWatchdog = null;
+      if (!state.sending) return;
+      state.sending = false;
+      state.lastSendState = 'offline';
+      state.lastSendError = 'Timed out waiting for Google Sheet response (22s). Saved locally — you can retry.';
+      showToast('Sheet timed out (saved locally) — Send unlocked', 'error');
+      renderStatus();
+      renderHistory();
+      renderPill();
+      updateSendButtonState();
+    }, 22000);
+  }
+
   function finalizeSendResult(cmdId, ok, errMsg, shortTarget, tabLabel) {
+    clearSendWatchdog();
     state.sending = false;
     if (ok) {
       state.lastSendState = 'sent';
@@ -1833,6 +1858,7 @@
     if (configured && cs && typeof cs.pushUserCommands === 'function') {
       state.sending = true;
       state.lastSendState = 'sending';
+      armSendWatchdog();
       renderStatus();
       updateSendButtonState();
 
@@ -1885,10 +1911,12 @@
     }
     state.sending = true;
     state.lastSendState = 'sending';
+    armSendWatchdog();
     renderStatus();
     updateSendButtonState();
 
     Promise.resolve(cs.pushUserCommands(ids)).then(function (res) {
+      clearSendWatchdog();
       state.sending = false;
       if (res && res.ok) {
         state.lastSendState = 'sent';
@@ -1908,6 +1936,7 @@
       updateSendButtonState();
       syncRailQueueBadges();
     }).catch(function (err) {
+      clearSendWatchdog();
       state.sending = false;
       state.lastSendState = 'offline';
       state.lastSendError = (err && err.message) || String(err);
@@ -2243,6 +2272,12 @@
             finalizeSendResult(state.lastSendId, true, '', shortOk, findTabById(state.activeTabId).label);
             return;
           }
+          // Previous auto-push finished while this command is still pending — unlock instead of sticking forever.
+          clearSendWatchdog();
+          state.sending = false;
+          state.lastSendState = 'offline';
+          state.lastSendError = 'Saved locally — tap Sync to push to Sheet.';
+          updateSendButtonState();
         }
         syncAll();
       } else if (eventType === 'user_command_push_error') {

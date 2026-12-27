@@ -1751,14 +1751,21 @@
       body.token = cfg.appsScriptToken;
     }
     // Content-Type: text/plain;charset=utf-8 prevents CORS preflight on Apps Script
-    return fetch(url, {
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timeoutId = ctrl ? setTimeout(function () {
+      try { ctrl.abort(); } catch (e) { /* ignore */ }
+    }, 20000) : null;
+    var fetchOpts = {
       method: 'POST',
       redirect: 'follow',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8'
       },
       body: JSON.stringify(body)
-    }).then(function (res) {
+    };
+    if (ctrl) fetchOpts.signal = ctrl.signal;
+    return fetch(url, fetchOpts).then(function (res) {
+      if (timeoutId) clearTimeout(timeoutId);
       if (!res.ok) throw new Error('Sheets HTTP ' + res.status);
       return res.text().then(function (text) {
         try {
@@ -1777,6 +1784,12 @@
           return { ok: true, raw: text };
         }
       });
+    }, function (err) {
+      if (timeoutId) clearTimeout(timeoutId);
+      if (err && err.name === 'AbortError') {
+        throw new Error('Google Sheet request timed out (20s). Check connection and retry.');
+      }
+      throw err;
     });
   }
 
