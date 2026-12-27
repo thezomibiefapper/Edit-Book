@@ -4042,7 +4042,11 @@
           var pEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
           if (pEl) {
             var tEl = pEl.querySelector('.wm-para-text');
-            if (tEl) tEl.innerHTML = swapPillHtml(state.paraSwaps[pid]) + '<div>' + esc(cleanTxt) + '</div>';
+            if (tEl) {
+              clearAllLoadingPills(pEl);
+              setSwapPill(pEl, tEl, state.paraSwaps[pid]);
+              tEl.innerHTML = esc(cleanTxt);
+            }
             pEl.classList.add('is-wml-swapped');
             pEl.classList.toggle('is-wml-sov', mode === 'sovereign');
             pEl.classList.toggle('is-wml-myv', mode === 'myvoice');
@@ -4133,6 +4137,38 @@
     return '<div class="' + cls + '">' + lbl + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div>';
   }
 
+  function syncHasPill(paraEl) {
+    if (!paraEl || !paraEl.classList) return;
+    paraEl.classList.toggle('has-wml-pill', !!paraEl.querySelector(':scope > .wml-swap-pill, :scope > .wml-loading-pill'));
+  }
+
+  function clearAllLoadingPills(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    var pills = scope.querySelectorAll('.wml-loading-pill');
+    for (var i = 0; i < pills.length; i++) {
+      var parent = pills[i].parentNode;
+      if (parent) {
+        parent.removeChild(pills[i]);
+        if (parent.classList && parent.classList.contains('wm-para')) syncHasPill(parent);
+      }
+    }
+  }
+
+  function setSwapPill(paraEl, textEl, sw) {
+    if (!paraEl) return;
+    var oldPills = paraEl.querySelectorAll('.wml-swap-pill:not(.wml-loading-pill)');
+    for (var i = 0; i < oldPills.length; i++) {
+      if (oldPills[i].parentNode) oldPills[i].parentNode.removeChild(oldPills[i]);
+    }
+    if (sw && textEl && textEl.parentNode) {
+      var tmp = doc.createElement('div');
+      tmp.innerHTML = swapPillHtml(sw);
+      var pill = tmp.firstChild;
+      if (pill) textEl.parentNode.insertBefore(pill, textEl);
+    }
+    syncHasPill(paraEl);
+  }
+
   function applyInlineSwap(pid, newText, num, model, mode) {
     if (!pid || !newText || !doc) return;
     var wm = state.wmRoot || doc.getElementById('work-mode');
@@ -4140,8 +4176,9 @@
     var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
     var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
     var prev = state.paraSwaps[pid];
-    var origText = prev && prev.originalText ? prev.originalText : (findPara(pid) ? paraTextFromObj(findPara(pid)) : (textEl ? normalizeSpace(textEl.textContent) : ''));
-    var origHtml = prev && prev.originalHtml ? prev.originalHtml : (origText ? esc(origText) : (textEl ? textEl.innerHTML : ''));
+    var pObj = findPara(pid);
+    var origText = pObj ? paraTextFromObj(pObj) : ((prev && prev.originalText) ? prev.originalText : (textEl ? normalizeSpace(textEl.textContent) : ''));
+    var origHtml = origText ? esc(origText) : ((prev && prev.originalHtml) ? prev.originalHtml : (textEl ? textEl.innerHTML : ''));
     var sw = {
       originalHtml: origHtml,
       originalText: origText,
@@ -4154,7 +4191,9 @@
     state.paraSwaps[pid] = sw;
     savePersistedSwaps();
     if (paraEl && textEl) {
-      textEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(newText) + '</div>';
+      clearAllLoadingPills(paraEl);
+      setSwapPill(paraEl, textEl, sw);
+      textEl.innerHTML = esc(newText);
       paraEl.classList.add('is-wml-swapped');
       paraEl.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
       paraEl.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
@@ -4179,7 +4218,9 @@
     var pObj = findPara(pid);
     var fallbackHtml = pObj ? esc(paraTextFromObj(pObj)) : '';
     if (paraEl && textEl) {
-      textEl.innerHTML = (rec && rec.originalHtml) ? rec.originalHtml : fallbackHtml;
+      clearAllLoadingPills(paraEl);
+      setSwapPill(paraEl, textEl, null);
+      textEl.innerHTML = fallbackHtml || ((rec && rec.originalHtml) ? rec.originalHtml : '');
       paraEl.classList.remove('is-wml-swapped');
       paraEl.classList.remove('is-wml-sov');
       paraEl.classList.remove('is-wml-myv');
@@ -4287,7 +4328,8 @@
         var sw = state.paraSwaps[pid];
         var swTextEl = el.querySelector('.wm-para-text');
         if (swTextEl) {
-          swTextEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(sw.currentText) + '</div>';
+          setSwapPill(el, swTextEl, sw);
+          swTextEl.innerHTML = esc(sw.currentText);
           el.classList.add('is-wml-swapped');
           el.classList.toggle('is-wml-sov', sw.mode === 'sovereign');
           el.classList.toggle('is-wml-myv', sw.mode === 'myvoice');
@@ -5062,7 +5104,6 @@
     var isMyv = activeMode === 'myvoice';
     var sel = isSov ? '[data-wml-sovereign]' : (isMyv ? '[data-wml-myvoice]' : '[data-wml-open="variety"]');
     var varBtns = paraEl.querySelectorAll(sel);
-    var oldPill = paraEl.querySelector('.wml-loading-pill');
 
     var resetBtn = function (b) {
       var small = b.classList.contains('wml-ii-btn');
@@ -5076,15 +5117,28 @@
     };
 
     if (on) {
+      // Clear any stale loading pills & spinning buttons across the whole reader
+      // so rapid mode switching never stacks two pills or leaves stuck spinners.
+      var readerScope = wm.querySelector('#wm-reader') || wm;
+      clearAllLoadingPills(readerScope);
+      var staleBtns = readerScope.querySelectorAll('.wml-is-generating');
+      for (var sb = 0; sb < staleBtns.length; sb++) {
+        staleBtns[sb].classList.remove('wml-is-generating');
+        resetBtn(staleBtns[sb]);
+      }
+
       state.aiStartedAt = Date.now();
       state.aiLoadingPid = pid;
       state.aiLoadingMode = activeMode;
       var textEl = paraEl.querySelector('.wm-para-text');
-      if (textEl && !oldPill) {
+      // Insert status pill as a SIBLING BEFORE .wm-para-text (NEVER inside it),
+      // so TTS karaoke word-wrapping can never flatten the pill into paragraph prose.
+      if (textEl && textEl.parentNode) {
         var pill = doc.createElement('div');
         pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : (isMyv ? 'wml-swap-pill is-myv wml-loading-pill' : 'wml-swap-pill wml-loading-pill');
         pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (50%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
-        textEl.insertBefore(pill, textEl.firstChild);
+        textEl.parentNode.insertBefore(pill, textEl);
+        syncHasPill(paraEl);
       }
       var paintElapsed = function () {
         var sec = ((Date.now() - state.aiStartedAt) / 1000).toFixed(1) + 's';
@@ -5103,7 +5157,7 @@
       state.aiTimerHandle = global.setInterval(paintElapsed, 100);
     } else {
       state.aiLoadingPid = '';
-      if (oldPill && oldPill.parentNode) oldPill.parentNode.removeChild(oldPill);
+      clearAllLoadingPills(paraEl);
       for (var j = 0; j < varBtns.length; j++) {
         var b = varBtns[j];
         b.classList.remove('wml-is-generating');

@@ -2303,6 +2303,19 @@ html body #work-mode .wm-para {
   row-gap: 8px !important;
   align-items: start !important;
 }
+html body #work-mode .wm-para.has-wml-pill {
+  grid-template-areas:
+    "meta info"
+    "pill info"
+    "text info"
+    "fig  info" !important;
+}
+html body #work-mode .wm-para > .wml-swap-pill,
+html body #work-mode .wm-para > .wml-loading-pill {
+  grid-area: pill !important;
+  justify-self: start !important;
+  margin: 2px 0 0 !important;
+}
 html body #work-mode .wm-para-figure {
   grid-area: fig !important;
   margin: 10px 0 2px !important;
@@ -2354,6 +2367,14 @@ html[data-theme="parchment"] body #work-mode .wm-para .wml-inline-info {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas:
       "meta"
+      "text"
+      "fig"
+      "info" !important;
+  }
+  html body #work-mode .wm-para.has-wml-pill {
+    grid-template-areas:
+      "meta"
+      "pill"
       "text"
       "fig"
       "info" !important;
