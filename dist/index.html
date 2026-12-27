@@ -26623,7 +26623,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   }
 
   function storageSet(k, v) {
-    try { if (global.localStorage) global.localStorage.setItem(k, v); } catch (e) { /* private mode */ }
+    try { if (global.localStorage) { global.localStorage.setItem(k, v); return true; } } catch (e) { /* quota or private mode */ }
+    return false;
   }
 
   function esc(s) {
@@ -30204,23 +30205,28 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
   }
 
   function savePersistedSwaps() {
-    try {
-      var compact = {};
-      var keys = Object.keys(state.paraSwaps || {});
-      for (var i = 0; i < keys.length; i++) {
-        var pid = keys[i];
-        var sw = state.paraSwaps[pid];
-        if (!sw || !sw.currentText) continue;
-        compact[pid] = {
-          currentText: sw.currentText,
-          num: sw.num || 1,
-          model: sw.model || '',
-          mode: sw.mode || 'variety',
-          updatedAt: sw.updatedAt || new Date().toISOString()
-        };
+    var compact = {};
+    var keys = Object.keys(state.paraSwaps || {});
+    for (var i = 0; i < keys.length; i++) {
+      var pid = keys[i];
+      var sw = state.paraSwaps[pid];
+      if (!sw || !sw.currentText) continue;
+      compact[pid] = {
+        currentText: sw.currentText,
+        num: sw.num || 1,
+        model: sw.model || '',
+        mode: sw.mode || 'variety',
+        updatedAt: sw.updatedAt || new Date().toISOString()
+      };
+    }
+    var payload = JSON.stringify(compact);
+    if (!storageSet(PARA_SWAPS_KEY, payload)) {
+      // Storage full: free alternate variation history FIRST so actual manuscript edits always save!
+      try { if (global.localStorage) global.localStorage.removeItem(AI_HISTORY_KEY); } catch (e) { /* ignore */ }
+      if (!storageSet(PARA_SWAPS_KEY, payload)) {
+        showToast('Browser storage FULL — press Ctrl+S to back up edits to Google Sheet or download .md!', true);
       }
-      storageSet(PARA_SWAPS_KEY, JSON.stringify(compact));
-    } catch (e) { /* quota fallback */ }
+    }
     updateSavedPill();
   }
 
@@ -30266,12 +30272,29 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     } catch (e) { return {}; }
   }
 
+  function extractInlineDraftText(dr) {
+    if (!dr || typeof dr !== 'object') return '';
+    if (dr.snapshots && typeof dr.snapshots === 'object') {
+      var slot = dr.activeSlot || 'A';
+      var snap = dr.snapshots[slot] || dr.snapshots.A || dr.snapshots.B || dr.snapshots.C;
+      if (snap && typeof snap.text === 'string' && snap.text.trim()) return snap.text;
+    }
+    if (typeof dr.draftText === 'string' && dr.draftText.trim()) return dr.draftText;
+    if (typeof dr.text === 'string' && dr.text.trim()) return dr.text;
+    return '';
+  }
+
   function totalSavedEditsCount() {
     var seen = {};
     var sk = Object.keys(state.paraSwaps || {});
-    for (var i = 0; i < sk.length; i++) seen[sk[i]] = 1;
-    var dk = Object.keys(readInlineDraftsMap());
-    for (var j = 0; j < dk.length; j++) seen[dk[j]] = 1;
+    for (var i = 0; i < sk.length; i++) {
+      if (state.paraSwaps[sk[i]] && state.paraSwaps[sk[i]].currentText) seen[sk[i]] = 1;
+    }
+    var drafts = readInlineDraftsMap();
+    var dk = Object.keys(drafts);
+    for (var j = 0; j < dk.length; j++) {
+      if (extractInlineDraftText(drafts[dk[j]])) seen[dk[j]] = 1;
+    }
     return Object.keys(seen).length;
   }
 
@@ -30306,12 +30329,12 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         lines.push('---', '', '## ' + (p.section_title || p.section), '');
       }
       var sw = state.paraSwaps[p.p_id];
-      var dr = drafts[p.p_id];
-      var text = (sw && sw.currentText) ? sw.currentText : ((dr && (dr.draftText || dr.text)) ? (dr.draftText || dr.text) : paraTextFromObj(p));
+      var drText = extractInlineDraftText(drafts[p.p_id]);
+      var text = (sw && sw.currentText) ? sw.currentText : (drText ? drText : paraTextFromObj(p));
       if (p.is_heading) {
         lines.push('### ' + text, '');
       } else {
-        var tag = sw ? ('<!-- ' + p.p_id + ' · ' + sw.mode + ' #' + sw.num + ' -->\n') : (dr ? ('<!-- ' + p.p_id + ' · live-edit -->\n') : ('<!-- ' + p.p_id + ' -->\n'));
+        var tag = sw ? ('<!-- ' + p.p_id + ' · ' + sw.mode + ' #' + sw.num + ' -->\n') : (drText ? ('<!-- ' + p.p_id + ' · live-edit -->\n') : ('<!-- ' + p.p_id + ' -->\n'));
         lines.push(tag + text, '');
       }
     }
@@ -30407,10 +30430,16 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     for (var j = 0; j < dk.length; j++) {
       var dpid = dk[j];
       var dr = drafts[dpid];
-      var dtxt = dr && (dr.draftText || dr.text);
-      if (dtxt) pushOne(dpid, dtxt, 'live', 1, 'manual', dr.updatedAt || '');
+      var dtxt = extractInlineDraftText(dr);
+      if (dtxt) pushOne(dpid, dtxt, 'live', 1, 'manual', (dr && dr.updatedAt) || '');
     }
     return cmds;
+  }
+
+  function safeParseJsonText(txt, status) {
+    try { return JSON.parse(txt); } catch (e) {
+      throw new Error('Sheet returned non-JSON response (HTTP ' + status + '). Check Web App authorization/URL.');
+    }
   }
 
   function backupEditsToSheet() {
@@ -30431,17 +30460,25 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
     global.fetch(url, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'bulk_user_commands', commands: cmds })
     }).then(function (res) {
-      return res.json().then(function (data) {
+      return res.text().then(function (rawTxt) {
+        var data = safeParseJsonText(rawTxt, res.status);
         if (!res.ok || (data && data.ok === false)) {
           throw new Error((data && data.error) || ('HTTP ' + res.status));
         }
         state.sheetBackupBusy = false;
         state.lastSheetBackupAt = new Date().toISOString();
         updateSavedPill();
-        showToast('\u2713 Backed up ' + (data && data.count != null ? data.count : cmds.length) + ' edits to Google Sheet!');
+        var savedCount = (data && data.count != null) ? data.count : cmds.length;
+        var rej = (data && Number(data.rejected)) || 0;
+        if (rej > 0) {
+          showToast('\u26A0 Backed up ' + savedCount + ' edits (' + rej + ' rejected by Voice-Lock)', true);
+        } else {
+          showToast('\u2713 Backed up ' + savedCount + ' edits to Google Sheet!');
+        }
       });
     }).catch(function (err) {
       state.sheetBackupBusy = false;
@@ -30459,11 +30496,18 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     }
     var sep = url.indexOf('?') >= 0 ? '&' : '?';
     showToast('Checking Google Sheet for saved edits…');
-    global.fetch(url + sep + 'action=list_user_commands').then(function (res) {
-      return res.json();
+    global.fetch(url + sep + 'action=list_user_commands', { redirect: 'follow' }).then(function (res) {
+      return res.text().then(function (rawTxt) {
+        var data = safeParseJsonText(rawTxt, res.status);
+        if (!res.ok || (data && data.ok === false)) {
+          throw new Error((data && data.error) || ('HTTP ' + res.status));
+        }
+        return data;
+      });
     }).then(function (data) {
       var rows = (data && Array.isArray(data.commands)) ? data.commands : [];
       var restored = 0;
+      var wm = state.wmRoot || (doc && doc.getElementById('work-mode'));
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i] || {};
         var cid = String(r.id || r.Command_ID || '');
@@ -30477,11 +30521,39 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
         var model = m && m[3] ? m[3].trim() : 'sheet-backup';
         var cleanTxt = m ? rawTxt.slice(m[0].length).trim() : rawTxt;
         var mode = modeRaw === 'SOVEREIGN' ? 'sovereign' : (modeRaw === 'MY_VOICE' ? 'myvoice' : 'variety');
-        applyInlineSwap(pid, cleanTxt, num, model, mode);
+        var pObj = findPara(pid);
+        var origText = pObj ? paraTextFromObj(pObj) : '';
+        var prev = state.paraSwaps[pid];
+        state.paraSwaps[pid] = {
+          originalHtml: (prev && prev.originalHtml) ? prev.originalHtml : (origText ? esc(origText) : ''),
+          originalText: (prev && prev.originalText) ? prev.originalText : origText,
+          currentText: cleanTxt,
+          num: num,
+          model: model,
+          mode: mode,
+          updatedAt: String(r.created_at || r.Created_At || new Date().toISOString())
+        };
+        if (wm) {
+          var pEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+          if (pEl) {
+            var tEl = pEl.querySelector('.wm-para-text');
+            if (tEl) tEl.innerHTML = swapPillHtml(state.paraSwaps[pid]) + '<div>' + esc(cleanTxt) + '</div>';
+            pEl.classList.add('is-wml-swapped');
+            pEl.classList.toggle('is-wml-sov', mode === 'sovereign');
+            pEl.classList.toggle('is-wml-myv', mode === 'myvoice');
+            var dBtn = pEl.querySelector('.wml-para-btn.is-default');
+            if (dBtn) dBtn.classList.remove('is-hidden');
+            refreshInlineInfo(pid);
+          }
+        }
         restored++;
       }
-      if (restored > 0) showToast('\u2713 Restored ' + restored + ' edits from Google Sheet!');
-      else showToast('No EDIT-* backups found in Google Sheet yet');
+      if (restored > 0) {
+        savePersistedSwaps();
+        showToast('\u2713 Restored ' + restored + ' edits from Google Sheet!');
+      } else {
+        showToast('No EDIT-* backups found in Google Sheet yet');
+      }
       updateSavedPill();
     }).catch(function (err) {
       showToast('Restore failed: ' + String((err && err.message) || err), true);
@@ -30589,6 +30661,12 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
   function restoreInlineDefault(pid) {
     if (!pid || !doc) return;
+    // Cancel any in-flight AI generation for this paragraph so it can never overwrite the restore!
+    if (state.aiLoadingPid === pid) {
+      state.aiRequestSeq++;
+      state.aiLoading = false;
+      setInlineLoading(pid, false);
+    }
     var rec = state.paraSwaps[pid];
     var wm = state.wmRoot || doc.getElementById('work-mode');
     var paraEl = wm ? wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]') : null;
