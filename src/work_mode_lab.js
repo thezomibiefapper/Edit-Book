@@ -4277,9 +4277,6 @@
     if (state.inlineEditPid) finishInlineEdit(true);
     var wm = state.wmRoot || doc.getElementById('work-mode');
     if (!wm) return;
-    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
-    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
-    if (!paraEl || !textEl) return;
     try {
       if (global.WorkMode && typeof global.WorkMode.stopSpeech === 'function') global.WorkMode.stopSpeech();
       else if (global.speechSynthesis && typeof global.speechSynthesis.cancel === 'function') global.speechSynthesis.cancel();
@@ -4287,6 +4284,11 @@
     if (global.WorkMode && typeof global.WorkMode.selectPara === 'function') {
       try { global.WorkMode.selectPara(pid); } catch (e2) { /* ignore */ }
     }
+    // Re-query AFTER selectPara(pid) in case selection refreshed the paragraph node.
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    if (!paraEl || !textEl) return;
+    clearSelectionTarget();
     var pObj = findPara(pid);
     var curText = (state.paraSwaps[pid] && state.paraSwaps[pid].currentText)
       ? state.paraSwaps[pid].currentText
@@ -4353,8 +4355,11 @@
     });
     ta.addEventListener('blur', function () {
       if (cancelled || state.inlineEditPid !== pid) return;
+      if (state.inlineEditOpeningUntil && Date.now() < state.inlineEditOpeningUntil) return;
       global.setTimeout(function () {
-        if (!cancelled && state.inlineEditPid === pid) finishInlineEdit(true);
+        if (!cancelled && state.inlineEditPid === pid && !(state.inlineEditOpeningUntil && Date.now() < state.inlineEditOpeningUntil)) {
+          finishInlineEdit(true);
+        }
       }, 0);
     });
 
@@ -4362,8 +4367,9 @@
     if (textEl.nextSibling) paraEl.insertBefore(wrap, textEl.nextSibling);
     else paraEl.appendChild(wrap);
     state.inlineEditPid = pid;
+    state.inlineEditOpeningUntil = Date.now() + 260;
     autoSize();
-    try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e3) { /* ignore */ }
+    try { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e3) { try { ta.focus(); } catch (e4) { /* ignore */ } }
   }
 
   function decorateReader() {
@@ -5948,9 +5954,30 @@
           return;
         }
       }, true);
+      wm.addEventListener('dblclick', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var textEl = t.closest('#wm-reader .wm-para-text');
+        if (!textEl) return;
+        var paraEl = textEl.closest('.wm-para[data-pid]');
+        if (!paraEl) return;
+        var pid = paraEl.getAttribute('data-pid');
+        if (!pid) return;
+        e.preventDefault();
+        e.stopPropagation();
+        startInlineEdit(pid);
+      });
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
+        var ieBtn = t.closest('#wm-reader [data-wml-inline-edit]');
+        if (ieBtn) {
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          startInlineEdit(ieBtn.getAttribute('data-wml-inline-edit'));
+          return;
+        }
         var clrSel = t.closest('#wm-reader [data-wml-clear-sel]');
         if (clrSel) {
           e.stopPropagation();
@@ -5972,13 +5999,6 @@
               global.WorkModeComposer.open();
             }
           }, 0);
-          return;
-        }
-        var ieBtn = t.closest('#wm-reader [data-wml-inline-edit]');
-        if (ieBtn) {
-          e.stopPropagation();
-          e.preventDefault();
-          startInlineEdit(ieBtn.getAttribute('data-wml-inline-edit'));
           return;
         }
         var myvClick = t.closest('#wm-reader [data-wml-myvoice]');

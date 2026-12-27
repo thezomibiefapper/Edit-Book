@@ -2424,7 +2424,7 @@ html body #work-mode .wml-swap-pill.is-manual {
   background: rgba(99, 102, 241, 0.14) !important;
 }
 html body #work-mode .wml-sel-badge {
-  grid-column: 1 / -1 !important;
+  flex: 1 0 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
