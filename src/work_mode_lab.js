@@ -5130,22 +5130,11 @@
       state.aiStartedAt = Date.now();
       state.aiLoadingPid = pid;
       state.aiLoadingMode = activeMode;
-      var textEl = paraEl.querySelector('.wm-para-text');
-      // Insert status pill as a SIBLING BEFORE .wm-para-text (NEVER inside it),
-      // so TTS karaoke word-wrapping can never flatten the pill into paragraph prose.
-      if (textEl && textEl.parentNode) {
-        var pill = doc.createElement('div');
-        pill.className = isSov ? 'wml-swap-pill is-sov wml-loading-pill' : (isMyv ? 'wml-swap-pill is-myv wml-loading-pill' : 'wml-swap-pill wml-loading-pill');
-        pill.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 0.0s' : (isMyv ? '\u23F3 My Voice (50%)\u2026 0.0s' : '\u23F3 Generating AI Variation\u2026 0.0s'));
-        textEl.parentNode.insertBefore(pill, textEl);
-        syncHasPill(paraEl);
-      }
+      // Loading progress is shown on the buttons only (never injected into the paragraph DOM).
       var paintElapsed = function () {
         var sec = ((Date.now() - state.aiStartedAt) / 1000).toFixed(1) + 's';
         var liveEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
         if (!liveEl) return;
-        var p = liveEl.querySelector('.wml-loading-pill');
-        if (p) p.textContent = (isSov ? '\u23F3 Sovereign Override\u2026 ' : (isMyv ? '\u23F3 My Voice (50%)\u2026 ' : '\u23F3 Generating AI Variation\u2026 ')) + sec;
         var btns = liveEl.querySelectorAll(sel);
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.remove('wml-is-done');
