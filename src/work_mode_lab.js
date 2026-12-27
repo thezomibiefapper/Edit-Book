@@ -3627,6 +3627,8 @@
     if (role) metaBits.push(role);
     metaBits.push(words + 'w');
     if (critics > 0) metaBits.push(critics + (critics === 1 ? ' flag' : ' flags'));
+    var selActive = !!(state.selTarget && state.selTarget.pid === pid && state.selTarget.text);
+    var selWords = selActive ? countWords(state.selTarget.text) : 0;
     return '' +
       '<div class="wml-ii-top">' +
         '<span class="wml-ii-lock ' + (locked ? 'is-locked' : 'is-open') + '">' + (locked ? '\uD83D\uDD12 LOCKED' : 'UNLOCKED') + '</span>' +
@@ -3641,6 +3643,7 @@
       '<div class="wml-ii-meta">' + esc(metaBits.join(' · ')) + '</div>' +
       (triggerTxt ? '<div class="wml-ii-trig">' + esc(triggerTxt) + '</div>' : '') +
       '<div class="wml-ii-acts">' +
+        (selActive ? '<div class="wml-sel-badge" title="' + esc(state.selTarget.text.slice(0, 120)) + '">\u2702 Selection (' + selWords + 'w) <button type="button" data-wml-clear-sel="1" title="Clear selection (return to full paragraph)">\u00D7</button></div>' : '') +
         '<button type="button" class="wml-ii-btn is-myv" data-wml-myvoice="' + esc(pid) + '" title="Prabhat Voice-DNA ~50% rewrite + hard slop-delete + read aloud (Shift+,)">\uD83E\uDDEC Voice <kbd>\u21E7,</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
@@ -5301,6 +5304,69 @@
     }
   }
 
+  function readDomSelectionInReader() {
+    var sel = global.getSelection ? global.getSelection() : null;
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var raw = String(sel.toString() || '');
+    var trimmed = raw.trim();
+    if (!trimmed || trimmed.length < 2) return null;
+    var range = sel.getRangeAt(0);
+    var node = range.commonAncestorContainer;
+    var el = node && node.nodeType === 1 ? node : (node ? node.parentElement : null);
+    var textEl = el && el.closest ? el.closest('#wm-reader .wm-para-text') : null;
+    if (!textEl) return null;
+    var paraEl = textEl.closest('.wm-para[data-pid]');
+    var pid = paraEl ? paraEl.getAttribute('data-pid') : '';
+    if (!pid) return null;
+    var start = -1;
+    try {
+      var pre = doc.createRange();
+      pre.selectNodeContents(textEl);
+      pre.setEnd(range.startContainer, range.startOffset);
+      start = pre.toString().length;
+    } catch (e) { start = -1; }
+    var leadWs = raw.length - raw.replace(/^\s+/, '').length;
+    if (start >= 0) start += leadWs;
+    return { pid: pid, text: trimmed, start: start, end: start >= 0 ? start + trimmed.length : -1 };
+  }
+
+  function clearSelectionTarget() {
+    var prevPid = state.selTarget ? state.selTarget.pid : '';
+    state.selTarget = null;
+    if (prevPid) refreshInlineInfo(prevPid);
+  }
+
+  function syncSelectionTarget() {
+    var next = readDomSelectionInReader();
+    var prevPid = state.selTarget ? state.selTarget.pid : '';
+    var prevTxt = state.selTarget ? state.selTarget.text : '';
+    if (next) {
+      if (next.pid !== prevPid || next.text !== prevTxt) {
+        state.selTarget = next;
+        if (prevPid && prevPid !== next.pid) refreshInlineInfo(prevPid);
+        refreshInlineInfo(next.pid);
+      }
+    } else if (prevPid) {
+      if (state.selPinnedUntil && Date.now() < state.selPinnedUntil) return;
+      state.selTarget = null;
+      refreshInlineInfo(prevPid);
+    }
+  }
+
+  function spliceSelection(base, target, replacement) {
+    if (!base || !target || !target.text) return replacement;
+    var needle = target.text;
+    var rep = String(replacement || '').trim();
+    if (target.start >= 0 && base.slice(target.start, target.start + needle.length) === needle) {
+      return base.slice(0, target.start) + rep + base.slice(target.start + needle.length);
+    }
+    var idx = base.indexOf(needle);
+    if (idx !== -1) {
+      return base.slice(0, idx) + rep + base.slice(idx + needle.length);
+    }
+    return base;
+  }
+
   function triggerAiVariation(opts) {
     opts = opts || {};
     var autoSpeak = !!opts.autoSpeak;
@@ -5319,15 +5385,28 @@
       renderDrawer();
       return;
     }
+    var liveSel = readDomSelectionInReader();
+    if (liveSel) state.selTarget = liveSel;
     var reqPid = state.activePid;
+    var selTarget = (state.selTarget && state.selTarget.text && state.selTarget.pid === reqPid) ? state.selTarget : null;
     var reqPara = state.activePara || findPara(reqPid);
-    // Always rewrite from the ORIGINAL para text, never compound-drift!
+    // Full-para mode always rewrites from immutable ORIGINAL text (no compound drift).
+    // Selection-only mode uses the currently visible paragraph text so you can edit sentence by sentence.
     var orig = reqPara ? paraTextFromObj(reqPara) : normalizeSpace(state.activeText);
-    if (!orig) {
+    var baseText = selTarget
+      ? ((state.paraSwaps[reqPid] && state.paraSwaps[reqPid].currentText) ? state.paraSwaps[reqPid].currentText : orig)
+      : orig;
+    if (!baseText) {
       state.aiError = 'No active paragraph selected.';
       if (state.drawerOpen) renderDrawer();
       return;
     }
+    if (selTarget && baseText.indexOf(selTarget.text) === -1) {
+      selTarget = null;
+      clearSelectionTarget();
+    }
+    var isSpanMode = !!selTarget;
+    var targetText = isSpanMode ? selTarget.text : orig;
     var histMap = isSov
       ? (state.sovHistoryByPid || (state.sovHistoryByPid = {}))
       : (isMyv ? (state.myVoiceHistoryByPid || (state.myVoiceHistoryByPid = {})) : (state.aiHistoryByPid || (state.aiHistoryByPid = {})));
@@ -5347,25 +5426,42 @@
 
     var prev = [];
     for (var i = 0; i < histMap[reqPid].length; i++) prev.push(histMap[reqPid][i].text);
-    var promptObj = isSov ? buildSovereignPrompt(orig, prev) : (isMyv ? buildMyVoicePrompt(orig, prev) : buildAntiSlopPrompt(orig, prev));
+    var promptObj = isSov ? buildSovereignPrompt(targetText, prev) : (isMyv ? buildMyVoicePrompt(targetText, prev) : buildAntiSlopPrompt(targetText, prev));
+    if (isSpanMode) {
+      promptObj.user =
+        'SENTENCE-ONLY REWRITE MODE (STRICT):\n' +
+        'Rewrite ONLY the TARGET SPAN below so it flows naturally inside the FULL CONTEXT PARAGRAPH.\n' +
+        'Keep every other sentence in the paragraph completely untouched.\n' +
+        'Return ONLY the rewritten replacement for the TARGET SPAN — no surrounding sentences, no quotation marks, no labels, no preamble.\n\n' +
+        'TARGET SPAN TO REWRITE:\n"""\n' + selTarget.text + '\n"""\n\n' +
+        'FULL PARAGRAPH (READ-ONLY CONTEXT):\n"""\n' + baseText + '\n"""' +
+        (prev.length ? ('\n\nALREADY USED (produce a fresh different rewrite):\n' + prev.slice(-3).map(function (t, idx) { return (idx + 1) + '. ' + t; }).join('\n')) : '');
+    }
     var callOpts = isMyv ? { temperature: 0.82 + (histMap[reqPid].length % 3) * 0.05 } : undefined;
 
     var finalizeResult = function (rawText) {
       var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1) + 's';
       state.aiLoading = false;
       var clean = hardStripSlopSentences(sanitizeAiOutput(rawText));
-      var beforeSlop = analyzeSlop(orig);
-      var afterSlop = analyzeSlop(clean);
-      var beforeWords = countWords(orig);
-      var afterWords = countWords(clean);
+      if (isSpanMode && !clean.trim()) {
+        setInlineLoading(reqPid, false, null, mode);
+        showToast('AI returned empty replacement for selected text — try again', true);
+        return;
+      }
+      var finalParaText = isSpanMode ? spliceSelection(baseText, selTarget, clean) : clean;
+      if (isSpanMode) clearSelectionTarget();
+      var beforeSlop = analyzeSlop(baseText);
+      var afterSlop = analyzeSlop(finalParaText);
+      var beforeWords = countWords(baseText);
+      var afterWords = countWords(finalParaText);
       var wordDelta = afterWords - beforeWords;
       var wordDeltaPct = beforeWords ? Math.round((wordDelta / beforeWords) * 100) : 0;
-      var vBefore = scoreVoiceMatch(orig).score;
-      var vAfter = scoreVoiceMatch(clean).score;
-      var emCount = (clean.match(/[\u2014\u2013]|--/g) || []).length;
+      var vBefore = scoreVoiceMatch(baseText).score;
+      var vAfter = scoreVoiceMatch(finalParaText).score;
+      var emCount = (finalParaText.match(/[\u2014\u2013]|--/g) || []).length;
       if (!Array.isArray(histMap[reqPid])) histMap[reqPid] = [];
       var list = histMap[reqPid];
-      var diffOps = buildWordDiff(orig, clean);
+      var diffOps = buildWordDiff(targetText, clean);
       var diffTotal = 0, diffChg = 0;
       for (var di = 0; di < diffOps.length; di++) {
         var dop = diffOps[di].op || diffOps[di].type;
@@ -5381,7 +5477,7 @@
         pctChanged: pctChanged,
         model: state.aiLastModel,
         provider: cfg.provider,
-        text: clean,
+        text: finalParaText,
         slopBefore: beforeSlop.score,
         slopAfter: afterSlop.score,
         slopDelta: afterSlop.score - beforeSlop.score,
@@ -5400,11 +5496,11 @@
         state.aiHistoryPid = reqPid;
       }
       savePersistedHistory();
-      var metaTag = entry.model + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · ' + elapsed;
-      applyInlineSwap(reqPid, clean, entry.num, metaTag, mode);
+      var metaTag = entry.model + (isSpanMode ? ' · \u2702 Sent' : '') + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · ' + elapsed;
+      applyInlineSwap(reqPid, finalParaText, entry.num, metaTag, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
-      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + ' ready in ' + elapsed + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · DNA ' + entry.voiceAfter + '% (D Default)');
-      if (autoSpeak) speakText(clean);
+      showToast((isSov ? 'Sovereign #' : (isMyv ? 'My Voice #' : 'AI Variation #')) + entry.num + (isSpanMode ? ' (selection only)' : '') + ' ready in ' + elapsed + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · DNA ' + entry.voiceAfter + '% (D Default)');
+      if (autoSpeak) speakText(finalParaText);
       if (state.drawerOpen) renderDrawer();
     };
 
@@ -5803,7 +5899,7 @@
         for (var i = 0; i < muts.length; i++) {
           var t = muts[i].target;
           if (!t || !t.closest) { scheduleSync(); return; }
-          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('#' + SAVED_PILL_ID) || t.closest('#wml-saved-menu') || t.closest('.wml-inline-info') || t.closest('.wml-inline-editor-wrap') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill') || t.classList.contains('wml-inline-editor')))) {
+          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('#' + SAVED_PILL_ID) || t.closest('#wml-saved-menu') || t.closest('.wml-inline-info') || t.closest('.wml-inline-editor-wrap') || t.closest('.wml-sel-badge') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill') || t.classList.contains('wml-inline-editor')))) {
             continue;
           }
           scheduleSync();
@@ -5829,22 +5925,40 @@
         global.addEventListener('beforeunload', flushPendingInlineEdit);
         global.addEventListener('pagehide', flushPendingInlineEdit);
       }
-      wm.addEventListener('dblclick', function (e) {
+      if (!global.__wmlSelChangeBound) {
+        global.__wmlSelChangeBound = true;
+        var selTimer = null;
+        doc.addEventListener('selectionchange', function () {
+          if (selTimer) global.clearTimeout(selTimer);
+          selTimer = global.setTimeout(syncSelectionTarget, 45);
+        });
+      }
+      wm.addEventListener('mousedown', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
-        var textEl = t.closest('#wm-reader .wm-para-text');
-        if (!textEl) return;
-        var paraEl = textEl.closest('.wm-para[data-pid]');
-        if (!paraEl) return;
-        var pid = paraEl.getAttribute('data-pid');
-        if (!pid) return;
-        e.preventDefault();
-        e.stopPropagation();
-        startInlineEdit(pid);
-      });
+        // Preserve active text selection when clicking any AI button or clear-sel button
+        if (t.closest('[data-wml-myvoice], [data-wml-sovereign], [data-wml-open="variety"], [data-wml-clear-sel]')) {
+          var live = readDomSelectionInReader();
+          if (live) {
+            state.selTarget = live;
+            state.selPinnedUntil = Date.now() + 1200;
+          } else if (state.selTarget) {
+            state.selPinnedUntil = Date.now() + 1200;
+          }
+          return;
+        }
+      }, true);
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
+        var clrSel = t.closest('#wm-reader [data-wml-clear-sel]');
+        if (clrSel) {
+          e.stopPropagation();
+          e.preventDefault();
+          clearSelectionTarget();
+          try { if (global.getSelection) global.getSelection().removeAllRanges(); } catch (e0) { /* ignore */ }
+          return;
+        }
         var cmdBtn = t.closest('#wm-reader [data-wml-compose]');
         if (cmdBtn) {
           e.stopPropagation();
