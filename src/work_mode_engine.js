@@ -3285,6 +3285,10 @@
     if (key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (state.jump.open) {
+        closeJump(true);
+        return;
+      }
       var wmcEl = doc.getElementById('wmc-root');
       if (wmcEl && wmcEl.classList.contains('is-open') && global.WorkModeComposer && typeof global.WorkModeComposer.close === 'function') {
         global.WorkModeComposer.close();
@@ -3300,6 +3304,29 @@
     }
 
     if (isEditable(target)) {
+      if (state.jump.open && target && target.id === 'wm-jump-input') {
+        if (key === 'ArrowDown') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          moveJumpSel(1);
+          return;
+        }
+        if (key === 'ArrowUp') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          moveJumpSel(-1);
+          return;
+        }
+        if (key === 'Enter') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          var jres = state.jump.results || [];
+          if (jres.length) {
+            chooseJump(clamp(Number(state.jump.sel) || 0, 0, jres.length - 1));
+          }
+          return;
+        }
+      }
       // Cmd/Ctrl+K would otherwise open the legacy Spotlight palette on top of Work Mode.
       if ((e.ctrlKey || e.metaKey) && low === 'k') {
         e.preventDefault();

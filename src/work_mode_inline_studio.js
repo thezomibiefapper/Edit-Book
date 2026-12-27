@@ -1232,6 +1232,7 @@
     if (saveBtn) {
       saveBtn.addEventListener('click', function () {
         saveDraft(state.activePid, state.activeSlot, state.draftText);
+        if (global.WorkModeLab && typeof global.WorkModeLab.updateSavedPill === 'function') global.WorkModeLab.updateSavedPill();
         renderWorkbench();
         showToast('\uD83D\uDCBE Saved Draft ' + state.activeSlot + ' for ' + state.activePid, 'ok');
       });
@@ -1256,6 +1257,16 @@
       resetBtn.addEventListener('click', function () {
         if (rec.voice_locked) return;
         state.draftText = rec.original;
+        if (rec.snapshots && rec.snapshots[state.activeSlot]) {
+          delete rec.snapshots[state.activeSlot];
+          if (!Object.keys(rec.snapshots).length) {
+            deleteDraft(state.activePid);
+          } else {
+            persistDrafts();
+            refreshDraftBadges();
+          }
+        }
+        if (global.WorkModeLab && typeof global.WorkModeLab.updateSavedPill === 'function') global.WorkModeLab.updateSavedPill();
         state.viewTab = 'edit';
         renderWorkbench();
         showToast('\u21BA Reset Draft ' + state.activeSlot + ' to Original.', 'ok');

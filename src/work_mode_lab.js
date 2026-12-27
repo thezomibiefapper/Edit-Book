@@ -3779,6 +3779,15 @@
     return '';
   }
 
+  function isEffectiveInlineDraft(pid, dr) {
+    var txt = extractInlineDraftText(dr);
+    if (!txt) return false;
+    var p = findPara(pid);
+    var orig = p ? paraTextFromObj(p) : '';
+    if (orig && txt.trim() === orig.trim()) return false;
+    return true;
+  }
+
   function totalSavedEditsCount() {
     var seen = {};
     var sk = Object.keys(state.paraSwaps || {});
@@ -3788,7 +3797,7 @@
     var drafts = readInlineDraftsMap();
     var dk = Object.keys(drafts);
     for (var j = 0; j < dk.length; j++) {
-      if (extractInlineDraftText(drafts[dk[j]])) seen[dk[j]] = 1;
+      if (isEffectiveInlineDraft(dk[j], drafts[dk[j]])) seen[dk[j]] = 1;
     }
     return Object.keys(seen).length;
   }
@@ -3824,7 +3833,7 @@
         lines.push('---', '', '## ' + (p.section_title || p.section), '');
       }
       var sw = state.paraSwaps[p.p_id];
-      var drText = extractInlineDraftText(drafts[p.p_id]);
+      var drText = isEffectiveInlineDraft(p.p_id, drafts[p.p_id]) ? extractInlineDraftText(drafts[p.p_id]) : '';
       var text = (sw && sw.currentText) ? sw.currentText : (drText ? drText : paraTextFromObj(p));
       if (p.is_heading) {
         lines.push('### ' + text, '');
@@ -3925,6 +3934,7 @@
     for (var j = 0; j < dk.length; j++) {
       var dpid = dk[j];
       var dr = drafts[dpid];
+      if (!isEffectiveInlineDraft(dpid, dr)) continue;
       var dtxt = extractInlineDraftText(dr);
       if (dtxt) pushOne(dpid, dtxt, 'live', 1, 'manual', (dr && dr.updatedAt) || '');
     }
@@ -5821,6 +5831,7 @@
     getSavedText: getSavedText,
     backupEditsToSheet: backupEditsToSheet,
     restoreEditsFromSheet: restoreEditsFromSheet,
+    updateSavedPill: updateSavedPill,
     exportEditedManuscriptMd: exportEditedManuscriptMd,
     exportEditsJson: exportEditsJson,
     analyzeSlop: analyzeSlop,
