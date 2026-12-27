@@ -2200,8 +2200,8 @@
     }
   }
 
-  function selectPara(pid) {
-    applyTarget(pid, null);
+  function selectPara(pid, opts) {
+    applyTarget(pid, null, opts);
   }
 
   function selectLine(lid) {
@@ -3600,6 +3600,7 @@
     close: close,
     toggle: toggle,
     selectPara: selectPara,
+    stopTts: stopTts,
     isOpen: function () { return state.open; },
     version: '1.0'
   };

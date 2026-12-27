@@ -4277,13 +4277,16 @@
     if (state.inlineEditPid) finishInlineEdit(true);
     var wm = state.wmRoot || doc.getElementById('work-mode');
     if (!wm) return;
+    var scroller = wm.querySelector('#wm-reader-scroll');
+    var savedScrollTop = scroller ? scroller.scrollTop : null;
     try {
-      if (global.WorkMode && typeof global.WorkMode.stopSpeech === 'function') global.WorkMode.stopSpeech();
+      if (global.WorkMode && typeof global.WorkMode.stopTts === 'function') global.WorkMode.stopTts();
       else if (global.speechSynthesis && typeof global.speechSynthesis.cancel === 'function') global.speechSynthesis.cancel();
     } catch (e) { /* ignore */ }
     if (global.WorkMode && typeof global.WorkMode.selectPara === 'function') {
-      try { global.WorkMode.selectPara(pid); } catch (e2) { /* ignore */ }
+      try { global.WorkMode.selectPara(pid, { scroll: false, suppressRestart: true }); } catch (e2) { /* ignore */ }
     }
+    if (scroller && savedScrollTop !== null) scroller.scrollTop = savedScrollTop;
     // Re-query AFTER selectPara(pid) in case selection refreshed the paragraph node.
     var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
     var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
