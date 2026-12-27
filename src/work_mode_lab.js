@@ -3618,7 +3618,7 @@
     try { dna = scoreVoiceMatch(text).score; } catch (e) { dna = 0; }
     var slopCls = analysis.score >= 25 ? 'is-bad' : (analysis.score >= 15 ? 'is-warn' : 'is-ok');
     var triageTxt = locked ? 'VOICE-LOCKED' : (analysis.score >= 25 ? 'SURGERY' : (analysis.score >= 15 ? 'TIGHTEN' : 'CLEAN'));
-    var tierLabel = swapped ? ((swapped.mode === 'sovereign' ? 'SOV #' : (swapped.mode === 'myvoice' ? 'VOICE #' : 'VAR #')) + swapped.num) : triageTxt;
+    var tierLabel = swapped ? (swapped.mode === 'manual' ? 'MANUAL' : ((swapped.mode === 'sovereign' ? 'SOV #' : (swapped.mode === 'myvoice' ? 'VOICE #' : 'VAR #')) + swapped.num)) : triageTxt;
     var triggerTxt = '';
     if (analysis.topTriggers && analysis.topTriggers.length && analysis.score >= 6) {
       triggerTxt = analysis.topTriggers.slice(0, 2).map(function (tr) { return tr.badge; }).join(' · ');
@@ -3645,6 +3645,7 @@
         '<button type="button" class="wml-ii-btn is-sov" data-wml-sovereign="' + esc(pid) + '" title="Sovereign Finitude Philosophy Override + read aloud (Shift+.)">\u2694 Sov <kbd>\u21E7.</kbd></button>' +
         '<button type="button" class="wml-ii-btn is-var" data-wml-open="variety" data-wml-pid="' + esc(pid) + '" title="Instant AI Variation + read aloud (Shift+/ or F)">\u2728 Var <kbd>\u21E7/</kbd></button>' +
         (swapped ? '<button type="button" class="wml-ii-btn" data-wml-default="' + esc(pid) + '" title="Restore original paragraph (D)">\u21BA Def <kbd>D</kbd></button>' : '') +
+        '<button type="button" class="wml-ii-btn" data-wml-inline-edit="' + esc(pid) + '" title="Edit paragraph text directly inline (or double-click paragraph)">\u270E Edit</button>' +
         '<button type="button" class="wml-ii-btn" data-wml-compose="' + esc(pid) + '" title="Send command to Google Sheet (C)">Cmd <kbd>C</kbd></button>' +
       '</div>';
   }
@@ -3894,7 +3895,7 @@
       var p = findPara(pid);
       var locked = isVoiceLocked(p);
       var orig = p ? paraTextFromObj(p) : '';
-      var modeLabel = mode === 'sovereign' ? 'SOVEREIGN' : (mode === 'myvoice' ? 'MY_VOICE' : (mode === 'live' ? 'LIVE_EDIT' : 'VARIATION'));
+      var modeLabel = mode === 'sovereign' ? 'SOVEREIGN' : (mode === 'myvoice' ? 'MY_VOICE' : (mode === 'manual' ? 'MANUAL_EDIT' : (mode === 'live' ? 'LIVE_EDIT' : 'VARIATION')));
       cmds.push({
         id: 'EDIT-' + pid,
         Command_ID: 'EDIT-' + pid,
@@ -4025,7 +4026,7 @@
         var num = m && m[2] ? Number(m[2]) : 1;
         var model = m && m[3] ? m[3].trim() : 'sheet-backup';
         var cleanTxt = m ? rawTxt.slice(m[0].length).trim() : rawTxt;
-        var mode = modeRaw === 'SOVEREIGN' ? 'sovereign' : (modeRaw === 'MY_VOICE' ? 'myvoice' : 'variety');
+        var mode = modeRaw === 'SOVEREIGN' ? 'sovereign' : (modeRaw === 'MY_VOICE' ? 'myvoice' : ((modeRaw === 'MANUAL_EDIT' || modeRaw === 'LIVE_EDIT') ? 'manual' : 'variety'));
         var pObj = findPara(pid);
         var origText = pObj ? paraTextFromObj(pObj) : '';
         var prev = state.paraSwaps[pid];
@@ -4132,9 +4133,11 @@
     var mode = (sw && sw.mode) || 'variety';
     var isSov = mode === 'sovereign';
     var isMyv = mode === 'myvoice';
-    var cls = isSov ? 'wml-swap-pill is-sov' : (isMyv ? 'wml-swap-pill is-myv' : 'wml-swap-pill');
-    var lbl = isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : (isMyv ? ('\uD83E\uDDEC My Voice #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1))));
-    return '<div class="' + cls + '">' + lbl + (sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only</div>';
+    var isMan = mode === 'manual';
+    var cls = isMan ? 'wml-swap-pill is-manual' : (isSov ? 'wml-swap-pill is-sov' : (isMyv ? 'wml-swap-pill is-myv' : 'wml-swap-pill'));
+    var lbl = isMan ? '\u270E Manual Edit' : (isSov ? ('\u2694 Sovereign #' + esc(String(sw.num || 1))) : (isMyv ? ('\uD83E\uDDEC My Voice #' + esc(String(sw.num || 1))) : ('\u2728 AI Variation #' + esc(String(sw.num || 1)))));
+    var suffix = isMan ? ' · Saved Locally' : ((sw.model ? (' · ' + esc(sw.model)) : '') + ' · Preview Only');
+    return '<div class="' + cls + '">' + lbl + suffix + '</div>';
   }
 
   function syncHasPill(paraEl) {
@@ -4232,6 +4235,132 @@
     refreshInlineInfo(pid);
     showToast('Restored original paragraph (saved)');
     renderDrawer();
+  }
+
+  function finishInlineEdit(commit) {
+    var pid = state.inlineEditPid;
+    if (!pid || !doc) return;
+    state.inlineEditPid = '';
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    var paraEl = wm ? wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]') : null;
+    if (!paraEl) return;
+    var wrap = paraEl.querySelector('.wml-inline-editor-wrap');
+    var ta = wrap ? wrap.querySelector('.wml-inline-editor') : null;
+    var textEl = paraEl.querySelector('.wm-para-text');
+    var nextVal = ta ? String(ta.value || '').replace(/^\s+|\s+$/g, '') : '';
+    if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    if (textEl) textEl.style.display = '';
+    if (!commit) {
+      showToast('Inline edit cancelled');
+      return;
+    }
+    var pObj = findPara(pid);
+    var origText = pObj ? paraTextFromObj(pObj) : '';
+    var prev = state.paraSwaps[pid];
+    if (!nextVal || (origText && nextVal === origText.trim())) {
+      if (prev) {
+        restoreInlineDefault(pid);
+      }
+      return;
+    }
+    if (prev && prev.currentText === nextVal) return;
+    applyInlineSwap(pid, nextVal, 1, 'manual', 'manual');
+    showToast('Saved inline edit (permanent)');
+  }
+
+  function startInlineEdit(pid) {
+    if (!pid || !doc) return;
+    if (state.inlineEditPid === pid) return;
+    if (state.inlineEditPid) finishInlineEdit(true);
+    var wm = state.wmRoot || doc.getElementById('work-mode');
+    if (!wm) return;
+    var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
+    var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
+    if (!paraEl || !textEl) return;
+    try {
+      if (global.WorkMode && typeof global.WorkMode.stopSpeech === 'function') global.WorkMode.stopSpeech();
+      else if (global.speechSynthesis && typeof global.speechSynthesis.cancel === 'function') global.speechSynthesis.cancel();
+    } catch (e) { /* ignore */ }
+    if (global.WorkMode && typeof global.WorkMode.selectPara === 'function') {
+      try { global.WorkMode.selectPara(pid); } catch (e2) { /* ignore */ }
+    }
+    var pObj = findPara(pid);
+    var curText = (state.paraSwaps[pid] && state.paraSwaps[pid].currentText)
+      ? state.paraSwaps[pid].currentText
+      : (pObj ? paraTextFromObj(pObj) : normalizeSpace(textEl.textContent));
+
+    var wrap = doc.createElement('div');
+    wrap.className = 'wml-inline-editor-wrap';
+    var ta = doc.createElement('textarea');
+    ta.className = 'wml-inline-editor';
+    ta.value = curText;
+    ta.setAttribute('aria-label', 'Edit paragraph inline');
+
+    var bar = doc.createElement('div');
+    bar.className = 'wml-inline-editor-bar';
+    var hint = doc.createElement('span');
+    hint.className = 'wml-inline-editor-hint';
+    hint.textContent = 'Ctrl+Enter or click outside to save \u00B7 Esc to cancel';
+    var btns = doc.createElement('div');
+    btns.className = 'wml-inline-editor-btns';
+    var cancelBtn = doc.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'wml-ie-btn is-cancel';
+    cancelBtn.textContent = 'Cancel';
+    var saveBtn = doc.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'wml-ie-btn is-save';
+    saveBtn.textContent = '\u2713 Save';
+    btns.appendChild(cancelBtn);
+    btns.appendChild(saveBtn);
+    bar.appendChild(hint);
+    bar.appendChild(btns);
+    wrap.appendChild(ta);
+    wrap.appendChild(bar);
+
+    var autoSize = function () {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(96, ta.scrollHeight + 4) + 'px';
+    };
+
+    var cancelled = false;
+    cancelBtn.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      cancelled = true;
+      finishInlineEdit(false);
+    });
+    saveBtn.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      cancelled = true;
+      finishInlineEdit(true);
+    });
+    ta.addEventListener('input', autoSize);
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelled = true;
+        finishInlineEdit(false);
+      } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelled = true;
+        finishInlineEdit(true);
+      }
+    });
+    ta.addEventListener('blur', function () {
+      if (cancelled || state.inlineEditPid !== pid) return;
+      global.setTimeout(function () {
+        if (!cancelled && state.inlineEditPid === pid) finishInlineEdit(true);
+      }, 0);
+    });
+
+    textEl.style.display = 'none';
+    if (textEl.nextSibling) paraEl.insertBefore(wrap, textEl.nextSibling);
+    else paraEl.appendChild(wrap);
+    state.inlineEditPid = pid;
+    autoSize();
+    try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e3) { /* ignore */ }
   }
 
   function decorateReader() {
@@ -5674,7 +5803,7 @@
         for (var i = 0; i < muts.length; i++) {
           var t = muts[i].target;
           if (!t || !t.closest) { scheduleSync(); return; }
-          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('#' + SAVED_PILL_ID) || t.closest('#wml-saved-menu') || t.closest('.wml-inline-info') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill')))) {
+          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('#' + SAVED_PILL_ID) || t.closest('#wml-saved-menu') || t.closest('.wml-inline-info') || t.closest('.wml-inline-editor-wrap') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill') || t.classList.contains('wml-inline-editor')))) {
             continue;
           }
           scheduleSync();
@@ -5692,6 +5821,19 @@
     // Intercept clicks on our injected reader buttons & slop pills before Work Mode's reader delegate
     if (!wm.__wmlClickBound) {
       wm.__wmlClickBound = true;
+      wm.addEventListener('dblclick', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var textEl = t.closest('#wm-reader .wm-para-text');
+        if (!textEl) return;
+        var paraEl = textEl.closest('.wm-para[data-pid]');
+        if (!paraEl) return;
+        var pid = paraEl.getAttribute('data-pid');
+        if (!pid) return;
+        e.preventDefault();
+        e.stopPropagation();
+        startInlineEdit(pid);
+      });
       wm.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
@@ -5708,6 +5850,13 @@
               global.WorkModeComposer.open();
             }
           }, 0);
+          return;
+        }
+        var ieBtn = t.closest('#wm-reader [data-wml-inline-edit]');
+        if (ieBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          startInlineEdit(ieBtn.getAttribute('data-wml-inline-edit'));
           return;
         }
         var myvClick = t.closest('#wm-reader [data-wml-myvoice]');
@@ -5864,9 +6013,11 @@
     else boot();
   }
 
-  global.WorkModeLab = {
+    global.WorkModeLab = {
     open: open,
     close: close,
+    startInlineEdit: startInlineEdit,
+    finishInlineEdit: finishInlineEdit,
     quickVariation: quickVariation,
     quickSovereign: quickSovereign,
     quickMyVoice: quickMyVoice,

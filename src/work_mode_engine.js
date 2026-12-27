@@ -3285,6 +3285,12 @@
     if (key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (target && target.classList && target.classList.contains('wml-inline-editor')) {
+        if (global.WorkModeLab && typeof global.WorkModeLab.finishInlineEdit === 'function') {
+          global.WorkModeLab.finishInlineEdit(false);
+        }
+        return;
+      }
       if (state.jump.open) {
         closeJump(true);
         return;
