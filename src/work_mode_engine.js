@@ -258,6 +258,11 @@
 
   function paraText(p) {
     if (!p) return '';
+    // Read permanent saved swap if present (non-destructive: BOOK_GRAPH stays immutable for Def D restore)
+    if (global.WorkModeLab && typeof global.WorkModeLab.getSavedText === 'function') {
+      var saved = global.WorkModeLab.getSavedText(p.p_id);
+      if (saved) return saved;
+    }
     var parts = [];
     var lines = p.lines || [];
     for (var i = 0; i < lines.length; i++) {

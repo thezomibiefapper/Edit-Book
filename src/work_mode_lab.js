@@ -28,6 +28,10 @@
   var FALLBACK_QUEUE_KEY = 'ap_v28_user_cmds_queue_v1';
   var RADAR_COLLAPSE_KEY = 'ap_wml_radar_collapsed_v1';
   var AI_CONFIG_KEY = 'ap_wml_ai_config_v1';
+  var PARA_SWAPS_KEY = 'ap_wml_para_swaps_v1';
+  var AI_HISTORY_KEY = 'ap_wml_ai_history_v1';
+  var INLINE_DRAFTS_KEY = 'ap_wm_drafts_v8';
+  var SAVED_PILL_ID = 'wml-saved-pill';
   var EM_DASH = '\u2014';
   var EN_DASH = '\u2013';
   var ELLIPSIS = '\u2026';
@@ -3423,7 +3427,29 @@
       '#work-mode .wml-swap-pill { display: table; align-items: center; gap: 5px; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 9.5px; font-weight: 700; color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); letter-spacing: 0.04em; }',
       '#work-mode .wml-para-btn.is-default { border-color: rgba(255,255,255,0.28); color: #e5e7eb; background: rgba(255,255,255,0.06); }',
       '#work-mode .wml-para-btn.is-default:hover { border-color: #7dd3fc; color: #7dd3fc; }',
-      '#work-mode .wml-para-btn.is-default.is-hidden { display: none !important; }',
+      '#work-mode .wml-swap-pill.is-myv { color: #a7f3d0; border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.12); }',
+      '#work-mode #wml-saved-pill {',
+      '  appearance: none; height: 28px; padding: 0 10px; border-radius: 999px; cursor: pointer;',
+      '  border: 1px solid rgba(52,211,153,0.34); background: rgba(16,185,129,0.08);',
+      '  color: #a7f3d0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 10px; font-weight: 700;',
+      '  white-space: nowrap; transition: background 140ms ease, border-color 140ms ease;',
+      '}',
+      '#work-mode #wml-saved-pill:hover { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.7); }',
+      '#work-mode #wml-saved-pill.is-clean { border-color: rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #9ca3af; }',
+      '#work-mode #wml-saved-menu {',
+      '  position: fixed; top: 58px; right: 16px; z-index: 10050; min-width: 240px;',
+      '  padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);',
+      '  background: #14171f; box-shadow: 0 18px 46px rgba(0,0,0,0.65);',
+      '  display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans, "Instrument Sans", sans-serif);',
+      '}',
+      '#work-mode #wml-saved-menu button {',
+      '  appearance: none; text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer;',
+      '  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);',
+      '  color: #f3f4f6; font-size: 12px; font-weight: 600;',
+      '}',
+      '#work-mode #wml-saved-menu button:hover { border-color: rgba(56,189,248,0.6); background: rgba(56,189,248,0.1); }',
+      '#work-mode #wml-saved-menu button.is-danger:hover { border-color: rgba(248,113,113,0.65); color: #fecaca; background: rgba(248,113,113,0.12); }',
+      '#work-mode #wml-saved-menu .wml-sm-note { font-size: 10.5px; color: #9ca3af; padding: 2px 4px 4px; line-height: 1.4; }',
       '@keyframes wmlPulseBtn { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }',
       '#work-mode .wml-is-generating { border-color: rgba(56,189,248,0.85) !important; background: rgba(56,189,248,0.2) !important; color: #e0f2fe !important; animation: wmlPulseBtn 1s ease-in-out infinite !important; font-variant-numeric: tabular-nums !important; }',
       '#work-mode .wml-is-done { border-color: rgba(52,211,153,0.8) !important; background: rgba(52,211,153,0.18) !important; color: #a7f3d0 !important; font-variant-numeric: tabular-nums !important; }',
@@ -3636,6 +3662,238 @@
     info.innerHTML = buildInlineInfoHtml(pid, pObj, txt, sw);
   }
 
+  function loadPersistedMemory() {
+    try {
+      var rawSwaps = storageGet(PARA_SWAPS_KEY);
+      if (rawSwaps) {
+        var parsed = JSON.parse(rawSwaps);
+        if (parsed && typeof parsed === 'object') {
+          var keys = Object.keys(parsed);
+          for (var i = 0; i < keys.length; i++) {
+            var pid = keys[i];
+            var rec = parsed[pid];
+            if (rec && rec.currentText) {
+              state.paraSwaps[pid] = {
+                originalHtml: '',
+                originalText: '',
+                currentText: String(rec.currentText),
+                num: Number(rec.num) || 1,
+                model: String(rec.model || ''),
+                mode: rec.mode || 'variety',
+                updatedAt: rec.updatedAt || ''
+              };
+            }
+          }
+        }
+      }
+      var rawHist = storageGet(AI_HISTORY_KEY);
+      if (rawHist) {
+        var h = JSON.parse(rawHist);
+        if (h && typeof h === 'object') {
+          if (h.ai && typeof h.ai === 'object') state.aiHistoryByPid = h.ai;
+          if (h.sov && typeof h.sov === 'object') state.sovHistoryByPid = h.sov;
+          if (h.myv && typeof h.myv === 'object') state.myVoiceHistoryByPid = h.myv;
+        }
+      }
+    } catch (e) { /* ignore corrupt storage */ }
+  }
+
+  function savePersistedSwaps() {
+    try {
+      var compact = {};
+      var keys = Object.keys(state.paraSwaps || {});
+      for (var i = 0; i < keys.length; i++) {
+        var pid = keys[i];
+        var sw = state.paraSwaps[pid];
+        if (!sw || !sw.currentText) continue;
+        compact[pid] = {
+          currentText: sw.currentText,
+          num: sw.num || 1,
+          model: sw.model || '',
+          mode: sw.mode || 'variety',
+          updatedAt: sw.updatedAt || new Date().toISOString()
+        };
+      }
+      storageSet(PARA_SWAPS_KEY, JSON.stringify(compact));
+    } catch (e) { /* quota fallback */ }
+    updateSavedPill();
+  }
+
+  function trimHistMap(map) {
+    var out = {};
+    var keys = Object.keys(map || {});
+    for (var i = 0; i < keys.length; i++) {
+      var arr = map[keys[i]];
+      if (!Array.isArray(arr) || !arr.length) continue;
+      out[keys[i]] = arr.slice(0, 6).map(function (it) {
+        return {
+          num: it.num, mode: it.mode, elapsed: it.elapsed, pctChanged: it.pctChanged,
+          model: it.model, provider: it.provider, text: it.text,
+          slopBefore: it.slopBefore, slopAfter: it.slopAfter, slopDelta: it.slopDelta,
+          words: it.words, wordDelta: it.wordDelta, wordDeltaPct: it.wordDeltaPct,
+          voiceBefore: it.voiceBefore, voiceAfter: it.voiceAfter, emCount: it.emCount
+        };
+      });
+    }
+    return out;
+  }
+
+  function savePersistedHistory() {
+    try {
+      storageSet(AI_HISTORY_KEY, JSON.stringify({
+        ai: trimHistMap(state.aiHistoryByPid),
+        sov: trimHistMap(state.sovHistoryByPid),
+        myv: trimHistMap(state.myVoiceHistoryByPid)
+      }));
+    } catch (e) { /* ignore quota */ }
+  }
+
+  function getSavedText(pid) {
+    var sw = pid && state.paraSwaps && state.paraSwaps[pid];
+    return sw && sw.currentText ? String(sw.currentText) : '';
+  }
+
+  function readInlineDraftsMap() {
+    try {
+      var raw = storageGet(INLINE_DRAFTS_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) { return {}; }
+  }
+
+  function totalSavedEditsCount() {
+    var seen = {};
+    var sk = Object.keys(state.paraSwaps || {});
+    for (var i = 0; i < sk.length; i++) seen[sk[i]] = 1;
+    var dk = Object.keys(readInlineDraftsMap());
+    for (var j = 0; j < dk.length; j++) seen[dk[j]] = 1;
+    return Object.keys(seen).length;
+  }
+
+  function downloadFile(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = doc.createElement('a');
+      a.href = url;
+      a.download = filename;
+      doc.body.appendChild(a);
+      a.click();
+      global.setTimeout(function () {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+    } catch (e) {
+      showToast('Download failed in this browser', true);
+    }
+  }
+
+  function exportEditedManuscriptMd() {
+    var g = global.BOOK_GRAPH;
+    if (!g || !Array.isArray(g.paragraphs)) { showToast('Manuscript data not ready', true); return; }
+    var drafts = readInlineDraftsMap();
+    var lines = ['# ANTI-PHILOSOPHY — Edited Manuscript Snapshot', '', 'Exported: ' + new Date().toISOString(), ''];
+    var curSec = '';
+    for (var i = 0; i < g.paragraphs.length; i++) {
+      var p = g.paragraphs[i];
+      if (p.section !== curSec) {
+        curSec = p.section;
+        lines.push('---', '', '## ' + (p.section_title || p.section), '');
+      }
+      var sw = state.paraSwaps[p.p_id];
+      var dr = drafts[p.p_id];
+      var text = (sw && sw.currentText) ? sw.currentText : ((dr && (dr.draftText || dr.text)) ? (dr.draftText || dr.text) : paraTextFromObj(p));
+      if (p.is_heading) {
+        lines.push('### ' + text, '');
+      } else {
+        var tag = sw ? ('<!-- ' + p.p_id + ' · ' + sw.mode + ' #' + sw.num + ' -->\n') : (dr ? ('<!-- ' + p.p_id + ' · live-edit -->\n') : ('<!-- ' + p.p_id + ' -->\n'));
+        lines.push(tag + text, '');
+      }
+    }
+    var stamp = new Date().toISOString().slice(0, 10);
+    downloadFile('ANTI-PHILOSOPHY_Edited_' + stamp + '.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+    showToast('Downloaded edited manuscript (.md)');
+  }
+
+  function exportEditsJson() {
+    var g = global.BOOK_GRAPH;
+    var drafts = readInlineDraftsMap();
+    var out = { exported_at: new Date().toISOString(), swaps: {}, live_drafts: drafts };
+    var sk = Object.keys(state.paraSwaps || {});
+    for (var i = 0; i < sk.length; i++) {
+      var pid = sk[i];
+      var p = findPara(pid);
+      out.swaps[pid] = {
+        p_id: pid,
+        section: p ? p.section : '',
+        mode: state.paraSwaps[pid].mode,
+        num: state.paraSwaps[pid].num,
+        model: state.paraSwaps[pid].model,
+        updatedAt: state.paraSwaps[pid].updatedAt,
+        original: p ? paraTextFromObj(p) : '',
+        edited: state.paraSwaps[pid].currentText
+      };
+    }
+    var stamp = new Date().toISOString().slice(0, 10);
+    downloadFile('ANTI-PHILOSOPHY_Edits_Backup_' + stamp + '.json', JSON.stringify(out, null, 2), 'application/json;charset=utf-8');
+    showToast('Downloaded edits backup (.json)');
+  }
+
+  function closeSavedMenu() {
+    var m = doc && doc.getElementById('wml-saved-menu');
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+  }
+
+  function toggleSavedMenu() {
+    var existing = doc && doc.getElementById('wml-saved-menu');
+    if (existing) { closeSavedMenu(); return; }
+    var wm = state.wmRoot || (doc && doc.getElementById('work-mode'));
+    if (!wm) return;
+    var nSwaps = Object.keys(state.paraSwaps || {}).length;
+    var nTotal = totalSavedEditsCount();
+    var menu = doc.createElement('div');
+    menu.id = 'wml-saved-menu';
+    menu.innerHTML =
+      '<div class="wml-sm-note"><strong>' + nTotal + ' saved ' + (nTotal === 1 ? 'edit' : 'edits') + '</strong> auto-saved in browser memory (survives closing/reloading). Use <strong>Def D</strong> on any paragraph to revert to the original.</div>' +
+      '<button type="button" data-wml-sm="md">Download Full Edited Book (.md)</button>' +
+      '<button type="button" data-wml-sm="json">Download Edits Backup (.json)</button>' +
+      (nSwaps > 0 ? '<button type="button" class="is-danger" data-wml-sm="reset">Revert All ' + nSwaps + ' AI Swaps to Original</button>' : '');
+    menu.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-wml-sm]') : null;
+      if (!btn) return;
+      var act = btn.getAttribute('data-wml-sm');
+      if (act === 'md') { exportEditedManuscriptMd(); closeSavedMenu(); }
+      else if (act === 'json') { exportEditsJson(); closeSavedMenu(); }
+      else if (act === 'reset') {
+        if (global.confirm('Revert all ' + nSwaps + ' saved AI paragraph swaps back to the original manuscript?')) {
+          var pids = Object.keys(state.paraSwaps || {});
+          for (var i = 0; i < pids.length; i++) restoreInlineDefault(pids[i]);
+          closeSavedMenu();
+        }
+      }
+    });
+    wm.appendChild(menu);
+  }
+
+  function updateSavedPill() {
+    var wm = state.wmRoot || (doc && doc.getElementById('work-mode'));
+    if (!wm) return;
+    var hdrRight = wm.querySelector('.wm-header-right');
+    if (!hdrRight) return;
+    var pill = doc.getElementById(SAVED_PILL_ID);
+    if (!pill) {
+      pill = doc.createElement('button');
+      pill.type = 'button';
+      pill.id = SAVED_PILL_ID;
+      pill.title = 'Permanent auto-saved edits — click to export or revert';
+      pill.addEventListener('click', function (e) { e.stopPropagation(); toggleSavedMenu(); });
+      hdrRight.insertBefore(pill, hdrRight.firstChild);
+    }
+    var n = totalSavedEditsCount();
+    pill.classList.toggle('is-clean', n === 0);
+    pill.textContent = n > 0 ? ('Saved \u2713 · ' + n) : 'Saved · 0';
+  }
+
   function swapPillHtml(sw) {
     var mode = (sw && sw.mode) || 'variety';
     var isSov = mode === 'sovereign';
@@ -3652,17 +3910,19 @@
     var paraEl = wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]');
     var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
     var prev = state.paraSwaps[pid];
-    var origHtml = prev ? prev.originalHtml : (textEl ? textEl.innerHTML : '');
-    var origText = prev ? prev.originalText : (textEl ? normalizeSpace(textEl.textContent) : '');
+    var origText = prev && prev.originalText ? prev.originalText : (findPara(pid) ? paraTextFromObj(findPara(pid)) : (textEl ? normalizeSpace(textEl.textContent) : ''));
+    var origHtml = prev && prev.originalHtml ? prev.originalHtml : (origText ? esc(origText) : (textEl ? textEl.innerHTML : ''));
     var sw = {
       originalHtml: origHtml,
       originalText: origText,
       currentText: newText,
       num: num || 1,
       model: model || '',
-      mode: mode || 'variety'
+      mode: mode || 'variety',
+      updatedAt: new Date().toISOString()
     };
     state.paraSwaps[pid] = sw;
+    savePersistedSwaps();
     if (paraEl && textEl) {
       textEl.innerHTML = swapPillHtml(sw) + '<div>' + esc(newText) + '</div>';
       paraEl.classList.add('is-wml-swapped');
@@ -3680,8 +3940,10 @@
     var wm = state.wmRoot || doc.getElementById('work-mode');
     var paraEl = wm ? wm.querySelector('#wm-reader .wm-para[data-pid="' + String(pid).replace(/"/g, '') + '"]') : null;
     var textEl = paraEl ? paraEl.querySelector('.wm-para-text') : null;
-    if (rec && paraEl && textEl) {
-      textEl.innerHTML = rec.originalHtml;
+    var pObj = findPara(pid);
+    var fallbackHtml = pObj ? esc(paraTextFromObj(pObj)) : '';
+    if (paraEl && textEl) {
+      textEl.innerHTML = (rec && rec.originalHtml) ? rec.originalHtml : fallbackHtml;
       paraEl.classList.remove('is-wml-swapped');
       paraEl.classList.remove('is-wml-sov');
       paraEl.classList.remove('is-wml-myv');
@@ -3689,8 +3951,9 @@
       if (defBtn) defBtn.classList.add('is-hidden');
     }
     delete state.paraSwaps[pid];
+    savePersistedSwaps();
     refreshInlineInfo(pid);
-    showToast('Restored original paragraph');
+    showToast('Restored original paragraph (saved)');
     renderDrawer();
   }
 
@@ -4728,6 +4991,7 @@
         state.aiHistory = list;
         state.aiHistoryPid = reqPid;
       }
+      savePersistedHistory();
       var metaTag = entry.model + (isMyv ? (' · ' + pctChanged + '% reshaped') : '') + ' · ' + elapsed;
       applyInlineSwap(reqPid, clean, entry.num, metaTag, mode);
       setInlineLoading(reqPid, false, elapsed, mode);
@@ -5078,6 +5342,7 @@
 
     injectStyles();
     decorateReader();
+    updateSavedPill();
 
     var live = readActiveFromDom();
     if (!live || !live.pid) return;
@@ -5130,7 +5395,7 @@
         for (var i = 0; i < muts.length; i++) {
           var t = muts[i].target;
           if (!t || !t.closest) { scheduleSync(); return; }
-          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('.wml-inline-info') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill')))) {
+          if (t.closest('#' + RAIL_CARD_ID) || t.closest('#' + DRAWER_ID) || t.closest('#' + SAVED_PILL_ID) || t.closest('#wml-saved-menu') || t.closest('.wml-inline-info') || (t.classList && (t.classList.contains('wml-mini-slop') || t.classList.contains('wml-loading-pill') || t.classList.contains('wml-swap-pill')))) {
             continue;
           }
           scheduleSync();
@@ -5289,7 +5554,12 @@
     if (state.booted || !doc) return;
     state.booted = true;
     state.radarCollapsed = storageGet(RADAR_COLLAPSE_KEY) === '1';
+    loadPersistedMemory();
     injectStyles();
+    doc.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && (e.target.closest('#wml-saved-menu') || e.target.closest('#' + SAVED_PILL_ID))) return;
+      closeSavedMenu();
+    });
     var wm = doc.getElementById('work-mode');
     if (wm) {
       state.wmRoot = wm;
@@ -5322,6 +5592,9 @@
     quickSovereign: quickSovereign,
     quickMyVoice: quickMyVoice,
     restoreDefault: restoreDefault,
+    getSavedText: getSavedText,
+    exportEditedManuscriptMd: exportEditedManuscriptMd,
+    exportEditsJson: exportEditsJson,
     analyzeSlop: analyzeSlop,
     generateVarieties: generateVarieties,
     generateRawStream: generateRawStream,
