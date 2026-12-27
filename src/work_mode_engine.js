@@ -3273,6 +3273,15 @@
 
     // Work Mode is open: it owns the keyboard, except while the CloudSync modal is stacked above it.
     if (doc.getElementById('ap-v28-cloud-sync-modal')) return;
+    // Ctrl/Cmd+S: Backup ALL manuscript edits straight to the connected Google Sheet
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (low === 's' || e.code === 'KeyS')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.backupEditsToSheet === 'function') {
+        global.WorkModeLab.backupEditsToSheet();
+      }
+      return;
+    }
     if (key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();

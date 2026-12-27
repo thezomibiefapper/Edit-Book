@@ -25999,6 +25999,15 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
 
     // Work Mode is open: it owns the keyboard, except while the CloudSync modal is stacked above it.
     if (doc.getElementById('ap-v28-cloud-sync-modal')) return;
+    // Ctrl/Cmd+S: Backup ALL manuscript edits straight to the connected Google Sheet
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (low === 's' || e.code === 'KeyS')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (global.WorkModeLab && typeof global.WorkModeLab.backupEditsToSheet === 'function') {
+        global.WorkModeLab.backupEditsToSheet();
+      }
+      return;
+    }
     if (key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -30335,6 +30344,150 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     showToast('Downloaded edits backup (.json)');
   }
 
+  function getSheetEndpoint() {
+    try {
+      var cs = global.CloudSync;
+      if (cs && typeof cs.getConfig === 'function') {
+        var cfg = cs.getConfig();
+        if (cfg && /^https?:\/\//i.test(String(cfg.sheetWebAppUrl || '').trim())) {
+          return String(cfg.sheetWebAppUrl).trim();
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function buildEditBackupCommands() {
+    var drafts = readInlineDraftsMap();
+    var seen = {};
+    var cmds = [];
+    var pushOne = function (pid, editedText, mode, num, model, updatedAt) {
+      if (!pid || !editedText || seen[pid]) return;
+      seen[pid] = 1;
+      var p = findPara(pid);
+      var locked = isVoiceLocked(p);
+      var orig = p ? paraTextFromObj(p) : '';
+      var modeLabel = mode === 'sovereign' ? 'SOVEREIGN' : (mode === 'myvoice' ? 'MY_VOICE' : (mode === 'live' ? 'LIVE_EDIT' : 'VARIATION'));
+      cmds.push({
+        id: 'EDIT-' + pid,
+        Command_ID: 'EDIT-' + pid,
+        created_at: updatedAt || new Date().toISOString(),
+        Created_At: updatedAt || new Date().toISOString(),
+        target_type: 'PARA',
+        Target_Type: 'PARA',
+        section: p ? String(p.section || '') : '',
+        Section: p ? String(p.section || '') : '',
+        p_id: pid,
+        P_ID: pid,
+        p_hash: hashOf(pid),
+        P_Hash: hashOf(pid),
+        l_id: '',
+        L_ID: '',
+        l_hash: '',
+        L_Hash: '',
+        voice_locked: locked,
+        Voice_Locked: locked ? 'TRUE' : 'FALSE',
+        action: locked ? 'COMMENT' : 'REWRITE',
+        Action: locked ? 'COMMENT' : 'REWRITE',
+        status: 'QUEUED',
+        Status: 'QUEUED',
+        command_text: '[MANUSCRIPT_EDIT · ' + modeLabel + (num ? (' #' + num) : '') + (model ? (' · ' + model) : '') + '] ' + editedText,
+        Command_Text: '[MANUSCRIPT_EDIT · ' + modeLabel + (num ? (' #' + num) : '') + (model ? (' · ' + model) : '') + '] ' + editedText,
+        target_excerpt: orig.slice(0, 220),
+        Target_Excerpt: orig.slice(0, 220)
+      });
+    };
+    var sk = Object.keys(state.paraSwaps || {});
+    for (var i = 0; i < sk.length; i++) {
+      var spid = sk[i];
+      var sw = state.paraSwaps[spid];
+      if (sw && sw.currentText) pushOne(spid, sw.currentText, sw.mode, sw.num, sw.model, sw.updatedAt);
+    }
+    var dk = Object.keys(drafts || {});
+    for (var j = 0; j < dk.length; j++) {
+      var dpid = dk[j];
+      var dr = drafts[dpid];
+      var dtxt = dr && (dr.draftText || dr.text);
+      if (dtxt) pushOne(dpid, dtxt, 'live', 1, 'manual', dr.updatedAt || '');
+    }
+    return cmds;
+  }
+
+  function backupEditsToSheet() {
+    if (state.sheetBackupBusy) { showToast('Sheet backup already running…'); return; }
+    var cmds = buildEditBackupCommands();
+    if (!cmds.length) { showToast('No edited paragraphs to back up yet'); return; }
+    var url = getSheetEndpoint();
+    if (!url) {
+      showToast('Google Sheet not connected — open Cloud Sync to link your Web App URL', true);
+      if (global.CloudSync && typeof global.CloudSync.openModal === 'function') global.CloudSync.openModal();
+      return;
+    }
+    if (typeof global.fetch !== 'function') { showToast('fetch() unavailable', true); return; }
+    state.sheetBackupBusy = true;
+    var pill = doc && doc.getElementById(SAVED_PILL_ID);
+    if (pill) pill.textContent = '\u23F3 Saving ' + cmds.length + ' \u2192 Sheet\u2026';
+    showToast('Backing up ' + cmds.length + ' edited ' + (cmds.length === 1 ? 'paragraph' : 'paragraphs') + ' to Google Sheet…');
+
+    global.fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'bulk_user_commands', commands: cmds })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || (data && data.ok === false)) {
+          throw new Error((data && data.error) || ('HTTP ' + res.status));
+        }
+        state.sheetBackupBusy = false;
+        state.lastSheetBackupAt = new Date().toISOString();
+        updateSavedPill();
+        showToast('\u2713 Backed up ' + (data && data.count != null ? data.count : cmds.length) + ' edits to Google Sheet!');
+      });
+    }).catch(function (err) {
+      state.sheetBackupBusy = false;
+      updateSavedPill();
+      showToast('Sheet backup failed: ' + String((err && err.message) || err), true);
+    });
+  }
+
+  function restoreEditsFromSheet() {
+    var url = getSheetEndpoint();
+    if (!url) {
+      showToast('Google Sheet not connected', true);
+      if (global.CloudSync && typeof global.CloudSync.openModal === 'function') global.CloudSync.openModal();
+      return;
+    }
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
+    showToast('Checking Google Sheet for saved edits…');
+    global.fetch(url + sep + 'action=list_user_commands').then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      var rows = (data && Array.isArray(data.commands)) ? data.commands : [];
+      var restored = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i] || {};
+        var cid = String(r.id || r.Command_ID || '');
+        if (cid.indexOf('EDIT-') !== 0) continue;
+        var pid = String(r.p_id || r.P_ID || cid.slice(5));
+        var rawTxt = String(r.command_text || r.Command_Text || '');
+        if (!pid || !rawTxt) continue;
+        var m = rawTxt.match(/^\[MANUSCRIPT_EDIT\s*·\s*([A-Z_]+)(?:\s*#(\d+))?(?:\s*·\s*([^\]]+))?\]\s*/);
+        var modeRaw = m ? m[1] : 'VARIATION';
+        var num = m && m[2] ? Number(m[2]) : 1;
+        var model = m && m[3] ? m[3].trim() : 'sheet-backup';
+        var cleanTxt = m ? rawTxt.slice(m[0].length).trim() : rawTxt;
+        var mode = modeRaw === 'SOVEREIGN' ? 'sovereign' : (modeRaw === 'MY_VOICE' ? 'myvoice' : 'variety');
+        applyInlineSwap(pid, cleanTxt, num, model, mode);
+        restored++;
+      }
+      if (restored > 0) showToast('\u2713 Restored ' + restored + ' edits from Google Sheet!');
+      else showToast('No EDIT-* backups found in Google Sheet yet');
+      updateSavedPill();
+    }).catch(function (err) {
+      showToast('Restore failed: ' + String((err && err.message) || err), true);
+    });
+  }
+
   function closeSavedMenu() {
     var m = doc && doc.getElementById('wml-saved-menu');
     if (m && m.parentNode) m.parentNode.removeChild(m);
@@ -30350,7 +30503,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     var menu = doc.createElement('div');
     menu.id = 'wml-saved-menu';
     menu.innerHTML =
-      '<div class="wml-sm-note"><strong>' + nTotal + ' saved ' + (nTotal === 1 ? 'edit' : 'edits') + '</strong> auto-saved in browser memory (survives closing/reloading). Use <strong>Def D</strong> on any paragraph to revert to the original.</div>' +
+      '<div class="wml-sm-note"><strong>' + nTotal + ' saved ' + (nTotal === 1 ? 'edit' : 'edits') + '</strong> auto-saved in this browser. Press <strong>Ctrl+S</strong> (or click below) to back them all up to your Google Sheet so they survive clearing browser data or switching PCs.</div>' +
+      '<button type="button" data-wml-sm="sheet-save">\u2601 Save All Edits \u2192 Google Sheet (Ctrl+S)</button>' +
+      '<button type="button" data-wml-sm="sheet-restore">\u21BB Restore Edits \u2190 Google Sheet</button>' +
       '<button type="button" data-wml-sm="md">Download Full Edited Book (.md)</button>' +
       '<button type="button" data-wml-sm="json">Download Edits Backup (.json)</button>' +
       (nSwaps > 0 ? '<button type="button" class="is-danger" data-wml-sm="reset">Revert All ' + nSwaps + ' AI Swaps to Original</button>' : '');
@@ -30358,7 +30513,9 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
       var btn = e.target && e.target.closest ? e.target.closest('[data-wml-sm]') : null;
       if (!btn) return;
       var act = btn.getAttribute('data-wml-sm');
-      if (act === 'md') { exportEditedManuscriptMd(); closeSavedMenu(); }
+      if (act === 'sheet-save') { backupEditsToSheet(); closeSavedMenu(); }
+      else if (act === 'sheet-restore') { restoreEditsFromSheet(); closeSavedMenu(); }
+      else if (act === 'md') { exportEditedManuscriptMd(); closeSavedMenu(); }
       else if (act === 'json') { exportEditsJson(); closeSavedMenu(); }
       else if (act === 'reset') {
         if (global.confirm('Revert all ' + nSwaps + ' saved AI paragraph swaps back to the original manuscript?')) {
@@ -30387,7 +30544,7 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     }
     var n = totalSavedEditsCount();
     pill.classList.toggle('is-clean', n === 0);
-    pill.textContent = n > 0 ? ('Saved \u2713 · ' + n) : 'Saved · 0';
+    pill.textContent = n > 0 ? ('\u2601 Save (' + n + ')') : 'Saved · 0';
   }
 
   function swapPillHtml(sw) {
@@ -32089,6 +32246,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     quickMyVoice: quickMyVoice,
     restoreDefault: restoreDefault,
     getSavedText: getSavedText,
+    backupEditsToSheet: backupEditsToSheet,
+    restoreEditsFromSheet: restoreEditsFromSheet,
     exportEditedManuscriptMd: exportEditedManuscriptMd,
     exportEditsJson: exportEditsJson,
     analyzeSlop: analyzeSlop,
