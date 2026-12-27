@@ -1520,7 +1520,8 @@
     } else if (state.lastSendState === 'offline') {
       btn.classList.add('is-offline');
       dot.classList.add('is-offline');
-      lbl.textContent = 'Saved locally · Offline (Retry)';
+      var errShort = state.lastSendError ? String(state.lastSendError).replace(/\s+/g, ' ').slice(0, 42) : 'Offline';
+      lbl.textContent = 'Retry · ' + errShort;
       btn.title = state.lastSendError ? ('Last push failed: ' + state.lastSendError + ' — click to retry') : 'Click to retry syncing pending commands';
     } else if (configured) {
       dot.classList.add('is-connected');
@@ -1748,7 +1749,8 @@
     } else {
       state.lastSendState = 'offline';
       state.lastSendError = errMsg || 'Network or sheet error';
-      showToast('Saved locally · ' + shortTarget + ' (Retry)', 'error');
+      var tErr = String(state.lastSendError).replace(/\s+/g, ' ').slice(0, 64);
+      showToast('Saved locally · ' + tErr, 'error');
     }
     renderStatus();
     renderHistory();
@@ -1810,10 +1812,10 @@
     state.lastSendId = cmdId;
     state.lastSendError = '';
 
-    // 1. Persist immediately (CloudSync auto-pushes if autoSync is enabled).
+    // 1. Persist immediately; pass skipAutoSync so composer performs ONE clean authoritative push below.
     if (cs && typeof cs.addUserCommand === 'function') {
       try {
-        saved = cs.addUserCommand(payload);
+        saved = cs.addUserCommand(payload, { skipAutoSync: true });
       } catch (e) {
         saved = null;
       }

@@ -1984,14 +1984,15 @@
     return null;
   }
 
-  function addUserCommand(cmd) {
+  function addUserCommand(cmd, opts) {
+    opts = opts || {};
     var configured = isProviderConfigured();
     var normalized = normalizeUserCommand(cmd, configured ? 'pending_sync' : 'local_only');
     state.userQueue.unshift(normalized);
     saveUserQueue();
     emitChange('user_command_add', normalized);
 
-    if (configured && state.config.autoSync) {
+    if (configured && state.config.autoSync && !opts.skipAutoSync) {
       pushUserCommands([normalized.id]).catch(function () { /* state already recorded + emitted */ });
     }
     return clone(normalized);

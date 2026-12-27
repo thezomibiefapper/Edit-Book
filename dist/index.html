@@ -13118,14 +13118,15 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     return null;
   }
 
-  function addUserCommand(cmd) {
+  function addUserCommand(cmd, opts) {
+    opts = opts || {};
     var configured = isProviderConfigured();
     var normalized = normalizeUserCommand(cmd, configured ? 'pending_sync' : 'local_only');
     state.userQueue.unshift(normalized);
     saveUserQueue();
     emitChange('user_command_add', normalized);
 
-    if (configured && state.config.autoSync) {
+    if (configured && state.config.autoSync && !opts.skipAutoSync) {
       pushUserCommands([normalized.id]).catch(function () { /* state already recorded + emitted */ });
     }
     return clone(normalized);
@@ -19727,7 +19728,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     } else if (state.lastSendState === 'offline') {
       btn.classList.add('is-offline');
       dot.classList.add('is-offline');
-      lbl.textContent = 'Saved locally · Offline (Retry)';
+      var errShort = state.lastSendError ? String(state.lastSendError).replace(/\s+/g, ' ').slice(0, 42) : 'Offline';
+      lbl.textContent = 'Retry · ' + errShort;
       btn.title = state.lastSendError ? ('Last push failed: ' + state.lastSendError + ' — click to retry') : 'Click to retry syncing pending commands';
     } else if (configured) {
       dot.classList.add('is-connected');
@@ -19955,7 +19957,8 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     } else {
       state.lastSendState = 'offline';
       state.lastSendError = errMsg || 'Network or sheet error';
-      showToast('Saved locally · ' + shortTarget + ' (Retry)', 'error');
+      var tErr = String(state.lastSendError).replace(/\s+/g, ' ').slice(0, 64);
+      showToast('Saved locally · ' + tErr, 'error');
     }
     renderStatus();
     renderHistory();
@@ -20017,10 +20020,10 @@ html[data-theme="parchment"] .atelier-topbar .atelier-tools-menu .atelier-util-b
     state.lastSendId = cmdId;
     state.lastSendError = '';
 
-    // 1. Persist immediately (CloudSync auto-pushes if autoSync is enabled).
+    // 1. Persist immediately; pass skipAutoSync so composer performs ONE clean authoritative push below.
     if (cs && typeof cs.addUserCommand === 'function') {
       try {
-        saved = cs.addUserCommand(payload);
+        saved = cs.addUserCommand(payload, { skipAutoSync: true });
       } catch (e) {
         saved = null;
       }
